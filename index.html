@@ -1,17 +1,51 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <title>EcoRadar - Lanzador</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoRadar - Portal Principal</title>
     <style>
-        body { font-family: sans-serif; text-align: center; padding: 50px; background: #f0f4f1; }
-        .btn { display: inline-block; padding: 20px; margin: 10px; background: #1a4731; color: white; text-decoration: none; border-radius: 10px; font-weight: bold; }
-        .btn-blue { background: #457b9d; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            text-align: center;
+            padding: 50px 20px;
+            background: #f0f4f1;
+            color: #1f2937;
+            margin: 0;
+        }
+        .card {
+            max-width: 520px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+        }
+        h1 { color: #1a4731; margin-bottom: 8px; }
+        .slogan { color: #4b5563; font-style: italic; margin-bottom: 30px; }
+        .btn {
+            display: block;
+            padding: 16px 24px;
+            margin: 12px 0;
+            background: #1a4731;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+        .btn:hover { opacity: 0.9; }
+        .btn-blue { background: #2b6cb0; }
+        .status { font-size: 0.85rem; color: #6b7280; margin-top: 24px; }
     </style>
 </head>
 <body>
-    <h1>🚀 Lanzador de EcoRadar</h1>
-    <a href="prototipos_UI/ecoradar-admin.html" class="btn">Abrir Panel Administrador</a>
-    <a href="prototipos_UI/App_Ciudadano.html" class="btn btn-blue">Abrir Simulador App Móvil</a>
-    <p>Asegúrate de que el servidor de Go esté corriendo en la terminal.</p>
+    <div class="card">
+        <h1>EcoRadar</h1>
+        <p class="slogan">"Reporta, actúa y transforma"</p>
+        <a href="Login_Eco.html" class="btn">Acceso Panel Administrador</a>
+        <a href="App_Ciudadano.html" class="btn btn-blue">Abrir App Ciudadana</a>
+        <p class="status">Plataforma conectada a la API en la nube (Render + Aiven)</p>
+    </div>
 </body>
 </html>
