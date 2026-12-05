@@ -20,7 +20,7 @@
     --accent-red: #e76f51; --accent-blue: #457b9d; --bg: #f0f4f1;
     --surface: #ffffff; --surface2: #f7faf8; --border: #dce8e0;
     --text-main: #1a2e22; --text-mid: #4a6358; --text-soft: #8aab98;
-    --sidebar-w: 240px;
+    --sidebar-w: 230px;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -28,18 +28,18 @@
   body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text-main); display: flex; min-height: 100vh; font-size: 14px; }
 
   .sidebar { width: var(--sidebar-w); background: var(--green-deep); display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; z-index: 100; }
-  .sidebar-logo { padding: 28px 20px 24px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-  .logo-icon { width: 36px; height: 36px; background: var(--green-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .sidebar-logo { padding: 24px 20px 20px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .logo-icon { width: 34px; height: 34px; background: var(--green-light); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: var(--green-deep); letter-spacing: 0.5px; }
   .logo-text { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 600; color: #fff; letter-spacing: -0.3px; }
   .logo-text span { color: var(--green-light); }
 
-  .sidebar-nav { padding: 16px 12px; flex: 1; display: flex; flex-direction: column; gap: 2px; }
-  .nav-label { font-size: 10px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255,255,255,0.3); padding: 12px 8px 6px; }
-  .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; color: rgba(255,255,255,0.55); cursor: pointer; transition: all 0.18s; font-size: 13.5px; font-weight: 500; position: relative; }
+  .sidebar-nav { padding: 14px 12px; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .nav-label { font-size: 10px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255,255,255,0.3); padding: 12px 10px 6px; }
+  .nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 9px; color: rgba(255,255,255,0.6); cursor: pointer; transition: all 0.18s; font-size: 13.5px; font-weight: 500; position: relative; }
   .nav-item:hover { background: rgba(255,255,255,0.07); color: #fff; }
   .nav-item.active { background: var(--green-mid); color: #fff; }
-  .nav-item .badge { margin-left: auto; background: var(--accent-amber); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 20px; }
-  .nav-icon { font-size: 16px; width: 18px; text-align: center; }
+  .nav-item .badge { margin-left: auto; background: var(--accent-amber); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 20px; }
+  .nav-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.6; flex-shrink: 0; }
 
   .sidebar-user { padding: 16px 20px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 10px; }
   .user-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--green-bright); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: #fff; flex-shrink: 0; }
@@ -48,42 +48,92 @@
   .user-role { font-size: 11px; color: rgba(255,255,255,0.4); }
 
   .main-content { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
-  .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 32px; height: 60px; display: flex; align-items: center; gap: 16px; position: sticky; top: 0; z-index: 50; }
-  .page-title { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; color: var(--green-deep); flex: 1; }
-  .export-btn { display: flex; align-items: center; gap: 7px; background: var(--green-deep); color: #fff; border: none; border-radius: 10px; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 28px; height: 56px; display: flex; align-items: center; gap: 16px; position: sticky; top: 0; z-index: 50; }
+  .page-title { font-family: 'Fraunces', serif; font-size: 19px; font-weight: 600; color: var(--green-deep); flex: 1; }
+  .export-btn { display: flex; align-items: center; gap: 7px; background: var(--green-deep); color: #fff; border: none; border-radius: 9px; padding: 8px 15px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  .export-btn:hover { background: var(--green-mid); }
 
-  .content { padding: 28px 32px; display: flex; flex-direction: column; gap: 24px; }
-  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; position: relative; overflow: hidden; }
-  .stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent-color, var(--green-light)); }
-  .stat-value { font-family: 'Fraunces', serif; font-size: 32px; font-weight: 600; color: var(--green-deep); line-height: 1; }
-  .stat-label { font-size: 12.5px; color: var(--text-soft); font-weight: 500; }
+  .content { padding: 20px 28px; display: flex; flex-direction: column; gap: 18px; }
+  
+  /* Indicadores compactos para dejar más espacio al mapa */
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; position: relative; overflow: hidden; display: flex; align-items: baseline; justify-content: space-between; }
+  .stat-card::before { content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 4px; background: var(--accent-color, var(--green-light)); }
+  .stat-value { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 600; color: var(--green-deep); line-height: 1; }
+  .stat-label { font-size: 12px; color: var(--text-mid); font-weight: 500; }
 
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
-  .card-header { padding: 18px 22px 14px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
-  .card-title { font-size: 14px; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .card-header { padding: 13px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); gap: 12px; }
+  .card-title { font-size: 13.5px; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
 
-  #map { height: 380px; width: 100%; z-index: 1; }
+  /* MAPA AMPLIO Y MODO PANTALLA COMPLETA */
+  .map-card { transition: all 0.25s ease; }
+  #map { height: 540px; width: 100%; z-index: 1; transition: height 0.25s ease; }
+
+  .map-card.maximizado {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    border-radius: 0;
+    border: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .map-card.maximizado #map {
+    height: calc(100vh - 52px) !important;
+    flex: 1;
+  }
+
+  /* LISTA DE REPORTES COMPACTA Y PLEGABLE */
+  .reportes-wrapper {
+    max-height: 250px;
+    overflow-y: auto;
+    transition: max-height 0.25s ease;
+  }
+  .reportes-card.reducido .reportes-wrapper {
+    max-height: 0;
+    overflow: hidden;
+  }
+  .reportes-card.reducido .card-header {
+    border-bottom: none;
+  }
+
+  .btn-panel-toggle {
+    background: var(--surface2);
+    color: var(--green-deep);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .btn-panel-toggle:hover {
+    background: var(--green-pale);
+    border-color: #b7e4c7;
+  }
+
   table { width: 100%; border-collapse: collapse; }
-  thead th { padding: 11px 22px; text-align: left; font-size: 11px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-soft); background: var(--surface2); border-bottom: 1px solid var(--border); }
-  td { padding: 13px 22px; font-size: 13px; color: var(--text-main); vertical-align: middle; border-bottom: 1px solid var(--border); }
+  thead th { padding: 9px 18px; text-align: left; font-size: 10.5px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-soft); background: var(--surface2); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 2; }
+  td { padding: 10px 18px; font-size: 12.5px; color: var(--text-main); vertical-align: middle; border-bottom: 1px solid var(--border); }
   tbody tr:hover { background: #fafdfb; }
 
-  .badge-prio { padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; }
-  .prio-alta { background: #fee2e2; color: #ef4444; }
-  .prio-media { background: #ffedd5; color: #f97316; }
-  .prio-baja { background: #dcfce7; color: #22c55e; }
+  .badge-prio { padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+  .prio-alta { background: #fee2e2; color: #dc2626; }
+  .prio-media { background: #ffedd5; color: #ea580c; }
+  .prio-baja { background: #dcfce7; color: #16a34a; }
 
-  .icono-cat { background: #f8fafc; padding: 8px; border-radius: 8px; font-size: 18px; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex-shrink: 0; }
+  .icono-cat { background: #f1f5f9; color: #334155; border-radius: 8px; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex-shrink: 0; letter-spacing: 0.5px; }
 
-  .pantalla-seccion { display: none; animation: fadeIn 0.3s; }
+  .pantalla-seccion { display: none; animation: fadeIn 0.25s; }
   .pantalla-seccion.activa { display: block; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* --- ESTILOS DE LA INTERFAZ DE TABLA (DROP-DOWN Y BOTONES) --- */
+  /* --- CONTROLES DE TABLA --- */
   .status-dropdown {
-    border: none; padding: 6px 12px; border-radius: 20px; font-size: 11.5px; font-weight: 600;
-    cursor: pointer; outline: none; appearance: none; -webkit-appearance: none; transition: all 0.2s;
+    border: none; padding: 5px 11px; border-radius: 20px; font-size: 11.5px; font-weight: 600;
+    cursor: pointer; outline: none; transition: all 0.2s;
   }
   
   .select-pendiente { background: #fff3e0; color: #e65100; border: 1px solid #ffe0b2; }
@@ -92,15 +142,15 @@
 
   .btn-ver-detalle {
     background: var(--green-pale); color: var(--green-deep); border: 1px solid #b7e4c7;
-    border-radius: 8px; padding: 8px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+    border-radius: 7px; padding: 6px 11px; font-size: 11.5px; font-weight: 600; cursor: pointer;
     transition: background 0.2s; white-space: nowrap;
   }
   .btn-ver-detalle:hover { background: #b7e4c7; }
 
-  .btn-save-confirm { background: #457b9d; color: white; border: none; border-radius: 8px; padding: 8px 14px; font-size: 12px; font-weight: 600; cursor: pointer; transition: background 0.2s; white-space: nowrap; }
+  .btn-save-confirm { background: #457b9d; color: white; border: none; border-radius: 7px; padding: 6px 12px; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: background 0.2s; white-space: nowrap; }
   .btn-save-confirm:hover { background: #345e78; }
 
-  .btn-action-trash { background: #fee2e2; color: #ef4444; border: none; border-radius: 8px; padding: 8px; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+  .btn-action-trash { background: #fee2e2; color: #dc2626; border: none; border-radius: 7px; padding: 6px 10px; cursor: pointer; font-size: 11.5px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; transition: background 0.2s; }
   .btn-action-trash:hover { background: #fecaca; }
 
   .status-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 600; }
@@ -123,8 +173,8 @@
     display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10;
   }
   .modal-close {
-    background: rgba(255,255,255,0.15); border: none; color: #fff; width: 32px; height: 32px;
-    border-radius: 8px; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.15); border: none; color: #fff; padding: 6px 12px;
+    border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
   }
   .modal-close:hover { background: rgba(255,255,255,0.28); }
   .modal-body { padding: 22px; display: flex; flex-direction: column; gap: 16px; }
@@ -144,25 +194,25 @@
 
 <aside class="sidebar">
   <div class="sidebar-logo">
-    <div class="logo-icon">📡</div>
+    <div class="logo-icon">ER</div>
     <div class="logo-text">Eco<span>Radar</span></div>
   </div>
   
   <nav class="sidebar-nav">
     <div class="nav-label">PRINCIPAL</div>
-    <div class="nav-item active" onclick="cambiarPantalla('pantalla-dashboard', this)"><span class="nav-icon">🏠</span> Dashboard</div>
-    <div class="nav-item" onclick="cambiarPantalla('pantalla-dashboard', this)"><span class="nav-icon">📋</span> Reportes <span class="badge" id="badge-total">0</span></div>
-    <div class="nav-item" onclick="cambiarPantalla('pantalla-dashboard', this)"><span class="nav-icon">🗺️</span> Mapa en Vivo</div>
+    <div class="nav-item active" onclick="cambiarPantalla('pantalla-dashboard', this)"><span class="nav-dot"></span> Dashboard</div>
+    <div class="nav-item" onclick="cambiarPantalla('pantalla-dashboard', this)"><span class="nav-dot"></span> Reportes <span class="badge" id="badge-total">0</span></div>
+    <div class="nav-item" onclick="cambiarPantalla('pantalla-dashboard', this); toggleMaximizarMapa(true);"><span class="nav-dot"></span> Mapa en Vivo</div>
 
     <div class="nav-label">GESTIÓN</div>
-    <div class="nav-item" onclick="cambiarPantalla('pantalla-equipos', this)"><span class="nav-icon">👷‍♂️</span> Equipos de Campo</div>
-    <div class="nav-item" onclick="cambiarPantalla('pantalla-alertas', this)"><span class="nav-icon">🔔</span> Alertas <span class="badge" style="background: #f4a261;">3</span></div>
-    <div class="nav-item" onclick="cambiarPantalla('pantalla-estadisticas', this)"><span class="nav-icon">📊</span> Estadísticas</div>
-    <div class="nav-item" onclick="cambiarPantalla('pantalla-zonas', this)"><span class="nav-icon">🏙️</span> Zonas Urbanas</div>
+    <div class="nav-item" onclick="cambiarPantalla('pantalla-equipos', this)"><span class="nav-dot"></span> Equipos de Campo</div>
+    <div class="nav-item" onclick="cambiarPantalla('pantalla-alertas', this)"><span class="nav-dot"></span> Alertas <span class="badge" style="background: #f4a261;">3</span></div>
+    <div class="nav-item" onclick="cambiarPantalla('pantalla-estadisticas', this)"><span class="nav-dot"></span> Estadísticas</div>
+    <div class="nav-item" onclick="cambiarPantalla('pantalla-zonas', this)"><span class="nav-dot"></span> Zonas Urbanas</div>
 
     <div class="nav-label">SISTEMA</div>
-    <div class="nav-item" onclick="cambiarPantalla('pantalla-usuarios', this)"><span class="nav-icon">👥</span> Usuarios</div>
-    <div class="nav-item" onclick="cambiarPantalla('pantalla-config', this)"><span class="nav-icon">⚙️</span> Configuración</div>
+    <div class="nav-item" onclick="cambiarPantalla('pantalla-usuarios', this)"><span class="nav-dot"></span> Usuarios</div>
+    <div class="nav-item" onclick="cambiarPantalla('pantalla-config', this)"><span class="nav-dot"></span> Configuración</div>
   </nav>
 
   <div class="sidebar-user" style="flex-direction: column; align-items: flex-start; gap: 10px;">
@@ -182,38 +232,50 @@
     <div id="pantalla-dashboard" class="pantalla-seccion activa">
       <header class="topbar">
         <div class="page-title">Dashboard Operativo</div>
-        <button class="export-btn" onclick="exportarDatos()">⬇ Exportar Datos</button>
+        <button class="export-btn" onclick="exportarDatos()">Exportar CSV</button>
       </header>
       <div class="content">
         <div class="stats-grid">
-            <div class="stat-card" style="--accent-color:#e76f51;"><div class="stat-value" id="stat-total">0</div><div class="stat-label">Reportes Totales</div></div>
-            <div class="stat-card" style="--accent-color:#f4a261;"><div class="stat-value" id="stat-pendientes">0</div><div class="stat-label">Pendientes</div></div>
-            <div class="stat-card" style="--accent-color:#457b9d;"><div class="stat-value" id="stat-proceso">0</div><div class="stat-label">En Proceso</div></div>
-            <div class="stat-card" style="--accent-color:#52b788;"><div class="stat-value" id="stat-resueltos">0</div><div class="stat-label">Resueltos</div></div>
+            <div class="stat-card" style="--accent-color:#e76f51;"><div class="stat-label">Reportes Totales</div><div class="stat-value" id="stat-total">0</div></div>
+            <div class="stat-card" style="--accent-color:#f4a261;"><div class="stat-label">Pendientes</div><div class="stat-value" id="stat-pendientes">0</div></div>
+            <div class="stat-card" style="--accent-color:#457b9d;"><div class="stat-label">En Proceso</div><div class="stat-value" id="stat-proceso">0</div></div>
+            <div class="stat-card" style="--accent-color:#52b788;"><div class="stat-label">Resueltos</div><div class="stat-value" id="stat-resueltos">0</div></div>
         </div>
-        <div class="card">
+
+        <!-- TARJETA DEL MAPA MAXIMIZABLE -->
+        <div class="card map-card" id="contenedor-mapa-card">
           <div class="card-header">
-            <div class="card-title">📍 Mapa de Incidencias en Tiempo Real</div>
-            <span style="font-size:12px; color:var(--text-soft);">Haz clic en un pin o pulsa "👁️ Ver" en la tabla para ubicar un reporte</span>
+            <div class="card-title">Mapa de Incidencias en Tiempo Real</div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="font-size:11.5px; color:var(--text-soft);">Selecciona un marcador o pulsa Ver en la lista</span>
+              <button class="btn-panel-toggle" id="btn-max-mapa" onclick="toggleMaximizarMapa()">Maximizar Mapa</button>
+            </div>
           </div>
           <div id="map"></div>
         </div>
-        <div class="card">
-          <div class="card-header"><div class="card-title">📋 Lista de Reportes</div></div>
-          <table>
-            <thead>
-              <tr>
-                <th>REPORTE / DESCRIPCIÓN</th>
-                <th>PRIORIDAD</th>
-                <th>ESTADO</th>
-                <th>FECHA</th>
-                <th>ACCIÓN</th>
-              </tr>
-            </thead>
-            <tbody id="tabla-reportes">
-              <tr><td colspan="5" style="text-align:center; padding:20px;">Cargando información del servidor...</td></tr>
-            </tbody>
-          </table>
+
+        <!-- TARJETA DE REPORTES COMPACTA Y PLEGABLE -->
+        <div class="card reportes-card" id="contenedor-reportes-card">
+          <div class="card-header">
+            <div class="card-title">Lista de Reportes <span id="contador-lista-header" style="font-size:11.5px; color:var(--text-soft); font-weight:500;">(0 activos)</span></div>
+            <button class="btn-panel-toggle" id="btn-toggle-reportes" onclick="togglePanelReportes()">Reducir Lista</button>
+          </div>
+          <div class="reportes-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>REPORTE / DESCRIPCIÓN</th>
+                  <th>PRIORIDAD</th>
+                  <th>ESTADO</th>
+                  <th>FECHA</th>
+                  <th>ACCIÓN</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-reportes">
+                <tr><td colspan="5" style="text-align:center; padding:18px;">Cargando información del servidor...</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
@@ -229,8 +291,8 @@
                 </div>
                 <p style="color: #666; font-size: 13px; margin-bottom: 15px;">Especialistas en bacheo y pavimentación.</p>
                 <div style="background: #f8fafc; padding: 10px; border-radius: 8px; font-size: 12px; color: #475569;">
-                    <strong>📍 Ubicación actual:</strong> Av. Adolfo Ruiz Cortines<br>
-                    <strong>📋 Tareas activas:</strong> 2 baches
+                    <strong>Ubicación actual:</strong> Av. Adolfo Ruiz Cortines<br>
+                    <strong>Tareas activas:</strong> 2 baches
                 </div>
             </div>
             <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-left: 4px solid #3b82f6;">
@@ -240,8 +302,8 @@
                 </div>
                 <p style="color: #666; font-size: 13px; margin-bottom: 15px;">Atención a fugas de agua y drenaje.</p>
                 <div style="background: #f8fafc; padding: 10px; border-radius: 8px; font-size: 12px; color: #475569;">
-                    <strong>📍 Ubicación actual:</strong> Base Central<br>
-                    <strong>📋 Tareas activas:</strong> 0 reportes
+                    <strong>Ubicación actual:</strong> Base Central<br>
+                    <strong>Tareas activas:</strong> 0 reportes
                 </div>
             </div>
             <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-left: 4px solid #f59e0b;">
@@ -251,8 +313,8 @@
                 </div>
                 <p style="color: #666; font-size: 13px; margin-bottom: 15px;">Recolección de basura y limpieza urbana.</p>
                 <div style="background: #f8fafc; padding: 10px; border-radius: 8px; font-size: 12px; color: #475569;">
-                    <strong>📍 Ubicación actual:</strong> Estanzuela 1ra. Sección<br>
-                    <strong>📋 Tareas activas:</strong> 4 puntos de recolección
+                    <strong>Ubicación actual:</strong> Estanzuela 1ra. Sección<br>
+                    <strong>Tareas activas:</strong> 4 puntos de recolección
                 </div>
             </div>
         </div>
@@ -263,26 +325,17 @@
       <header class="topbar"><div class="page-title">Centro de Alertas</div></header>
       <div class="content">
         <div class="card" style="padding: 20px;" id="lista-alertas">
-            <div style="display: flex; align-items: center; gap: 15px; padding: 15px; background: #fee2e2; border-left: 4px solid #ef4444; border-radius: 8px; margin-bottom: 15px;">
-                <div style="font-size: 24px;">🚨</div>
-                <div>
-                    <h4 style="color: #991b1b; margin-bottom: 5px;">Alerta Crítica: Zona Inundable</h4>
-                    <p style="color: #7f1d1d; font-size: 13px;">Se reporta acumulación severa de agua en Estanzuela 1ra. Sección. Se requiere presencia de Protección Civil.</p>
-                </div>
+            <div style="padding: 15px; background: #fee2e2; border-left: 4px solid #ef4444; border-radius: 8px; margin-bottom: 15px;">
+                <h4 style="color: #991b1b; margin-bottom: 5px;">Alerta Crítica: Zona Inundable</h4>
+                <p style="color: #7f1d1d; font-size: 13px;">Se reporta acumulación severa de agua en Estanzuela 1ra. Sección. Se requiere presencia de Protección Civil.</p>
             </div>
-            <div style="display: flex; align-items: center; gap: 15px; padding: 15px; background: #fff7ed; border-left: 4px solid #f97316; border-radius: 8px; margin-bottom: 15px;">
-                <div style="font-size: 24px;">⏱️</div>
-                <div>
-                    <h4 style="color: #9a3412; margin-bottom: 5px;">Reportes Rezagados</h4>
-                    <p style="color: #7c2d12; font-size: 13px;">Existen 5 reportes de baches en el Centro con más de 72 horas sin ser atendidos.</p>
-                </div>
+            <div style="padding: 15px; background: #fff7ed; border-left: 4px solid #f97316; border-radius: 8px; margin-bottom: 15px;">
+                <h4 style="color: #9a3412; margin-bottom: 5px;">Reportes Rezagados</h4>
+                <p style="color: #7c2d12; font-size: 13px;">Existen 5 reportes de baches en el Centro con más de 72 horas sin ser atendidos.</p>
             </div>
-            <div style="display: flex; align-items: center; gap: 15px; padding: 15px; background: #f0fdf4; border-left: 4px solid #22c55e; border-radius: 8px;">
-                <div style="font-size: 24px;">✅</div>
-                <div>
-                    <h4 style="color: #166534; margin-bottom: 5px;">Ruta de Limpia Completada</h4>
-                    <p style="color: #14532d; font-size: 13px;">La brigada de Servicios Municipales ha finalizado la recolección en la zona Norte.</p>
-                </div>
+            <div style="padding: 15px; background: #f0fdf4; border-left: 4px solid #22c55e; border-radius: 8px;">
+                <h4 style="color: #166534; margin-bottom: 5px;">Ruta de Limpia Completada</h4>
+                <p style="color: #14532d; font-size: 13px;">La brigada de Servicios Municipales ha finalizado la recolección en la zona Norte.</p>
             </div>
         </div>
       </div>
@@ -316,9 +369,9 @@
             </div>
         </div>
         <div class="card" style="margin-top: 20px; padding: 20px; border-left: 5px solid var(--green-light);">
-            <h3 style="margin-bottom: 10px;">🤖 Copiloto EcoRadar IA</h3>
+            <h3 style="margin-bottom: 10px;">Copiloto EcoRadar IA</h3>
             <p style="font-size: 13px; color: #666; margin-bottom: 15px;">Pulsa para generar un análisis estratégico basado en los reportes del mes.</p>
-            <button class="btn-save-confirm" onclick="generarAnalisisIA()" id="btn-ia">✨ Generar Análisis Inteligente</button>
+            <button class="btn-save-confirm" onclick="generarAnalisisIA()" id="btn-ia">Generar Análisis Inteligente</button>
             <div id="resultado-ia" style="margin-top: 15px; font-size: 14px; line-height: 1.6; color: var(--text-main); white-space: pre-wrap;"></div>
         </div>
         <div class="card" style="margin-top: 20px; padding: 20px;">
@@ -414,7 +467,7 @@
         <span id="modal-folio" style="font-size:11px; opacity:0.8; display:block;">REPORTE #0</span>
         <h3 id="modal-titulo" style="font-size:17px; margin:0;">Título del reporte</h3>
       </div>
-      <button class="modal-close" onclick="cerrarModalReporte()" title="Cerrar">✕</button>
+      <button class="modal-close" onclick="cerrarModalReporte()">Cerrar</button>
     </div>
     <div class="modal-body">
       <div id="modal-contenedor-foto"></div>
@@ -444,7 +497,7 @@
       </div>
 
       <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:4px;">
-        <button id="btn-ir-mapa" class="btn-save-confirm" style="background:var(--green-mid);">📍 Ubicar en el Mapa</button>
+        <button id="btn-ir-mapa" class="btn-save-confirm" style="background:var(--green-mid);">Ubicar en el Mapa</button>
         <button onclick="cerrarModalReporte()" style="background:#e2e8f0; color:#334155; border:none; border-radius:8px; padding:8px 14px; font-weight:600; cursor:pointer;">Cerrar</button>
       </div>
     </div>
@@ -461,6 +514,44 @@
   }).addTo(mapaEcoRadar);
   const marcadores = L.layerGroup().addTo(mapaEcoRadar);
   let mapaMarcadoresPorId = {};
+
+  // Maximizar / Restaurar Mapa
+  function toggleMaximizarMapa(forzarMaximizar = null) {
+    const cardMapa = document.getElementById('contenedor-mapa-card');
+    const btnMapa = document.getElementById('btn-max-mapa');
+    const activar = forzarMaximizar !== null ? forzarMaximizar : !cardMapa.classList.contains('maximizado');
+
+    if (activar) {
+      cardMapa.classList.add('maximizado');
+      btnMapa.innerText = 'Restaurar Vista';
+    } else {
+      cardMapa.classList.remove('maximizado');
+      btnMapa.innerText = 'Maximizar Mapa';
+    }
+
+    setTimeout(() => {
+      mapaEcoRadar.invalidateSize();
+    }, 260);
+  }
+
+  // Reducir / Expandir Lista de Reportes
+  function togglePanelReportes() {
+    const cardReportes = document.getElementById('contenedor-reportes-card');
+    const btnToggle = document.getElementById('btn-toggle-reportes');
+    const estaReducido = cardReportes.classList.toggle('reducido');
+    btnToggle.innerText = estaReducido ? 'Expandir Lista' : 'Reducir Lista';
+  }
+
+  // Permitir salir de pantalla completa del mapa con la tecla Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const cardMapa = document.getElementById('contenedor-mapa-card');
+      if (cardMapa && cardMapa.classList.contains('maximizado')) {
+        toggleMaximizarMapa(false);
+      }
+      cerrarModalReporte();
+    }
+  });
 
   // Funciones del Modal de Detalle y Enfoque en Mapa
   function abrirModalReporte(idReporte) {
@@ -486,9 +577,9 @@
       const urlFoto = rep.fotografia.startsWith('http')
         ? rep.fotografia
         : `https://ecoradar-api.onrender.com/uploads/${rep.fotografia}`;
-      contFoto.innerHTML = `<img src="${urlFoto}" class="modal-foto" alt="Evidencia del reporte" onerror="this.outerHTML='<div style=\\'padding:20px; text-align:center; background:#f8fafc; border-radius:10px; color:#64748b;\\'>📷 La imagen no pudo cargarse desde el servidor</div>';">`;
+      contFoto.innerHTML = `<img src="${urlFoto}" class="modal-foto" alt="Evidencia del reporte" onerror="this.outerHTML='<div style=\\'padding:20px; text-align:center; background:#f8fafc; border-radius:10px; color:#64748b;\\'>La imagen no pudo cargarse desde el servidor</div>';">`;
     } else {
-      contFoto.innerHTML = `<div style="padding:18px; text-align:center; background:#f8fafc; border-radius:10px; border:1px dashed #cbd5e1; color:#64748b; font-size:13px;">📷 Este reporte fue enviado sin fotografía</div>`;
+      contFoto.innerHTML = `<div style="padding:18px; text-align:center; background:#f8fafc; border-radius:10px; border:1px dashed #cbd5e1; color:#64748b; font-size:13px;">Este reporte fue enviado sin fotografía</div>`;
     }
 
     const btnMapa = document.getElementById('btn-ir-mapa');
@@ -523,7 +614,7 @@
   function cambiarPantalla(pantallaId, elementoMenu) {
     const pantallaDestino = document.getElementById(pantallaId);
     if (!pantallaDestino) {
-        alert("🚧 Esta sección aún está en desarrollo.");
+        alert("Esta sección aún está en desarrollo.");
         return;
     }
     document.querySelectorAll('.pantalla-seccion').forEach(sec => sec.classList.remove('activa'));
@@ -533,7 +624,7 @@
     elementoMenu.classList.add('active');
 
     if (pantallaId === 'pantalla-dashboard') {
-        setTimeout(() => { window.dispatchEvent(new Event('resize')); }, 150);
+        setTimeout(() => { mapaEcoRadar.invalidateSize(); }, 150);
     }
   }
 
@@ -572,7 +663,7 @@
         for (const [mes, reps] of Object.entries(grupos)) {
             let html = `<div style="margin-bottom: 20px;">
                 <h4 style="background: #f7faf8; padding: 10px 15px; border-radius: 8px; color: #1a4731; margin-bottom: 10px; display:flex; justify-content:space-between; align-items:center;">
-                    <span>📅 ${mes}</span>
+                    <span>${mes}</span>
                     <span style="background: #d8f3dc; color: #1a4731; padding: 2px 8px; border-radius: 12px; font-size:11px;">${reps.length} reportes</span>
                 </h4>
                 <table style="width:100%; border-collapse:collapse; font-size:13px;">
@@ -586,8 +677,8 @@
                     <td style="padding:10px; width:15%; text-align:right;">
                         <button onclick="depurarReporte(${r.id_reportes})" 
                             style="background:#fee2e2; color:#dc2626; border:none; border-radius:8px; padding:6px 10px; font-size:11px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:4px; white-space:nowrap;"
-                            title="Eliminar permanentemente este reporte spam">
-                            🗑️ Depurar
+                            title="Eliminar permanentemente este reporte">
+                            Depurar
                         </button>
                     </td>
                 </tr>`;
@@ -598,7 +689,7 @@
   }
 
   async function depurarReporte(id) {
-    const confirmar = confirm(`⚠️ ¿Eliminar permanentemente el reporte #${id}?\n\nEsta acción no se puede deshacer. El reporte se borrará de la base de datos y no aparecerá en el análisis de IA.`);
+    const confirmar = confirm(`¿Eliminar permanentemente el reporte #${id}?\n\nEsta acción no se puede deshacer. El reporte se borrará de la base de datos y no aparecerá en el análisis de IA.`);
     if (!confirmar) return;
 
     try {
@@ -614,10 +705,10 @@
                 setTimeout(() => fila.remove(), 300);
             }
         } else {
-            alert(`❌ Error al eliminar el reporte #${id}. Verifica que el endpoint DELETE esté disponible en el servidor.`);
+            alert(`Error al eliminar el reporte #${id}. Verifica que el endpoint DELETE esté disponible en el servidor.`);
         }
     } catch (error) {
-        alert("🔌 Error de conexión con el servidor.");
+        alert("Error de conexión con el servidor.");
     }
   }
 
@@ -656,17 +747,17 @@
         else if(estadoBase === 'EN PROCESO') contProceso++;
         else if(estadoBase === 'RESUELTO') contResueltos++;
 
-        let icono = '📋'; let bgIcono = '#f1f5f9';
+        let sigla = 'REP'; let bgIcono = '#f1f5f9'; let colorIcono = '#334155';
         let prioridad = 'Baja'; let clasePrio = 'prio-baja';
         let catText = (rep.categoria || '').toLowerCase();
         
-        if(catText.includes('basura')) { icono = '🗑️'; bgIcono = '#fef08a'; prioridad = 'Media'; clasePrio = 'prio-media'; }
-        if(catText.includes('agua') || catText.includes('fuga') || catText.includes('drenaje')) { icono = '💧'; bgIcono = '#bfdbfe'; prioridad = 'Alta'; clasePrio = 'prio-alta'; }
-        if(catText.includes('bache') || catText.includes('pavimento')) { icono = '🕳️'; bgIcono = '#fecaca'; prioridad = 'Alta'; clasePrio = 'prio-alta'; }
-        if(catText.includes('luz') || catText.includes('luminaria') || catText.includes('alumbrado')) { icono = '💡'; bgIcono = '#d9f99d'; prioridad = 'Media'; clasePrio = 'prio-media'; }
-        if(catText.includes('rama') || catText.includes('árbol') || catText.includes('arbol')) { icono = '🌳'; bgIcono = '#bbf7d0'; prioridad = 'Media'; clasePrio = 'prio-media'; }
-        if(catText.includes('inunda')) { icono = '🌊'; bgIcono = '#93c5fd'; prioridad = 'Alta'; clasePrio = 'prio-alta'; }
-        if(catText.includes('quema') || catText.includes('fuego') || catText.includes('incendio')) { icono = '🔥'; bgIcono = '#fca5a5'; prioridad = 'Alta'; clasePrio = 'prio-alta'; }
+        if(catText.includes('basura')) { sigla = 'BAS'; bgIcono = '#fef08a'; colorIcono = '#854d0e'; prioridad = 'Media'; clasePrio = 'prio-media'; }
+        if(catText.includes('agua') || catText.includes('fuga') || catText.includes('drenaje')) { sigla = 'AGU'; bgIcono = '#bfdbfe'; colorIcono = '#1e40af'; prioridad = 'Alta'; clasePrio = 'prio-alta'; }
+        if(catText.includes('bache') || catText.includes('pavimento')) { sigla = 'BCH'; bgIcono = '#fecaca'; colorIcono = '#991b1b'; prioridad = 'Alta'; clasePrio = 'prio-alta'; }
+        if(catText.includes('luz') || catText.includes('luminaria') || catText.includes('alumbrado')) { sigla = 'LUM'; bgIcono = '#d9f99d'; colorIcono = '#3f6212'; prioridad = 'Media'; clasePrio = 'prio-media'; }
+        if(catText.includes('rama') || catText.includes('árbol') || catText.includes('arbol')) { sigla = 'ARB'; bgIcono = '#bbf7d0'; colorIcono = '#166534'; prioridad = 'Media'; clasePrio = 'prio-media'; }
+        if(catText.includes('inunda')) { sigla = 'INU'; bgIcono = '#93c5fd'; colorIcono = '#1e3a8a'; prioridad = 'Alta'; clasePrio = 'prio-alta'; }
+        if(catText.includes('quema') || catText.includes('fuego') || catText.includes('incendio')) { sigla = 'INC'; bgIcono = '#fca5a5'; colorIcono = '#7f1d1d'; prioridad = 'Alta'; clasePrio = 'prio-alta'; }
 
         let selectClaseColor = "select-pendiente";
         if(estadoBase === 'EN PROCESO') selectClaseColor = "select-proceso";
@@ -677,7 +768,7 @@
         let badgeBrigada = "";
         if (estadoCompleto.includes('-')) {
             let nombreBrigada = estadoCompleto.split('-')[1].trim();
-            badgeBrigada = `<div style="margin-top:5px; font-size:10.5px; font-weight:bold; color:#0369a1; background:#e0f2fe; padding:3px 8px; border-radius:6px; display:inline-block;">👷‍♂️ Equipo asignado: ${nombreBrigada}</div>`;
+            badgeBrigada = `<div style="margin-top:4px; font-size:10.5px; font-weight:600; color:#0369a1; background:#e0f2fe; padding:2px 8px; border-radius:6px; display:inline-block;">Equipo asignado: ${nombreBrigada}</div>`;
         }
 
         let urlFotoFinal = "";
@@ -685,9 +776,9 @@
             urlFotoFinal = rep.fotografia.startsWith('http') ? rep.fotografia : `https://ecoradar-api.onrender.com/uploads/${rep.fotografia}`;
         }
 
-        let visualAvatar = `<div class="icono-cat" style="background: ${bgIcono}; cursor:pointer;" onclick="abrirModalReporte(${rep.id_reportes})" title="Ver ficha completa">${icono}</div>`;
+        let visualAvatar = `<div class="icono-cat" style="background: ${bgIcono}; color: ${colorIcono}; cursor:pointer;" onclick="abrirModalReporte(${rep.id_reportes})" title="Ver ficha completa">${sigla}</div>`;
         if (urlFotoFinal) {
-            visualAvatar = `<img src="${urlFotoFinal}" onclick="abrirModalReporte(${rep.id_reportes})" onerror="this.onerror=null; this.outerHTML='<div class=\\'icono-cat\\' style=\\'background: ${bgIcono}; cursor:pointer;\\' onclick=\\'abrirModalReporte(${rep.id_reportes})\\'>${icono}</div>';" style="width: 44px; height: 44px; border-radius: 8px; object-fit: cover; border: 1px solid #dce8e0; cursor: pointer; flex-shrink: 0;" title="Clic para ver ficha completa">`;
+            visualAvatar = `<img src="${urlFotoFinal}" onclick="abrirModalReporte(${rep.id_reportes})" onerror="this.onerror=null; this.outerHTML='<div class=\\'icono-cat\\' style=\\'background: ${bgIcono}; color: ${colorIcono}; cursor:pointer;\\' onclick=\\'abrirModalReporte(${rep.id_reportes})\\'>${sigla}</div>';" style="width: 40px; height: 40px; border-radius: 8px; object-fit: cover; border: 1px solid #dce8e0; cursor: pointer; flex-shrink: 0;" title="Clic para ver ficha completa">`;
         }
 
         let fechaReal = "Pendiente de Sync";
@@ -699,17 +790,17 @@
         }
 
         const descCorta = (rep.descripcion && rep.descripcion.trim() !== '')
-            ? rep.descripcion.substring(0, 60) + (rep.descripcion.length > 60 ? '...' : '')
+            ? rep.descripcion.substring(0, 55) + (rep.descripcion.length > 55 ? '...' : '')
             : 'Sin descripción detallada';
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td>
-            <div style="display: flex; align-items: center; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
               ${visualAvatar}
               <div>
                 <div style="font-weight:600; color: var(--text-main); cursor:pointer;" onclick="abrirModalReporte(${rep.id_reportes})">${rep.categoria || 'Reporte General'} — <span style="color:var(--green-mid);">${rep.titulo}</span></div>
-                <div style="font-size:11.5px; color:#64748b; margin-top:2px;">#${rep.id_reportes} · ${descCorta}</div>
+                <div style="font-size:11px; color:#64748b; margin-top:2px;">#${rep.id_reportes} · ${descCorta}</div>
                 ${badgeBrigada}
               </div>
             </div>
@@ -717,17 +808,17 @@
           <td><span class="badge-prio ${clasePrio}">${prioridad}</span></td>
           <td>
             <select id="${selectIdUnico}" class="status-dropdown ${selectClaseColor}" onchange="actualizarColorSelect(this)">
-                <option value="Pendiente" ${estadoBase === 'PENDIENTE' ? 'selected' : ''}>● Pendiente</option>
-                <option value="En Proceso" ${estadoBase === 'EN PROCESO' ? 'selected' : ''}>● En Proceso</option>
-                <option value="Resuelto" ${estadoBase === 'RESUELTO' ? 'selected' : ''}>● Resuelto</option>
+                <option value="Pendiente" ${estadoBase === 'PENDIENTE' ? 'selected' : ''}>Pendiente</option>
+                <option value="En Proceso" ${estadoBase === 'EN PROCESO' ? 'selected' : ''}>En Proceso</option>
+                <option value="Resuelto" ${estadoBase === 'RESUELTO' ? 'selected' : ''}>Resuelto</option>
             </select>
           </td>
-          <td><div style="font-size:12px; color:#888; font-weight: 500;">${fechaReal}</div></td>
+          <td><div style="font-size:11.5px; color:#888; font-weight: 500;">${fechaReal}</div></td>
           <td>
             <div style="display: flex; align-items: center; gap: 6px;">
-                <button class="btn-ver-detalle" onclick="abrirModalReporte(${rep.id_reportes})" title="Ver descripción, foto y mapa">👁️ Ver</button>
+                <button class="btn-ver-detalle" onclick="abrirModalReporte(${rep.id_reportes})" title="Ver descripción, foto y mapa">Ver</button>
                 <button class="btn-save-confirm" onclick="confirmarYGuardarEstado(${rep.id_reportes}, '${selectIdUnico}', '${estadoCompleto}')">Guardar</button>
-                <button class="btn-action-trash" onclick="archivarReporte(${rep.id_reportes})" title="Liberar/Archivar">🗑️</button>
+                <button class="btn-action-trash" onclick="archivarReporte(${rep.id_reportes})" title="Liberar/Archivar">Archivar</button>
             </div>
           </td>
         `;
@@ -755,14 +846,16 @@
 
       renderizarHistorico(reportesArchivados);
 
-      document.getElementById('badge-total').innerText = contPendientes + contProceso + contResueltos;
-      statTotal.innerText = contPendientes + contProceso + contResueltos;
+      const totalActivos = contPendientes + contProceso + contResueltos;
+      document.getElementById('badge-total').innerText = totalActivos;
+      document.getElementById('contador-lista-header').innerText = `(${totalActivos} activos)`;
+      statTotal.innerText = totalActivos;
       statPendientes.innerText = contPendientes;
       statProceso.innerText = contProceso;
       statResueltos.innerText = contResueltos;
 
     } catch (error) {
-      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#e76f51; padding:20px;">⚠️ Error conectando al servidor.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#e76f51; padding:18px;">Error conectando al servidor.</td></tr>`;
     }
   }
 
@@ -815,7 +908,7 @@ Escribe el número o el nombre:`;
         });
         
         if (response.ok) {
-            alert("¡Cambio guardado exitosamente!");
+            alert("Cambio guardado exitosamente.");
             cargarReportes();
         }
     } catch (error) {
@@ -899,8 +992,8 @@ Escribe el número o el nombre:`;
                 </div>
                 <p style="color: #666; font-size: 13px; margin-bottom: 15px;">${b.especialidad}</p>
                 <div style="background: #f8fafc; padding: 10px; border-radius: 8px; font-size: 12px; color: #475569;">
-                    <strong>📍 Ubicación actual:</strong> ${b.ubicacion}<br>
-                    <strong>📋 Tareas activas:</strong> ${b.tareas}
+                    <strong>Ubicación actual:</strong> ${b.ubicacion}<br>
+                    <strong>Tareas activas:</strong> ${b.tareas}
                 </div>
             </div>`;
         });
@@ -914,17 +1007,14 @@ Escribe el número o el nombre:`;
         const contenedor = document.getElementById('lista-alertas');
         contenedor.innerHTML = '';
         data.forEach(a => {
-            let bg = '#fee2e2', border = '#ef4444', text = '#991b1b', icon = '🚨';
-            if(a.tipo === 'Advertencia') { bg = '#fff7ed'; border = '#f97316'; text = '#9a3412'; icon = '⏱️'; }
-            if(a.tipo === 'Exito') { bg = '#f0fdf4'; border = '#22c55e'; text = '#166534'; icon = '✅'; }
+            let bg = '#fee2e2', border = '#ef4444', text = '#991b1b';
+            if(a.tipo === 'Advertencia') { bg = '#fff7ed'; border = '#f97316'; text = '#9a3412'; }
+            if(a.tipo === 'Exito') { bg = '#f0fdf4'; border = '#22c55e'; text = '#166534'; }
             
             contenedor.innerHTML += `
-            <div style="display: flex; align-items: center; gap: 15px; padding: 15px; background: ${bg}; border-left: 4px solid ${border}; border-radius: 8px; margin-bottom: 15px;">
-                <div style="font-size: 24px;">${icon}</div>
-                <div>
-                    <h4 style="color: ${text}; margin-bottom: 5px;">${a.titulo}</h4>
-                    <p style="color: ${text}; opacity: 0.8; font-size: 13px;">${a.descripcion}</p>
-                </div>
+            <div style="padding: 15px; background: ${bg}; border-left: 4px solid ${border}; border-radius: 8px; margin-bottom: 15px;">
+                <h4 style="color: ${text}; margin-bottom: 5px;">${a.titulo}</h4>
+                <p style="color: ${text}; opacity: 0.85; font-size: 13px;">${a.descripcion}</p>
             </div>`;
         });
     } catch(e) { console.error("Error cargando alertas", e); }
@@ -981,7 +1071,7 @@ Escribe el número o el nombre:`;
       const btn = document.getElementById('btn-ia');
       const divResultado = document.getElementById('resultado-ia');
       
-      btn.innerText = "⏳ Analizando con IA...";
+      btn.innerText = "Analizando con IA...";
       btn.disabled = true;
 
       try {
@@ -995,7 +1085,7 @@ Escribe el número o el nombre:`;
           
           if (data.error) {
               console.error("Error oficial de Google:", data.error);
-              divResultado.innerHTML = `❌ <b>Google dice:</b> ${data.error.message || 'Error desconocido de API'}`;
+              divResultado.innerHTML = `<b>Google dice:</b> ${data.error.message || 'Error desconocido de API'}`;
               return;
           }
 
@@ -1003,14 +1093,14 @@ Escribe el número o el nombre:`;
               const textoIA = data.candidates[0].content.parts[0].text;
               divResultado.innerHTML = `<strong>Resumen Estratégico:</strong><br>${textoIA}`;
           } else {
-              divResultado.innerHTML = `⚠️ Google respondió, pero el mensaje venía vacío.`;
+              divResultado.innerHTML = `Google respondió, pero el mensaje venía vacío.`;
           }
           
       } catch (e) {
           console.error("Error de conexión profunda:", e);
-          divResultado.innerHTML = `❌ El servidor en Render no respondió. Revisa la consola F12.`;
+          divResultado.innerHTML = `El servidor en Render no respondió. Revisa la consola F12.`;
       } finally {
-          btn.innerText = "✨ Generar Análisis Inteligente";
+          btn.innerText = "Generar Análisis Inteligente";
           btn.disabled = false;
       }
   }
