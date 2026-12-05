@@ -63,23 +63,24 @@
   .card-header { padding: 18px 22px 14px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
   .card-title { font-size: 14px; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
 
-  #map { height: 350px; width: 100%; z-index: 1; }
+  #map { height: 380px; width: 100%; z-index: 1; }
   table { width: 100%; border-collapse: collapse; }
   thead th { padding: 11px 22px; text-align: left; font-size: 11px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-soft); background: var(--surface2); border-bottom: 1px solid var(--border); }
   td { padding: 13px 22px; font-size: 13px; color: var(--text-main); vertical-align: middle; border-bottom: 1px solid var(--border); }
+  tbody tr:hover { background: #fafdfb; }
 
   .badge-prio { padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; }
   .prio-alta { background: #fee2e2; color: #ef4444; }
   .prio-media { background: #ffedd5; color: #f97316; }
   .prio-baja { background: #dcfce7; color: #22c55e; }
 
-  .icono-cat { background: #f8fafc; padding: 8px; border-radius: 8px; font-size: 18px; }
+  .icono-cat { background: #f8fafc; padding: 8px; border-radius: 8px; font-size: 18px; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex-shrink: 0; }
 
   .pantalla-seccion { display: none; animation: fadeIn 0.3s; }
   .pantalla-seccion.activa { display: block; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* --- ESTILOS DE LA NUEVA INTERFAZ DE TABLA (DROP-DOWN Y BOTONES) --- */
+  /* --- ESTILOS DE LA INTERFAZ DE TABLA (DROP-DOWN Y BOTONES) --- */
   .status-dropdown {
     border: none; padding: 6px 12px; border-radius: 20px; font-size: 11.5px; font-weight: 600;
     cursor: pointer; outline: none; appearance: none; -webkit-appearance: none; transition: all 0.2s;
@@ -89,7 +90,14 @@
   .select-proceso { background: #e3f2fd; color: #1565c0; border: 1px solid #bbdefb; }
   .select-resuelto { background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
 
-  .btn-save-confirm { background: #457b9d; color: white; border: none; border-radius: 8px; padding: 8px 14px; font-size: 12px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+  .btn-ver-detalle {
+    background: var(--green-pale); color: var(--green-deep); border: 1px solid #b7e4c7;
+    border-radius: 8px; padding: 8px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: background 0.2s; white-space: nowrap;
+  }
+  .btn-ver-detalle:hover { background: #b7e4c7; }
+
+  .btn-save-confirm { background: #457b9d; color: white; border: none; border-radius: 8px; padding: 8px 14px; font-size: 12px; font-weight: 600; cursor: pointer; transition: background 0.2s; white-space: nowrap; }
   .btn-save-confirm:hover { background: #345e78; }
 
   .btn-action-trash { background: #fee2e2; color: #ef4444; border: none; border-radius: 8px; padding: 8px; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
@@ -99,6 +107,37 @@
   .pill-pending { background: #fff3e0; color: #e65100; }
   .pill-process { background: #e3f2fd; color: #1565c0; }
   .pill-done { background: #e8f5e9; color: #2e7d32; }
+
+  /* --- MODAL DE FICHA COMPLETA DEL REPORTE --- */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(3px); z-index: 9999; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.abierto { display: flex; animation: fadeIn 0.2s ease; }
+  .modal-card {
+    background: var(--surface); border-radius: 16px; max-width: 580px; width: 100%;
+    max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 40px rgba(0,0,0,0.25); border: 1px solid var(--border);
+  }
+  .modal-header {
+    padding: 18px 22px; background: var(--green-deep); color: #fff;
+    display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10;
+  }
+  .modal-close {
+    background: rgba(255,255,255,0.15); border: none; color: #fff; width: 32px; height: 32px;
+    border-radius: 8px; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.28); }
+  .modal-body { padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+  .modal-foto {
+    width: 100%; max-height: 300px; object-fit: cover; border-radius: 12px;
+    border: 1px solid var(--border); background: #f8fafc; display: block;
+  }
+  .modal-info-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    background: var(--surface2); padding: 14px; border-radius: 12px; border: 1px solid var(--border);
+  }
+  .modal-label { font-size: 11px; text-transform: uppercase; color: var(--text-soft); font-weight: 700; letter-spacing: 0.4px; }
+  .modal-val { font-size: 13.5px; font-weight: 600; color: var(--text-main); margin-top: 3px; }
 </style>
 </head>
 <body>
@@ -153,7 +192,10 @@
             <div class="stat-card" style="--accent-color:#52b788;"><div class="stat-value" id="stat-resueltos">0</div><div class="stat-label">Resueltos</div></div>
         </div>
         <div class="card">
-          <div class="card-header"><div class="card-title">📍 Mapa de Incidencias en Tiempo Real</div></div>
+          <div class="card-header">
+            <div class="card-title">📍 Mapa de Incidencias en Tiempo Real</div>
+            <span style="font-size:12px; color:var(--text-soft);">Haz clic en un pin o pulsa "👁️ Ver" en la tabla para ubicar un reporte</span>
+          </div>
           <div id="map"></div>
         </div>
         <div class="card">
@@ -161,7 +203,7 @@
           <table>
             <thead>
               <tr>
-                <th>TIPO / UBICACIÓN</th>
+                <th>REPORTE / DESCRIPCIÓN</th>
                 <th>PRIORIDAD</th>
                 <th>ESTADO</th>
                 <th>FECHA</th>
@@ -364,6 +406,51 @@
 
 </main>
 
+<!-- MODAL DE DETALLE COMPLETO DEL REPORTE -->
+<div id="modal-reporte" class="modal-overlay" onclick="if(event.target === this) cerrarModalReporte()">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div>
+        <span id="modal-folio" style="font-size:11px; opacity:0.8; display:block;">REPORTE #0</span>
+        <h3 id="modal-titulo" style="font-size:17px; margin:0;">Título del reporte</h3>
+      </div>
+      <button class="modal-close" onclick="cerrarModalReporte()" title="Cerrar">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="modal-contenedor-foto"></div>
+
+      <div>
+        <div class="modal-label">Descripción Detallada</div>
+        <p id="modal-descripcion" style="margin-top:6px; line-height:1.55; color:var(--text-main); background:#f8fafc; padding:12px; border-radius:10px; border:1px solid var(--border);"></p>
+      </div>
+
+      <div class="modal-info-grid">
+        <div>
+          <div class="modal-label">Categoría</div>
+          <div class="modal-val" id="modal-categoria">-</div>
+        </div>
+        <div>
+          <div class="modal-label">Estado Actual</div>
+          <div class="modal-val" id="modal-estado">-</div>
+        </div>
+        <div>
+          <div class="modal-label">Fecha y Hora</div>
+          <div class="modal-val" id="modal-fecha">-</div>
+        </div>
+        <div>
+          <div class="modal-label">Coordenadas GPS</div>
+          <div class="modal-val" id="modal-coords">-</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:4px;">
+        <button id="btn-ir-mapa" class="btn-save-confirm" style="background:var(--green-mid);">📍 Ubicar en el Mapa</button>
+        <button onclick="cerrarModalReporte()" style="background:#e2e8f0; color:#334155; border:none; border-radius:8px; padding:8px 14px; font-weight:600; cursor:pointer;">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
@@ -373,6 +460,64 @@
       maxZoom: 19, attribution: '© OpenStreetMap'
   }).addTo(mapaEcoRadar);
   const marcadores = L.layerGroup().addTo(mapaEcoRadar);
+  let mapaMarcadoresPorId = {};
+
+  // Funciones del Modal de Detalle y Enfoque en Mapa
+  function abrirModalReporte(idReporte) {
+    const rep = (window.datosGlobales || []).find(r => r.id_reportes === idReporte);
+    if (!rep) return;
+
+    document.getElementById('modal-folio').innerText = `REPORTE #${rep.id_reportes}`;
+    document.getElementById('modal-titulo').innerText = rep.titulo || 'Sin título';
+    document.getElementById('modal-descripcion').innerText = (rep.descripcion && rep.descripcion.trim() !== '')
+      ? rep.descripcion
+      : 'El ciudadano no agregó una descripción detallada.';
+    document.getElementById('modal-categoria').innerText = rep.categoria || 'General';
+    document.getElementById('modal-estado').innerText = rep.estado || 'Pendiente';
+    document.getElementById('modal-fecha').innerText = rep.fecha
+      ? new Date(rep.fecha).toLocaleString('es-MX', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+      : 'Sin fecha registrada';
+    document.getElementById('modal-coords').innerText = (rep.latitud && rep.longitud)
+      ? `${Number(rep.latitud).toFixed(5)}, ${Number(rep.longitud).toFixed(5)}`
+      : 'Sin ubicación GPS';
+
+    const contFoto = document.getElementById('modal-contenedor-foto');
+    if (rep.fotografia && rep.fotografia.trim() !== '') {
+      const urlFoto = rep.fotografia.startsWith('http')
+        ? rep.fotografia
+        : `https://ecoradar-api.onrender.com/uploads/${rep.fotografia}`;
+      contFoto.innerHTML = `<img src="${urlFoto}" class="modal-foto" alt="Evidencia del reporte" onerror="this.outerHTML='<div style=\\'padding:20px; text-align:center; background:#f8fafc; border-radius:10px; color:#64748b;\\'>📷 La imagen no pudo cargarse desde el servidor</div>';">`;
+    } else {
+      contFoto.innerHTML = `<div style="padding:18px; text-align:center; background:#f8fafc; border-radius:10px; border:1px dashed #cbd5e1; color:#64748b; font-size:13px;">📷 Este reporte fue enviado sin fotografía</div>`;
+    }
+
+    const btnMapa = document.getElementById('btn-ir-mapa');
+    if (rep.latitud && rep.longitud) {
+      btnMapa.style.display = 'inline-block';
+      btnMapa.onclick = () => enfocarEnMapa(rep.id_reportes, rep.latitud, rep.longitud);
+    } else {
+      btnMapa.style.display = 'none';
+    }
+
+    document.getElementById('modal-reporte').classList.add('abierto');
+  }
+
+  function cerrarModalReporte() {
+    document.getElementById('modal-reporte').classList.remove('abierto');
+  }
+
+  function enfocarEnMapa(idReporte, lat, lng) {
+    cerrarModalReporte();
+    const mapaEl = document.getElementById('map');
+    mapaEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => {
+      mapaEcoRadar.invalidateSize();
+      mapaEcoRadar.setView([lat, lng], 17);
+      if (mapaMarcadoresPorId[idReporte]) {
+        mapaMarcadoresPorId[idReporte].openPopup();
+      }
+    }, 300);
+  }
 
   // 2. Motor de Navegación del Menú
   function cambiarPantalla(pantallaId, elementoMenu) {
@@ -387,7 +532,6 @@
     pantallaDestino.classList.add('activa');
     elementoMenu.classList.add('active');
 
-    // Redibujar el mapa de Leaflet si volvemos al Dashboard
     if (pantallaId === 'pantalla-dashboard') {
         setTimeout(() => { window.dispatchEvent(new Event('resize')); }, 150);
     }
@@ -453,7 +597,6 @@
         }
   }
 
-  // Eliminar permanentemente un reporte del histórico (spam/mal intencionado)
   async function depurarReporte(id) {
     const confirmar = confirm(`⚠️ ¿Eliminar permanentemente el reporte #${id}?\n\nEsta acción no se puede deshacer. El reporte se borrará de la base de datos y no aparecerá en el análisis de IA.`);
     if (!confirmar) return;
@@ -464,7 +607,6 @@
         });
 
         if (response.ok) {
-            // Eliminar la fila visualmente sin recargar toda la tabla
             const fila = document.getElementById(`fila-historico-${id}`);
             if (fila) {
                 fila.style.transition = 'opacity 0.3s';
@@ -493,22 +635,21 @@
       window.datosGlobales = reportes;
       
       tbody.innerHTML = '';
-      marcadores.clearLayers(); 
+      marcadores.clearLayers();
+      mapaMarcadoresPorId = {};
       let contPendientes = 0; let contProceso = 0; let contResueltos = 0;
-let reportesArchivados = []; // NUEVO ARREGLO PARA HISTORICO
-
+      let reportesArchivados = [];
 
       reportes.forEach(rep => {
         let estadoCompleto = rep.estado || 'Pendiente';
         let estadoNormalizado = estadoCompleto.trim().toUpperCase();
         
-        // Estado base para los contadores y colores
         let estadoBase = "PENDIENTE";
         if(estadoNormalizado.includes('EN PROCESO')) estadoBase = "EN PROCESO";
         if(estadoNormalizado.includes('RESUELTO')) estadoBase = "RESUELTO";
         if(estadoNormalizado.includes('LIBERADO') || estadoNormalizado.includes('ARCHIVADO')) {
-            reportesArchivados.push(rep); // Guardar para el histórico
-            return; // Detiene el dibujado en la tabla principal
+            reportesArchivados.push(rep);
+            return;
         } 
 
         if(estadoBase === 'PENDIENTE') contPendientes++;
@@ -527,29 +668,28 @@ let reportesArchivados = []; // NUEVO ARREGLO PARA HISTORICO
         if(catText.includes('inunda')) { icono = '🌊'; bgIcono = '#93c5fd'; prioridad = 'Alta'; clasePrio = 'prio-alta'; }
         if(catText.includes('quema') || catText.includes('fuego') || catText.includes('incendio')) { icono = '🔥'; bgIcono = '#fca5a5'; prioridad = 'Alta'; clasePrio = 'prio-alta'; }
 
-        // Colores del select menú
         let selectClaseColor = "select-pendiente";
         if(estadoBase === 'EN PROCESO') selectClaseColor = "select-proceso";
         if(estadoBase === 'RESUELTO') selectClaseColor = "select-resuelto";
 
         const selectIdUnico = `status-select-${rep.id_reportes}`;
 
-        // Lógica de Gafete Ninja
-       // LÓGICA DE GAFETE INTELIGENTE
         let badgeBrigada = "";
         if (estadoCompleto.includes('-')) {
             let nombreBrigada = estadoCompleto.split('-')[1].trim();
             badgeBrigada = `<div style="margin-top:5px; font-size:10.5px; font-weight:bold; color:#0369a1; background:#e0f2fe; padding:3px 8px; border-radius:6px; display:inline-block;">👷‍♂️ Equipo asignado: ${nombreBrigada}</div>`;
         }
 
-        // --- EL TOQUE PREMIUM: FOTO vs EMOJI (CON ESCUDO DE ERROR) ---
-        let visualAvatar = `<div class="icono-cat" style="background: ${bgIcono};">${icono}</div>`;
+        let urlFotoFinal = "";
         if (rep.fotografia && rep.fotografia.trim() !== "") {
-            let urlFoto = rep.fotografia.startsWith('http') ? rep.fotografia : `https://ecoradar-api.onrender.com/uploads/${rep.fotografia}`;
-            visualAvatar = `<img src="${urlFoto}" onerror="this.onerror=null; this.outerHTML='<div class=\\'icono-cat\\' style=\\'background: ${bgIcono};\\'>${icono}</div>';" style="width: 40px; height: 40px; border-radius: 8px; object-fit: cover; border: 1px solid #dce8e0; cursor: pointer;" title="Ver foto">`;
+            urlFotoFinal = rep.fotografia.startsWith('http') ? rep.fotografia : `https://ecoradar-api.onrender.com/uploads/${rep.fotografia}`;
         }
 
-        // --- LÓGICA DE FECHA REAL ---
+        let visualAvatar = `<div class="icono-cat" style="background: ${bgIcono}; cursor:pointer;" onclick="abrirModalReporte(${rep.id_reportes})" title="Ver ficha completa">${icono}</div>`;
+        if (urlFotoFinal) {
+            visualAvatar = `<img src="${urlFotoFinal}" onclick="abrirModalReporte(${rep.id_reportes})" onerror="this.onerror=null; this.outerHTML='<div class=\\'icono-cat\\' style=\\'background: ${bgIcono}; cursor:pointer;\\' onclick=\\'abrirModalReporte(${rep.id_reportes})\\'>${icono}</div>';" style="width: 44px; height: 44px; border-radius: 8px; object-fit: cover; border: 1px solid #dce8e0; cursor: pointer; flex-shrink: 0;" title="Clic para ver ficha completa">`;
+        }
+
         let fechaReal = "Pendiente de Sync";
         if (rep.fecha) {
             const dateObj = new Date(rep.fecha);
@@ -558,21 +698,23 @@ let reportesArchivados = []; // NUEVO ARREGLO PARA HISTORICO
             }
         }
 
+        const descCorta = (rep.descripcion && rep.descripcion.trim() !== '')
+            ? rep.descripcion.substring(0, 60) + (rep.descripcion.length > 60 ? '...' : '')
+            : 'Sin descripción detallada';
+
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td>
             <div style="display: flex; align-items: center; gap: 12px;">
               ${visualAvatar}
               <div>
-                <div style="font-weight:600; color: var(--text-main);">${rep.categoria || 'Reporte General'}</div>
-                <div style="font-size:11px; color:#888;">📍 #${rep.id_reportes} - ${rep.titulo}</div>
+                <div style="font-weight:600; color: var(--text-main); cursor:pointer;" onclick="abrirModalReporte(${rep.id_reportes})">${rep.categoria || 'Reporte General'} — <span style="color:var(--green-mid);">${rep.titulo}</span></div>
+                <div style="font-size:11.5px; color:#64748b; margin-top:2px;">#${rep.id_reportes} · ${descCorta}</div>
                 ${badgeBrigada}
               </div>
             </div>
           </td>
           <td><span class="badge-prio ${clasePrio}">${prioridad}</span></td>
-          
-          
           <td>
             <select id="${selectIdUnico}" class="status-dropdown ${selectClaseColor}" onchange="actualizarColorSelect(this)">
                 <option value="Pendiente" ${estadoBase === 'PENDIENTE' ? 'selected' : ''}>● Pendiente</option>
@@ -580,34 +722,39 @@ let reportesArchivados = []; // NUEVO ARREGLO PARA HISTORICO
                 <option value="Resuelto" ${estadoBase === 'RESUELTO' ? 'selected' : ''}>● Resuelto</option>
             </select>
           </td>
-          
-         <td><div style="font-size:12px; color:#888; font-weight: 500;">${fechaReal}</div></td>
-          
+          <td><div style="font-size:12px; color:#888; font-weight: 500;">${fechaReal}</div></td>
           <td>
-            <div style="display: flex; align-items: center; gap: 8px;">
-                <button class="btn-save-confirm" 
-                        onclick="confirmarYGuardarEstado(${rep.id_reportes}, '${selectIdUnico}', '${estadoCompleto}')">Guardar</button>
-                <button class="btn-action-trash" 
-                        onclick="archivarReporte(${rep.id_reportes})" title="Liberar/Archivar">🗑️</button>
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <button class="btn-ver-detalle" onclick="abrirModalReporte(${rep.id_reportes})" title="Ver descripción, foto y mapa">👁️ Ver</button>
+                <button class="btn-save-confirm" onclick="confirmarYGuardarEstado(${rep.id_reportes}, '${selectIdUnico}', '${estadoCompleto}')">Guardar</button>
+                <button class="btn-action-trash" onclick="archivarReporte(${rep.id_reportes})" title="Liberar/Archivar">🗑️</button>
             </div>
           </td>
         `;
         tbody.appendChild(tr);
 
         if (rep.latitud && rep.longitud) {
-          L.marker([rep.latitud, rep.longitud])
-            .bindPopup(`<b>${rep.categoria}</b><br>Estado: ${estadoBase}`)
+          const imgPopup = urlFotoFinal ? `<img src="${urlFotoFinal}" style="width:100%; height:95px; object-fit:cover; border-radius:6px; margin-bottom:6px;">` : '';
+          const marcador = L.marker([rep.latitud, rep.longitud])
+            .bindPopup(`
+              <div style="min-width:190px; font-family:'DM Sans',sans-serif;">
+                ${imgPopup}
+                <div style="font-weight:700; color:#1a4731; font-size:13px;">#${rep.id_reportes} · ${rep.categoria || 'Reporte'}</div>
+                <div style="font-weight:600; font-size:12px; margin:2px 0;">${rep.titulo}</div>
+                <div style="font-size:11.5px; color:#475569; margin-bottom:6px;">${descCorta}</div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:11px; font-weight:700;">Estado: ${estadoBase}</span>
+                  <button onclick="abrirModalReporte(${rep.id_reportes})" style="background:#1a4731; color:#fff; border:none; border-radius:4px; padding:3px 8px; font-size:11px; cursor:pointer;">Ver ficha</button>
+                </div>
+              </div>
+            `)
             .addTo(marcadores);
+          mapaMarcadoresPorId[rep.id_reportes] = marcador;
         }
       });
 
-      // --- DIBUJAR EL HISTÓRICO ---
       renderizarHistorico(reportesArchivados);
 
-      // Actualizar Dashboard
-      document.getElementById('badge-total').innerText = contPendientes + contProceso + contResueltos;
-
-      // Actualizar Dashboard
       document.getElementById('badge-total').innerText = contPendientes + contProceso + contResueltos;
       statTotal.innerText = contPendientes + contProceso + contResueltos;
       statPendientes.innerText = contPendientes;
@@ -647,7 +794,7 @@ Escribe el número o el nombre:`;
       let brigada = prompt(mensaje);
       
       if (!brigada) {
-          cargarReportes(); // Deshacer visualmente
+          cargarReportes();
           return;
       }
       
@@ -657,7 +804,7 @@ Escribe el número o el nombre:`;
       if(brigada === "4") brigada = "Alumbrado Público";
       if(brigada === "5") brigada = "Protección Civil";
 
-      estadoFinalGuardar = `En Proceso - ${brigada}`; // Se une para guardarlo
+      estadoFinalGuardar = `En Proceso - ${brigada}`;
     }
 
     try {
@@ -712,11 +859,12 @@ Escribe el número o el nombre:`;
     if (!window.datosGlobales || window.datosGlobales.length === 0) {
         alert("Aún no hay datos cargados para exportar."); return;
     }
-    let csvContent = "data:text/csv;charset=utf-8,ID,Titulo,Categoria,Latitud,Longitud,Estado\n";
+    let csvContent = "data:text/csv;charset=utf-8,ID,Titulo,Descripcion,Categoria,Latitud,Longitud,Estado\n";
     window.datosGlobales.forEach(rep => {
-        let tituloLimpio = rep.titulo.replace(/,/g, ""); 
+        let tituloLimpio = (rep.titulo || '').replace(/,/g, ""); 
+        let descLimpia = (rep.descripcion || '').replace(/,/g, " ").replace(/\n/g, " ");
         let categoriaLimpia = (rep.categoria || '').replace(/,/g, "");
-        let fila = `${rep.id_reportes},"${tituloLimpio}","${categoriaLimpia}",${rep.latitud},${rep.longitud},${rep.estado}`;
+        let fila = `${rep.id_reportes},"${tituloLimpio}","${descLimpia}","${categoriaLimpia}",${rep.latitud},${rep.longitud},${rep.estado}`;
         csvContent += fila + "\n";
     });
     const encodedUri = encodeURI(csvContent);
@@ -733,10 +881,9 @@ Escribe el número o el nombre:`;
   setInterval(cargarReportes, 30000);
 
   // =========================================================
-  // CARGA DINÁMICA DE LAS NUEVAS TABLAS DE MYSQL
+  // CARGA DINÁMICA DE LAS TABLAS DE MYSQL
   // =========================================================
 
-  // 1. Cargar Brigadas (Equipos de Campo)
   async function cargarBrigadas() {
     try {
         const res = await fetch('https://ecoradar-api.onrender.com/api/brigadas');
@@ -760,7 +907,6 @@ Escribe el número o el nombre:`;
     } catch(e) { console.error("Error cargando brigadas", e); }
   }
 
-  // 2. Cargar Alertas
   async function cargarAlertas() {
     try {
         const res = await fetch('https://ecoradar-api.onrender.com/api/alertas');
@@ -784,7 +930,6 @@ Escribe el número o el nombre:`;
     } catch(e) { console.error("Error cargando alertas", e); }
   }
 
-  // 3. Cargar Zonas Urbanas
   async function cargarZonas() {
     try {
         const res = await fetch('https://ecoradar-api.onrender.com/api/zonas');
@@ -806,7 +951,6 @@ Escribe el número o el nombre:`;
     } catch(e) { console.error("Error cargando zonas", e); }
   }
 
-  // 4. Cargar Usuarios
   async function cargarUsuarios() {
     try {
         const res = await fetch('https://ecoradar-api.onrender.com/api/usuarios');
@@ -827,13 +971,12 @@ Escribe el número o el nombre:`;
     } catch(e) { console.error("Error cargando usuarios", e); }
   }
 
-  // Ejecutar todo cuando inicie la página
   cargarBrigadas();
   cargarAlertas();
   cargarZonas();
   cargarUsuarios();
 
-// --- MAGIA DE LA IA (VERSIÓN CON DIAGNÓSTICO) ---
+  // --- ANÁLISIS IA ---
   async function generarAnalisisIA() {
       const btn = document.getElementById('btn-ia');
       const divResultado = document.getElementById('resultado-ia');
@@ -850,14 +993,12 @@ Escribe el número o el nombre:`;
           
           const data = await res.json();
           
-          // 1. Verificar si Google nos mandó un regaño (Error de API Key)
           if (data.error) {
               console.error("Error oficial de Google:", data.error);
               divResultado.innerHTML = `❌ <b>Google dice:</b> ${data.error.message || 'Error desconocido de API'}`;
               return;
           }
 
-          // 2. Si todo sale bien, pintamos el resumen
           if (data.candidates && data.candidates.length > 0) {
               const textoIA = data.candidates[0].content.parts[0].text;
               divResultado.innerHTML = `<strong>Resumen Estratégico:</strong><br>${textoIA}`;
@@ -867,7 +1008,7 @@ Escribe el número o el nombre:`;
           
       } catch (e) {
           console.error("Error de conexión profunda:", e);
-          divResultado.innerHTML = `❌ El servidor de Go en Render no respondió. Revisa la consola F12.`;
+          divResultado.innerHTML = `❌ El servidor en Render no respondió. Revisa la consola F12.`;
       } finally {
           btn.innerText = "✨ Generar Análisis Inteligente";
           btn.disabled = false;
