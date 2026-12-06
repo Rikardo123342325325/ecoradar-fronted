@@ -49,7 +49,7 @@
   .main-content { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
   .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 28px; height: 56px; display: flex; align-items: center; gap: 16px; position: sticky; top: 0; z-index: 50; }
   .page-title { font-family: 'Fraunces', serif; font-size: 19px; font-weight: 600; color: var(--green-deep); flex: 1; }
-  .export-btn { display: flex; align-items: center; gap: 7px; background: var(--green-deep); color: #fff; border: none; border-radius: 9px; padding: 8px 15px; font-size: 12.5px; font-weight: 600; cursor: pointer; text-decoration: none; }
+  .export-btn { display: inline-flex; align-items: center; gap: 7px; background: var(--green-deep); color: #fff; border: none; border-radius: 9px; padding: 8px 15px; font-size: 12.5px; font-weight: 600; cursor: pointer; text-decoration: none; }
   .export-btn:hover { background: var(--green-mid); }
 
   .content { padding: 20px 28px; display: flex; flex-direction: column; gap: 18px; }
@@ -61,12 +61,35 @@
   .stat-label { font-size: 12px; color: var(--text-mid); font-weight: 500; }
 
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
-  .card-header { padding: 13px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); gap: 12px; }
+  .card-header { padding: 13px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap; }
   .card-title { font-size: 13.5px; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
+
+  /* BARRA DE FILTRO RÁPIDO */
+  .filter-bar {
+    padding: 11px 20px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.2fr auto;
+    gap: 10px;
+    align-items: center;
+  }
+  .filter-input, .filter-select {
+    width: 100%;
+    padding: 7px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    font-family: inherit;
+    font-size: 12.5px;
+    color: var(--text-main);
+    outline: none;
+  }
+  .filter-input:focus, .filter-select:focus { border-color: var(--green-mid); }
 
   /* MAPA AMPLIO Y MAXIMIZABLE */
   .map-card { transition: all 0.25s ease; }
-  #map { height: 540px; width: 100%; z-index: 1; transition: height 0.25s ease; }
+  #map { height: 520px; width: 100%; z-index: 1; transition: height 0.25s ease; }
 
   .map-card.maximizado {
     position: fixed;
@@ -84,33 +107,33 @@
 
   /* LISTA DE REPORTES COMPACTA Y PLEGABLE */
   .reportes-wrapper {
-    max-height: 250px;
+    max-height: 290px;
     overflow-y: auto;
     transition: max-height 0.25s ease;
   }
-  .reportes-card.reducido .reportes-wrapper {
+  .reportes-card.reducido .reportes-wrapper,
+  .reportes-card.reducido .filter-bar {
     max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-bottom: none;
     overflow: hidden;
   }
-  .reportes-card.reducido .card-header {
-    border-bottom: none;
-  }
+  .reportes-card.reducido .card-header { border-bottom: none; }
 
   .btn-panel-toggle {
     background: var(--surface2);
     color: var(--green-deep);
     border: 1px solid var(--border);
     border-radius: 7px;
-    padding: 5px 11px;
+    padding: 6px 11px;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.18s;
+    white-space: nowrap;
   }
-  .btn-panel-toggle:hover {
-    background: var(--green-pale);
-    border-color: #b7e4c7;
-  }
+  .btn-panel-toggle:hover { background: var(--green-pale); border-color: #b7e4c7; }
 
   table { width: 100%; border-collapse: collapse; }
   thead th { padding: 9px 18px; text-align: left; font-size: 10.5px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-soft); background: var(--surface2); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 2; }
@@ -128,7 +151,6 @@
   .pantalla-seccion.activa { display: block; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* CONTROLES DE TABLA */
   .status-dropdown {
     border: none; padding: 5px 11px; border-radius: 20px; font-size: 11.5px; font-weight: 600;
     cursor: pointer; outline: none; transition: all 0.2s;
@@ -162,7 +184,7 @@
   }
   .modal-overlay.abierto { display: flex; animation: fadeIn 0.2s ease; }
   .modal-card {
-    background: var(--surface); border-radius: 16px; max-width: 640px; width: 100%;
+    background: var(--surface); border-radius: 16px; max-width: 650px; width: 100%;
     max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 40px rgba(0,0,0,0.25); border: 1px solid var(--border);
   }
   .modal-header {
@@ -186,7 +208,6 @@
   .modal-label { font-size: 11px; text-transform: uppercase; color: var(--text-soft); font-weight: 700; letter-spacing: 0.4px; }
   .modal-val { font-size: 13.5px; font-weight: 600; color: var(--text-main); margin-top: 3px; }
 
-  /* TARJETAS DE SELECCIÓN DE BRIGADA EN EL MODAL */
   .brigada-option {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 12px;
@@ -195,6 +216,11 @@
   .brigada-option:hover { border-color: var(--green-mid); background: #f0fdf4; }
   .brigada-option.seleccionada { border-color: var(--green-deep); background: var(--green-pale); }
   .brigada-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; background: var(--green-deep); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+
+  /* KPIs EN ESTADÍSTICAS */
+  .kpi-mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+  .kpi-mini { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .kpi-mini-num { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 600; color: var(--green-deep); margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -214,7 +240,7 @@
     <div class="nav-label">GESTIÓN</div>
     <div class="nav-item" onclick="cambiarPantalla('pantalla-equipos', this); cargarBrigadas();"><span class="nav-dot"></span> Equipos de Campo</div>
     <div class="nav-item" onclick="cambiarPantalla('pantalla-alertas', this)"><span class="nav-dot"></span> Alertas <span class="badge" style="background: #f4a261;">3</span></div>
-    <div class="nav-item" onclick="cambiarPantalla('pantalla-estadisticas', this)"><span class="nav-dot"></span> Estadísticas</div>
+    <div class="nav-item" onclick="cambiarPantalla('pantalla-estadisticas', this); actualizarEstadisticasReales();"><span class="nav-dot"></span> Estadísticas</div>
     <div class="nav-item" onclick="cambiarPantalla('pantalla-zonas', this)"><span class="nav-dot"></span> Zonas Urbanas</div>
 
     <div class="nav-label">SISTEMA</div>
@@ -239,7 +265,7 @@
     <div id="pantalla-dashboard" class="pantalla-seccion activa">
       <header class="topbar">
         <div class="page-title">Dashboard Operativo</div>
-        <button class="export-btn" onclick="exportarDatos()">Exportar CSV</button>
+        <button class="export-btn" onclick="exportarDatos()">Exportar CSV Detallado</button>
       </header>
       <div class="content">
         <div class="stats-grid">
@@ -265,6 +291,29 @@
             <div class="card-title">Lista de Reportes <span id="contador-lista-header" style="font-size:11.5px; color:var(--text-soft); font-weight:500;">(0 activos)</span></div>
             <button class="btn-panel-toggle" id="btn-toggle-reportes" onclick="togglePanelReportes()">Reducir Lista</button>
           </div>
+
+          <!-- BARRA DE FILTRO RÁPIDO -->
+          <div class="filter-bar">
+            <input type="text" id="filtro-texto" class="filter-input" placeholder="Buscar por folio (#), título, descripción o categoría..." oninput="aplicarFiltrosReportes()">
+            <select id="filtro-estado" class="filter-select" onchange="aplicarFiltrosReportes()">
+              <option value="TODOS">Estado: Todos</option>
+              <option value="PENDIENTE">Pendiente</option>
+              <option value="EN PROCESO">En Proceso</option>
+              <option value="RESUELTO">Resuelto</option>
+            </select>
+            <select id="filtro-prioridad" class="filter-select" onchange="aplicarFiltrosReportes()">
+              <option value="TODAS">Prioridad: Todas</option>
+              <option value="Alta">Alta</option>
+              <option value="Media">Media</option>
+              <option value="Baja">Baja</option>
+            </select>
+            <select id="filtro-brigada" class="filter-select" onchange="aplicarFiltrosReportes()">
+              <option value="TODAS">Brigada: Todas</option>
+              <option value="SIN_ASIGNAR">Sin asignar</option>
+            </select>
+            <button class="btn-panel-toggle" onclick="limpiarFiltrosReportes()">Limpiar</button>
+          </div>
+
           <div class="reportes-wrapper">
             <table>
               <thead>
@@ -285,7 +334,6 @@
       </div>
     </div>
 
-    <!-- EQUIPOS DE CAMPO CONECTADO A MYSLQ Y BRIGADAS_ECO.HTML -->
     <div id="pantalla-equipos" class="pantalla-seccion">
       <header class="topbar">
         <div class="page-title">Gestión de Brigadas y Equipos de Campo</div>
@@ -316,41 +364,62 @@
       </div>
     </div>
 
+    <!-- ANÁLISIS Y ESTADÍSTICAS CON CÁLCULO REAL + EXPORTACIÓN PDF DEL HISTÓRICO -->
     <div id="pantalla-estadisticas" class="pantalla-seccion">
-      <header class="topbar"><div class="page-title">Análisis y Estadísticas</div></header>
+      <header class="topbar">
+        <div class="page-title">Análisis y Estadísticas</div>
+        <button class="export-btn" onclick="exportarHistoricoPDF()">Exportar Histórico PDF</button>
+      </header>
       <div class="content">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-            <div class="card" style="padding: 20px;" id="graficas-categorias">
-                <h3 style="margin-bottom: 20px; color: var(--green-deep);">Reportes por Categoría</h3>
-                <div style="margin-bottom: 15px;">
-                    <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px;"><span>Basura y Limpieza</span><span id="stat-basura">45%</span></div>
-                    <div style="background: #e2e8f0; height: 8px; border-radius: 4px;"><div style="background: #f4a261; width: 45%; height: 100%; border-radius: 4px;"></div></div>
-                </div>
-                <div style="margin-bottom: 15px;">
-                    <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px;"><span>Baches y Pavimentación</span><span id="stat-baches">30%</span></div>
-                    <div style="background: #e2e8f0; height: 8px; border-radius: 4px;"><div style="background: #e76f51; width: 30%; height: 100%; border-radius: 4px;"></div></div>
-                </div>
-                <div style="margin-bottom: 15px;">
-                    <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px;"><span>Fugas de Agua</span><span id="stat-agua">25%</span></div>
-                    <div style="background: #e2e8f0; height: 8px; border-radius: 4px;"><div style="background: #457b9d; width: 25%; height: 100%; border-radius: 4px;"></div></div>
+        <div class="kpi-mini-grid">
+          <div class="kpi-mini">
+            <div class="modal-label">Tasa de Resolución Global</div>
+            <div class="kpi-mini-num" id="kpi-tasa-resolucion">0%</div>
+            <div style="font-size:12px; color:var(--text-soft); margin-top:4px;" id="kpi-tasa-detalle">0 de 0 reportes atendidos</div>
+          </div>
+          <div class="kpi-mini">
+            <div class="modal-label">Reportes con Evidencia en Campo</div>
+            <div class="kpi-mini-num" id="kpi-con-evidencia" style="color:var(--green-mid);">0</div>
+            <div style="font-size:12px; color:var(--text-soft); margin-top:4px;">Verificados con fotografía de brigada</div>
+          </div>
+          <div class="kpi-mini">
+            <div class="modal-label">Categoría con Mayor Incidencia</div>
+            <div class="kpi-mini-num" id="kpi-top-categoria" style="font-size:20px; padding-top:6px;">Sin datos</div>
+            <div style="font-size:12px; color:var(--text-soft); margin-top:4px;" id="kpi-top-detalle">Calculado desde registros activos</div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px;">
+            <div class="card" style="padding: 20px;">
+                <h3 style="margin-bottom: 18px; color: var(--green-deep);">Distribución Real por Categoría</h3>
+                <div id="graficas-categorias-dinamicas">
+                  <p style="color:var(--text-soft); font-size:13px;">Calculando distribución desde la base de datos...</p>
                 </div>
             </div>
-            <div class="card" style="padding: 20px;">
-                <h3 style="margin-bottom: 20px; color: var(--green-deep);">Eficiencia de Respuesta</h3>
-                <div style="text-align: center; padding: 30px 0;">
-                    <div style="font-size: 48px; font-weight: bold; color: var(--green-light);" id="tiempo-promedio">24h</div>
-                    <p style="color: #666; margin-top: 10px;">Tiempo promedio de atención</p>
+            <div class="card" style="padding: 20px; display:flex; flex-direction:column; justify-content:center;">
+                <h3 style="margin-bottom: 12px; color: var(--green-deep);">Eficiencia de Respuesta</h3>
+                <div style="text-align: center; padding: 20px 0;">
+                    <div style="font-size: 44px; font-weight: 700; color: var(--green-mid);" id="tiempo-promedio">--</div>
+                    <p style="color: var(--text-mid); font-size:13px; margin-top: 8px;" id="subtitulo-tiempo-promedio">Tiempo promedio entre creación y actualización</p>
                 </div>
             </div>
         </div>
-        <div class="card" style="margin-top: 20px; padding: 20px; border-left: 5px solid var(--green-light);">
-            <h3 style="margin-bottom: 10px;">Copiloto EcoRadar IA</h3>
-            <p style="font-size: 13px; color: #666; margin-bottom: 15px;">Pulsa para generar un análisis estratégico basado en los reportes del mes.</p>
+
+        <div class="card" style="padding: 20px; border-left: 5px solid var(--green-light);">
+            <h3 style="margin-bottom: 8px;">Copiloto EcoRadar IA</h3>
+            <p style="font-size: 13px; color: #666; margin-bottom: 14px;">Genera un diagnóstico estratégico basado en los reportes registrados.</p>
             <button class="btn-save-confirm" onclick="generarAnalisisIA()" id="btn-ia">Generar Análisis Inteligente</button>
             <div id="resultado-ia" style="margin-top: 15px; font-size: 14px; line-height: 1.6; color: var(--text-main); white-space: pre-wrap;"></div>
         </div>
-        <div class="card" style="margin-top: 20px; padding: 20px;">
-            <h3 style="margin-bottom: 15px; color: var(--green-deep);">Histórico de Reportes (Archivados)</h3>
+
+        <div class="card" style="padding: 20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap:wrap; gap:10px;">
+              <div>
+                <h3 style="color: var(--green-deep);">Histórico de Reportes (Archivados)</h3>
+                <p style="font-size:12px; color:var(--text-soft);">Registros liberados organizados por mes con descarga de ficha individual o consolidado PDF.</p>
+              </div>
+              <button class="export-btn" onclick="exportarHistoricoPDF()">Descargar PDF del Histórico</button>
+            </div>
             <div id="historico-meses">
                 <p style="color:#888; font-size:13px; text-align:center; padding: 20px;">Cargando histórico...</p>
             </div>
@@ -405,7 +474,7 @@
 
 </main>
 
-<!-- MODAL 1: ASIGNAR BRIGADA AL REPORTE (REEMPLAZA EL PROMPT ANTIGUO) -->
+<!-- MODAL 1: ASIGNAR BRIGADA AL REPORTE -->
 <div id="modal-asignar-brigada" class="modal-overlay" onclick="if(event.target === this) cerrarModalAsignacion(true)">
   <div class="modal-card" style="max-width: 520px;">
     <div class="modal-header">
@@ -417,16 +486,11 @@
     </div>
     <div class="modal-body">
       <p style="font-size:13px; color:var(--text-mid);">Elige una cuadrilla activa dada de alta en el sistema para atender este reporte:</p>
-      
-      <div id="lista-opciones-brigadas" style="display:flex; flex-direction:column; gap:8px; max-height:260px; overflow-y:auto;">
-        <div style="padding:14px; text-align:center; color:var(--text-soft);">Cargando cuadrillas disponibles...</div>
-      </div>
-
+      <div id="lista-opciones-brigadas" style="display:flex; flex-direction:column; gap:8px; max-height:260px; overflow-y:auto;"></div>
       <div style="border-top:1px solid var(--border); padding-top:12px;">
         <label style="display:block; font-size:11.5px; font-weight:600; color:var(--text-mid); margin-bottom:5px;">O escribe el nombre de una cuadrilla externa:</label>
         <input type="text" id="input-brigada-manual" placeholder="Ej. Brigada Arturo Vidal - CFE" oninput="limpiarSeleccionTarjetaBrigada()" style="width:100%; padding:9px 12px; border:1px solid var(--border); border-radius:8px; font-size:13px;">
       </div>
-
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:4px;">
         <a href="Brigadas_Eco.html" target="_blank" style="font-size:12px; color:var(--green-mid); font-weight:600; text-decoration:none;">+ Dar de alta nueva brigada</a>
         <div style="display:flex; gap:8px;">
@@ -438,7 +502,7 @@
   </div>
 </div>
 
-<!-- MODAL 2: FICHA COMPLETA DEL REPORTE (ANTES Y DESPUÉS DEL BRIGADISTA) -->
+<!-- MODAL 2: FICHA COMPLETA DEL REPORTE CON EXPORTACIÓN PDF -->
 <div id="modal-reporte" class="modal-overlay" onclick="if(event.target === this) cerrarModalReporte()">
   <div class="modal-card">
     <div class="modal-header">
@@ -482,7 +546,8 @@
         </div>
       </div>
 
-      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:4px;">
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:4px; flex-wrap:wrap;">
+        <button id="btn-exportar-ficha-pdf" class="export-btn" style="background:var(--green-deep);">Generar Ficha PDF</button>
         <button id="btn-ir-mapa" class="btn-save-confirm" style="background:var(--green-mid);">Ubicar en el Mapa</button>
         <button onclick="cerrarModalReporte()" style="background:#e2e8f0; color:#334155; border:none; border-radius:8px; padding:8px 14px; font-weight:600; cursor:pointer;">Cerrar</button>
       </div>
@@ -503,13 +568,41 @@
   let brigadasActivasGlobal = [];
   let asignacionPendienteCtx = null;
   let brigadaSeleccionadaModal = "";
+  let reportesArchivadosGlobal = [];
+
+  function obtenerMetaCategoria(categoriaStr) {
+    let sigla = 'REP', bgIcono = '#f1f5f9', colorIcono = '#334155', prioridad = 'Baja', clasePrio = 'prio-baja';
+    const catText = (categoriaStr || '').toLowerCase();
+    if(catText.includes('basura')) { sigla = 'BAS'; bgIcono = '#fef08a'; colorIcono = '#854d0e'; prioridad = 'Media'; clasePrio = 'prio-media'; }
+    if(catText.includes('agua') || catText.includes('fuga') || catText.includes('drenaje')) { sigla = 'AGU'; bgIcono = '#bfdbfe'; colorIcono = '#1e40af'; prioridad = 'Alta'; clasePrio = 'prio-alta'; }
+    if(catText.includes('bache') || catText.includes('pavimento')) { sigla = 'BCH'; bgIcono = '#fecaca'; colorIcono = '#991b1b'; prioridad = 'Alta'; clasePrio = 'prio-alta'; }
+    if(catText.includes('luz') || catText.includes('luminaria') || catText.includes('alumbrado')) { sigla = 'LUM'; bgIcono = '#d9f99d'; colorIcono = '#3f6212'; prioridad = 'Media'; clasePrio = 'prio-media'; }
+    if(catText.includes('rama') || catText.includes('árbol') || catText.includes('arbol')) { sigla = 'ARB'; bgIcono = '#bbf7d0'; colorIcono = '#166534'; prioridad = 'Media'; clasePrio = 'prio-media'; }
+    if(catText.includes('inunda')) { sigla = 'INU'; bgIcono = '#93c5fd'; colorIcono = '#1e3a8a'; prioridad = 'Alta'; clasePrio = 'prio-alta'; }
+    if(catText.includes('quema') || catText.includes('fuego') || catText.includes('incendio')) { sigla = 'INC'; bgIcono = '#fca5a5'; colorIcono = '#7f1d1d'; prioridad = 'Alta'; clasePrio = 'prio-alta'; }
+    return { sigla, bgIcono, colorIcono, prioridad, clasePrio };
+  }
+
+  function obtenerEstadoBase(estadoCompleto) {
+    const norm = (estadoCompleto || 'Pendiente').trim().toUpperCase();
+    if (norm.includes('LIBERADO') || norm.includes('ARCHIVADO')) return 'ARCHIVADO';
+    if (norm.includes('RESUELTO')) return 'RESUELTO';
+    if (norm.includes('EN PROCESO')) return 'EN PROCESO';
+    return 'PENDIENTE';
+  }
+
+  function obtenerNombreBrigadaReporte(rep) {
+    if (rep.brigada_asignada && rep.brigada_asignada.trim() !== '') return rep.brigada_asignada.trim();
+    const est = rep.estado || '';
+    if (est.includes('-')) return est.split('-').slice(1).join('-').trim();
+    return '';
+  }
 
   // Maximizar / Restaurar Mapa
   function toggleMaximizarMapa(forzarMaximizar = null) {
     const cardMapa = document.getElementById('contenedor-mapa-card');
     const btnMapa = document.getElementById('btn-max-mapa');
     const activar = forzarMaximizar !== null ? forzarMaximizar : !cardMapa.classList.contains('maximizado');
-
     if (activar) {
       cardMapa.classList.add('maximizado');
       btnMapa.innerText = 'Restaurar Vista';
@@ -536,7 +629,438 @@
     }
   });
 
-  // Modal de detalle del reporte (Antes y Después)
+  // =========================================================
+  // FILTRO RÁPIDO (TABLA + MAPA SINCRONIZADOS)
+  // =========================================================
+
+  function poblarSelectorFiltroBrigadas(reportesActivos) {
+    const select = document.getElementById('filtro-brigada');
+    if (!select) return;
+    const valorPrevio = select.value;
+    const nombresSet = new Set();
+
+    brigadasActivasGlobal.forEach(b => { if (b.nombre) nombresSet.add(b.nombre.trim()); });
+    reportesActivos.forEach(r => {
+      const nb = obtenerNombreBrigadaReporte(r);
+      if (nb) nombresSet.add(nb);
+    });
+
+    select.innerHTML = `<option value="TODAS">Brigada: Todas</option><option value="SIN_ASIGNAR">Sin asignar</option>`;
+    Array.from(nombresSet).sort().forEach(nombre => {
+      const opt = document.createElement('option');
+      opt.value = nombre;
+      opt.textContent = `Brigada: ${nombre}`;
+      select.appendChild(opt);
+    });
+
+    if (Array.from(select.options).some(o => o.value === valorPrevio)) {
+      select.value = valorPrevio;
+    }
+  }
+
+  function limpiarFiltrosReportes() {
+    document.getElementById('filtro-texto').value = '';
+    document.getElementById('filtro-estado').value = 'TODOS';
+    document.getElementById('filtro-prioridad').value = 'TODAS';
+    document.getElementById('filtro-brigada').value = 'TODAS';
+    aplicarFiltrosReportes();
+  }
+
+  function aplicarFiltrosReportes() {
+    const todos = window.datosGlobales || [];
+    const texto = (document.getElementById('filtro-texto').value || '').trim().toLowerCase();
+    const estadoFiltro = document.getElementById('filtro-estado').value;
+    const prioridadFiltro = document.getElementById('filtro-prioridad').value;
+    const brigadaFiltro = document.getElementById('filtro-brigada').value;
+
+    const activos = todos.filter(r => obtenerEstadoBase(r.estado) !== 'ARCHIVADO');
+
+    const filtrados = activos.filter(rep => {
+      const estBase = obtenerEstadoBase(rep.estado);
+      const meta = obtenerMetaCategoria(rep.categoria);
+      const nomBrig = obtenerNombreBrigadaReporte(rep);
+
+      if (estadoFiltro !== 'TODOS' && estBase !== estadoFiltro) return false;
+      if (prioridadFiltro !== 'TODAS' && meta.prioridad !== prioridadFiltro) return false;
+
+      if (brigadaFiltro === 'SIN_ASIGNAR' && nomBrig !== '') return false;
+      if (brigadaFiltro !== 'TODAS' && brigadaFiltro !== 'SIN_ASIGNAR' && nomBrig.toLowerCase() !== brigadaFiltro.toLowerCase()) return false;
+
+      if (texto !== '') {
+        const bolsa = `#${rep.id_reportes} ${rep.titulo || ''} ${rep.descripcion || ''} ${rep.categoria || ''} ${nomBrig}`.toLowerCase();
+        if (!bolsa.includes(texto)) return false;
+      }
+
+      return true;
+    });
+
+    renderizarTablaYMapa(filtrados, activos.length);
+  }
+
+  function renderizarTablaYMapa(listaVisible, totalActivosSinFiltro) {
+    const tbody = document.getElementById('tabla-reportes');
+    tbody.innerHTML = '';
+    marcadores.clearLayers();
+    mapaMarcadoresPorId = {};
+
+    const contadorHeader = document.getElementById('contador-lista-header');
+    if (contadorHeader) {
+      contadorHeader.innerText = listaVisible.length === totalActivosSinFiltro
+        ? `(${totalActivosSinFiltro} activos)`
+        : `(mostrando ${listaVisible.length} de ${totalActivosSinFiltro} activos)`;
+    }
+
+    if (listaVisible.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:22px; color:var(--text-soft);">No se encontraron reportes con los filtros seleccionados.</td></tr>`;
+      return;
+    }
+
+    listaVisible.forEach(rep => {
+      const estadoCompleto = rep.estado || 'Pendiente';
+      const estadoBase = obtenerEstadoBase(estadoCompleto);
+      const { sigla, bgIcono, colorIcono, prioridad, clasePrio } = obtenerMetaCategoria(rep.categoria);
+
+      let selectClaseColor = "select-pendiente";
+      if(estadoBase === 'EN PROCESO') selectClaseColor = "select-proceso";
+      if(estadoBase === 'RESUELTO') selectClaseColor = "select-resuelto";
+
+      const selectIdUnico = `status-select-${rep.id_reportes}`;
+      const nombreBrigada = obtenerNombreBrigadaReporte(rep);
+
+      const badgeBrigada = nombreBrigada
+        ? `<div style="margin-top:4px; font-size:10.5px; font-weight:600; color:#0369a1; background:#e0f2fe; padding:2px 8px; border-radius:6px; display:inline-block;">Cuadrilla: ${nombreBrigada}</div>`
+        : '';
+      const badgeEvidencia = (rep.foto_evidencia && rep.foto_evidencia.trim() !== '')
+        ? `<div style="margin-top:4px; margin-left:4px; font-size:10.5px; font-weight:600; color:#166534; background:#dcfce7; padding:2px 8px; border-radius:6px; display:inline-block;">Con evidencia de campo</div>`
+        : '';
+
+      const urlFotoFinal = rep.fotografia && rep.fotografia.trim() !== ""
+        ? (rep.fotografia.startsWith('http') ? rep.fotografia : `${API_URL}/uploads/${rep.fotografia}`)
+        : "";
+
+      const visualAvatar = urlFotoFinal
+        ? `<img src="${urlFotoFinal}" onclick="abrirModalReporte(${rep.id_reportes})" onerror="this.onerror=null; this.outerHTML='<div class=\\'icono-cat\\' style=\\'background:${bgIcono}; color:${colorIcono}; cursor:pointer;\\' onclick=\\'abrirModalReporte(${rep.id_reportes})\\'>${sigla}</div>';" style="width:40px; height:40px; border-radius:8px; object-fit:cover; border:1px solid #dce8e0; cursor:pointer; flex-shrink:0;">`
+        : `<div class="icono-cat" style="background:${bgIcono}; color:${colorIcono}; cursor:pointer;" onclick="abrirModalReporte(${rep.id_reportes})">${sigla}</div>`;
+
+      let fechaReal = "Pendiente de Sync";
+      if (rep.fecha) {
+          const dateObj = new Date(rep.fecha);
+          if (!isNaN(dateObj)) fechaReal = dateObj.toLocaleString('es-MX', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      }
+
+      const descCorta = (rep.descripcion && rep.descripcion.trim() !== '')
+          ? rep.descripcion.substring(0, 55) + (rep.descripcion.length > 55 ? '...' : '')
+          : 'Sin descripción detallada';
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            ${visualAvatar}
+            <div>
+              <div style="font-weight:600; color: var(--text-main); cursor:pointer;" onclick="abrirModalReporte(${rep.id_reportes})">${rep.categoria || 'Reporte General'} — <span style="color:var(--green-mid);">${rep.titulo}</span></div>
+              <div style="font-size:11px; color:#64748b; margin-top:2px;">#${rep.id_reportes} · ${descCorta}</div>
+              <div>${badgeBrigada}${badgeEvidencia}</div>
+            </div>
+          </div>
+        </td>
+        <td><span class="badge-prio ${clasePrio}">${prioridad}</span></td>
+        <td>
+          <select id="${selectIdUnico}" class="status-dropdown ${selectClaseColor}" onchange="actualizarColorSelect(this)">
+              <option value="Pendiente" ${estadoBase === 'PENDIENTE' ? 'selected' : ''}>Pendiente</option>
+              <option value="En Proceso" ${estadoBase === 'EN PROCESO' ? 'selected' : ''}>En Proceso</option>
+              <option value="Resuelto" ${estadoBase === 'RESUELTO' ? 'selected' : ''}>Resuelto</option>
+          </select>
+        </td>
+        <td><div style="font-size:11.5px; color:#888; font-weight: 500;">${fechaReal}</div></td>
+        <td>
+          <div style="display: flex; align-items: center; gap: 6px;">
+              <button class="btn-ver-detalle" onclick="abrirModalReporte(${rep.id_reportes})">Ver</button>
+              <button class="btn-save-confirm" onclick="confirmarYGuardarEstado(${rep.id_reportes}, '${selectIdUnico}', '${estadoCompleto.replace(/'/g, "\\'")}')">Guardar</button>
+              <button class="btn-action-trash" onclick="archivarReporte(${rep.id_reportes})">Archivar</button>
+          </div>
+        </td>
+      `;
+      tbody.appendChild(tr);
+
+      if (rep.latitud && rep.longitud) {
+        const imgPopup = urlFotoFinal ? `<img src="${urlFotoFinal}" style="width:100%; height:95px; object-fit:cover; border-radius:6px; margin-bottom:6px;">` : '';
+        const marcador = L.marker([rep.latitud, rep.longitud])
+          .bindPopup(`
+            <div style="min-width:190px; font-family:'DM Sans',sans-serif;">
+              ${imgPopup}
+              <div style="font-weight:700; color:#1a4731; font-size:13px;">#${rep.id_reportes} · ${rep.categoria || 'Reporte'}</div>
+              <div style="font-weight:600; font-size:12px; margin:2px 0;">${rep.titulo}</div>
+              <div style="font-size:11.5px; color:#475569; margin-bottom:6px;">${descCorta}</div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:11px; font-weight:700;">${estadoBase}</span>
+                <button onclick="abrirModalReporte(${rep.id_reportes})" style="background:#1a4731; color:#fff; border:none; border-radius:4px; padding:3px 8px; font-size:11px; cursor:pointer;">Ver ficha</button>
+              </div>
+            </div>
+          `)
+          .addTo(marcadores);
+        mapaMarcadoresPorId[rep.id_reportes] = marcador;
+      }
+    });
+  }
+
+  // =========================================================
+  // ESTADÍSTICAS REALES DESDE MYSQL
+  // =========================================================
+
+  function actualizarEstadisticasReales() {
+    const todos = window.datosGlobales || [];
+    const total = todos.length;
+
+    const resueltosOArchivados = todos.filter(r => {
+      const est = obtenerEstadoBase(r.estado);
+      return est === 'RESUELTO' || est === 'ARCHIVADO';
+    });
+
+    const conEvidencia = todos.filter(r => r.foto_evidencia && r.foto_evidencia.trim() !== '').length;
+
+    // 1. Tasa de resolución global
+    const tasa = total > 0 ? Math.round((resueltosOArchivados.length / total) * 100) : 0;
+    document.getElementById('kpi-tasa-resolucion').innerText = `${tasa}%`;
+    document.getElementById('kpi-tasa-detalle').innerText = `${resueltosOArchivados.length} de ${total} reportes atendidos`;
+    document.getElementById('kpi-con-evidencia').innerText = conEvidencia;
+
+    // 2. Distribución real por categoría
+    const conteoCategorias = {};
+    todos.forEach(r => {
+      const cat = (r.categoria && r.categoria.trim() !== '') ? r.categoria.trim() : 'General';
+      conteoCategorias[cat] = (conteoCategorias[cat] || 0) + 1;
+    });
+
+    const ordenadas = Object.entries(conteoCategorias).sort((a, b) => b[1] - a[1]);
+    const contBarras = document.getElementById('graficas-categorias-dinamicas');
+
+    if (ordenadas.length === 0) {
+      document.getElementById('kpi-top-categoria').innerText = 'Sin reportes';
+      contBarras.innerHTML = `<p style="color:var(--text-soft); font-size:13px;">Aún no hay reportes registrados en la base de datos.</p>`;
+    } else {
+      const [topCat, topCant] = ordenadas[0];
+      document.getElementById('kpi-top-categoria').innerText = topCat;
+      document.getElementById('kpi-top-detalle').innerText = `${topCant} reporte${topCant === 1 ? '' : 's'} registrado${topCant === 1 ? '' : 's'}`;
+
+      const paleta = ['#2d6a4f', '#f4a261', '#e76f51', '#457b9d', '#52b788', '#6d597a'];
+      contBarras.innerHTML = ordenadas.map(([cat, cant], idx) => {
+        const pct = Math.round((cant / total) * 100);
+        const color = paleta[idx % paleta.length];
+        return `
+          <div style="margin-bottom: 14px;">
+            <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px;">
+              <span style="font-weight:600;">${cat}</span>
+              <span style="color:var(--text-mid); font-weight:600;">${cant} (${pct}%)</span>
+            </div>
+            <div style="background: #e2e8f0; height: 9px; border-radius: 5px; overflow:hidden;">
+              <div style="background: ${color}; width: ${pct}%; height: 100%; border-radius: 5px; transition: width 0.3s ease;"></div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // 3. Tiempo promedio real entre fecha_creacion y fecha_actualizacion
+    let sumaHoras = 0;
+    let muestrasValidas = 0;
+    todos.forEach(r => {
+      if (r.fecha && r.fecha_actualizacion && r.fecha_actualizacion.trim() !== '') {
+        const inicio = new Date(r.fecha);
+        const fin = new Date(r.fecha_actualizacion.replace(' ', 'T'));
+        if (!isNaN(inicio) && !isNaN(fin) && fin >= inicio) {
+          const diffHoras = (fin - inicio) / (1000 * 60 * 60);
+          sumaHoras += diffHoras;
+          muestrasValidas++;
+        }
+      }
+    });
+
+    const elTiempo = document.getElementById('tiempo-promedio');
+    const subTiempo = document.getElementById('subtitulo-tiempo-promedio');
+    if (muestrasValidas > 0) {
+      const promedio = sumaHoras / muestrasValidas;
+      elTiempo.innerText = promedio < 1 ? `${Math.max(1, Math.round(promedio * 60))} min` : `${promedio.toFixed(1)} h`;
+      subTiempo.innerText = `Calculado sobre ${muestrasValidas} seguimiento${muestrasValidas === 1 ? '' : 's'} registrado${muestrasValidas === 1 ? '' : 's'}`;
+    } else {
+      elTiempo.innerText = 'Sin cierres';
+      subTiempo.innerText = 'Se calculará automáticamente al actualizar estados o subir evidencias';
+    }
+  }
+
+  // =========================================================
+  // GENERACIÓN DE FICHA PDF INDIVIDUAL Y PDF DEL HISTÓRICO
+  // =========================================================
+
+  function generarFichaPDFReporte(idReporte) {
+    const rep = (window.datosGlobales || []).find(r => r.id_reportes === idReporte);
+    if (!rep) return;
+
+    const entidad = document.getElementById('config-nombre')?.value || 'H. Ayuntamiento Constitucional';
+    const fechaEmision = new Date().toLocaleString('es-MX', { dateStyle: 'long', timeStyle: 'short' });
+    const fechaRep = rep.fecha ? new Date(rep.fecha).toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' }) : 'No registrada';
+    const meta = obtenerMetaCategoria(rep.categoria);
+    const brigada = obtenerNombreBrigadaReporte(rep) || 'Sin brigada asignada';
+    const urlC = rep.fotografia ? (rep.fotografia.startsWith('http') ? rep.fotografia : `${API_URL}/uploads/${rep.fotografia}`) : '';
+    const urlB = rep.foto_evidencia ? (rep.foto_evidencia.startsWith('http') ? rep.foto_evidencia : `${API_URL}/uploads/${rep.foto_evidencia}`) : '';
+
+    const ventana = window.open('', '_blank', 'width=900,height=750');
+    ventana.document.write(`
+      <!DOCTYPE html>
+      <html lang="es">
+      <head>
+        <meta charset="UTF-8">
+        <title>Ficha Técnica EcoRadar — Folio #${rep.id_reportes}</title>
+        <style>
+          body { font-family: Arial, Helvetica, sans-serif; color: #1e293b; margin: 32px; line-height: 1.45; }
+          .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #1a4731; padding-bottom: 14px; margin-bottom: 20px; }
+          .brand { font-size: 22px; font-weight: 700; color: #1a4731; }
+          .sub { font-size: 12px; color: #475569; }
+          .folio-box { background: #f0fdf4; border: 1px solid #86efac; padding: 8px 14px; border-radius: 6px; text-align: right; }
+          .section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #1a4731; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin: 18px 0 10px; }
+          table.meta { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+          table.meta td { border: 1px solid #cbd5e1; padding: 8px 10px; font-size: 12.5px; }
+          table.meta td.lbl { background: #f8fafc; font-weight: 700; width: 22%; color: #334155; }
+          .desc-box { background: #f8fafc; border: 1px solid #cbd5e1; padding: 12px; border-radius: 6px; font-size: 13px; }
+          .photos-grid { display: grid; grid-template-columns: ${urlC && urlB ? '1fr 1fr' : '1fr'}; gap: 16px; margin-top: 10px; }
+          .photo-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; text-align: center; }
+          .photo-card img { width: 100%; max-height: 250px; object-fit: cover; border-radius: 6px; }
+          .photo-caption { font-size: 11.5px; font-weight: 700; color: #334155; margin-bottom: 6px; text-align: left; }
+          .signatures { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 48px; text-align: center; font-size: 12px; }
+          .sig-line { border-top: 1px solid #475569; padding-top: 6px; }
+          @media print { body { margin: 16px; } }
+        </style>
+      </head>
+      <body>
+        <div class="header">
+          <div>
+            <div class="brand">EcoRadar — Sistema de Gestión Urbana</div>
+            <div class="sub">${entidad} · Reporta, actúa y transforma</div>
+          </div>
+          <div class="folio-box">
+            <div style="font-size:11px; color:#166534; font-weight:700;">FICHA TÉCNICA DE INCIDENCIA</div>
+            <div style="font-size:18px; font-weight:700; color:#1a4731;">FOLIO #${rep.id_reportes}</div>
+            <div style="font-size:10.5px; color:#64748b;">Emitido: ${fechaEmision}</div>
+          </div>
+        </div>
+
+        <div class="section-title">1. Datos Generales del Reporte</div>
+        <table class="meta">
+          <tr>
+            <td class="lbl">Título / Asunto</td><td>${rep.titulo || 'Sin título'}</td>
+            <td class="lbl">Categoría</td><td>${rep.categoria || 'General'}</td>
+          </tr>
+          <tr>
+            <td class="lbl">Estado Actual</td><td><strong>${rep.estado || 'Pendiente'}</strong></td>
+            <td class="lbl">Prioridad</td><td>${meta.prioridad}</td>
+          </tr>
+          <tr>
+            <td class="lbl">Fecha de Captura</td><td>${fechaRep}</td>
+            <td class="lbl">Coordenadas GPS</td><td>${rep.latitud}, ${rep.longitud}</td>
+          </tr>
+          <tr>
+            <td class="lbl">Brigada Asignada</td><td>${brigada}</td>
+            <td class="lbl">Última Actualización</td><td>${rep.fecha_actualizacion || 'Sin actualizaciones'}</td>
+          </tr>
+        </table>
+
+        <div class="section-title">2. Descripción Ciudadana</div>
+        <div class="desc-box">${rep.descripcion || 'El ciudadano no adjuntó descripción escrita.'}</div>
+
+        <div class="section-title">3. Bitácora Técnica de Atención en Campo</div>
+        <div class="desc-box">${rep.comentario_brigada || 'Pendiente de observaciones técnicas de la cuadrilla.'}</div>
+
+        <div class="section-title">4. Evidencia Fotográfica</div>
+        <div class="photos-grid">
+          ${urlC ? `<div class="photo-card"><div class="photo-caption">Evidencia Inicial (Reporte Ciudadano)</div><img src="${urlC}" crossorigin="anonymous"></div>` : '<div class="desc-box">Sin fotografía inicial adjunta.</div>'}
+          ${urlB ? `<div class="photo-card"><div class="photo-caption">Evidencia Posterior (Cuadrilla en Campo)</div><img src="${urlB}" crossorigin="anonymous"></div>` : ''}
+        </div>
+
+        <div class="signatures">
+          <div class="sig-line">Responsable de Cuadrilla<br><strong>${brigada}</strong></div>
+          <div class="sig-line">Supervisión Operativa Municipal<br><strong>${entidad}</strong></div>
+        </div>
+
+        <script>
+          window.onload = function() { setTimeout(function() { window.print(); }, 500); };
+        <\/script>
+      </body>
+      </html>
+    `);
+    ventana.document.close();
+  }
+
+  function exportarHistoricoPDF() {
+    if (!reportesArchivadosGlobal || reportesArchivadosGlobal.length === 0) {
+      alert("No hay reportes archivados en el histórico para exportar a PDF.");
+      return;
+    }
+
+    const entidad = document.getElementById('config-nombre')?.value || 'H. Ayuntamiento Constitucional';
+    const fechaEmision = new Date().toLocaleString('es-MX', { dateStyle: 'long', timeStyle: 'short' });
+
+    const filasHtml = reportesArchivadosGlobal.map(r => {
+      const f = r.fecha ? new Date(r.fecha).toLocaleDateString('es-MX') : 'N/A';
+      const brig = obtenerNombreBrigadaReporte(r) || 'No registrada';
+      return `
+        <tr>
+          <td><strong>#${r.id_reportes}</strong></td>
+          <td>${r.titulo || ''}</td>
+          <td>${r.categoria || 'General'}</td>
+          <td>${brig}</td>
+          <td>${r.comentario_brigada || 'Atendido y liberado'}</td>
+          <td>${f}</td>
+        </tr>`;
+    }).join('');
+
+    const ventana = window.open('', '_blank', 'width=960,height=720');
+    ventana.document.write(`
+      <!DOCTYPE html>
+      <html lang="es">
+      <head>
+        <meta charset="UTF-8">
+        <title>Histórico de Reportes EcoRadar</title>
+        <style>
+          body { font-family: Arial, Helvetica, sans-serif; color: #1e293b; margin: 28px; }
+          .header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #1a4731; padding-bottom: 12px; margin-bottom: 18px; }
+          h1 { margin: 0; font-size: 20px; color: #1a4731; }
+          table { width: 100%; border-collapse: collapse; font-size: 12px; }
+          th { background: #1a4731; color: #fff; text-align: left; padding: 8px 10px; }
+          td { border: 1px solid #cbd5e1; padding: 7px 10px; vertical-align: top; }
+          tr:nth-child(even) td { background: #f8fafc; }
+          @media print { body { margin: 14px; } }
+        </style>
+      </head>
+      <body>
+        <div class="header">
+          <div>
+            <h1>EcoRadar — Informe Histórico de Incidencias Liberadas</h1>
+            <div style="font-size:12px; color:#475569; margin-top:4px;">${entidad} · Total de registros archivados: ${reportesArchivadosGlobal.length}</div>
+          </div>
+          <div style="font-size:11px; color:#64748b;">Fecha de corte: ${fechaEmision}</div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Folio</th>
+              <th>Título / Ubicación</th>
+              <th>Categoría</th>
+              <th>Brigada Responsable</th>
+              <th>Resolución / Bitácora</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody>${filasHtml}</tbody>
+        </table>
+        <script>
+          window.onload = function() { setTimeout(function() { window.print(); }, 400); };
+        <\/script>
+      </body>
+      </html>
+    `);
+    ventana.document.close();
+  }
+
+  // Modal de detalle del reporte
   function abrirModalReporte(idReporte) {
     const rep = (window.datosGlobales || []).find(r => r.id_reportes === idReporte);
     if (!rep) return;
@@ -583,16 +1107,18 @@
     }
     contFotos.innerHTML = fotosHtml;
 
-    // Bloque bitácora del brigadista
     const bloqueBitacora = document.getElementById('modal-bloque-bitacora');
-    if ((rep.comentario_brigada && rep.comentario_brigada.trim() !== '') || (rep.brigada_asignada && rep.brigada_asignada.trim() !== '')) {
+    const nomBrig = obtenerNombreBrigadaReporte(rep);
+    if ((rep.comentario_brigada && rep.comentario_brigada.trim() !== '') || nomBrig !== '') {
       bloqueBitacora.style.display = 'block';
-      document.getElementById('modal-brigada-nombre').innerText = rep.brigada_asignada ? `Cuadrilla: ${rep.brigada_asignada}` : 'Cuadrilla asignada';
+      document.getElementById('modal-brigada-nombre').innerText = nomBrig ? `Cuadrilla: ${nomBrig}` : 'Cuadrilla asignada';
       document.getElementById('modal-brigada-comentario').innerText = rep.comentario_brigada || 'Sin notas técnicas registradas aún.';
       document.getElementById('modal-brigada-fecha').innerText = rep.fecha_actualizacion ? `Última actualización: ${rep.fecha_actualizacion}` : '';
     } else {
       bloqueBitacora.style.display = 'none';
     }
+
+    document.getElementById('btn-exportar-ficha-pdf').onclick = () => generarFichaPDFReporte(rep.id_reportes);
 
     const btnMapa = document.getElementById('btn-ir-mapa');
     if (rep.latitud && rep.longitud) {
@@ -638,6 +1164,7 @@
   }
 
   function renderizarHistorico(archivados) {
+        reportesArchivadosGlobal = archivados;
         const contenedor = document.getElementById('historico-meses');
         if(!contenedor) return;
         contenedor.innerHTML = '';
@@ -669,11 +1196,14 @@
             reps.forEach(r => {
                 let fechaCorta = r.fecha ? new Date(r.fecha).toLocaleDateString('es-MX', {day: '2-digit', month: 'short', hour:'2-digit', minute:'2-digit'}) : 'Sin Fecha';
                 html += `<tr id="fila-historico-${r.id_reportes}" style="border-bottom: 1px solid #eee;">
-                    <td style="padding:10px; width:45%;"><strong>#${r.id_reportes}</strong> - ${r.titulo}</td>
-                    <td style="padding:10px; width:20%;"><span class="status-pill pill-process">${r.categoria || 'General'}</span></td>
-                    <td style="padding:10px; width:20%; color:#888; text-align:right;">${fechaCorta}</td>
-                    <td style="padding:10px; width:15%; text-align:right;">
-                        <button onclick="depurarReporte(${r.id_reportes})" style="background:#fee2e2; color:#dc2626; border:none; border-radius:8px; padding:6px 10px; font-size:11px; font-weight:600; cursor:pointer;">Depurar</button>
+                    <td style="padding:10px; width:42%;"><strong>#${r.id_reportes}</strong> - ${r.titulo}</td>
+                    <td style="padding:10px; width:18%;"><span class="status-pill pill-process">${r.categoria || 'General'}</span></td>
+                    <td style="padding:10px; width:18%; color:#888; text-align:right;">${fechaCorta}</td>
+                    <td style="padding:10px; width:22%; text-align:right;">
+                        <div style="display:inline-flex; gap:6px;">
+                          <button onclick="generarFichaPDFReporte(${r.id_reportes})" style="background:var(--green-pale); color:var(--green-deep); border:1px solid #b7e4c7; border-radius:7px; padding:5px 9px; font-size:11px; font-weight:600; cursor:pointer;">Ficha PDF</button>
+                          <button onclick="depurarReporte(${r.id_reportes})" style="background:#fee2e2; color:#dc2626; border:none; border-radius:7px; padding:5px 9px; font-size:11px; font-weight:600; cursor:pointer;">Depurar</button>
+                        </div>
                     </td>
                 </tr>`;
             });
@@ -687,8 +1217,7 @@
     try {
         const response = await fetch(`${API_URL}/api/reportes/${id}`, { method: 'DELETE' });
         if (response.ok) {
-            const fila = document.getElementById(`fila-historico-${id}`);
-            if (fila) fila.remove();
+            cargarReportes();
         } else {
             alert(`Error al eliminar el reporte #${id}.`);
         }
@@ -703,152 +1232,49 @@
     try {
       const respuesta = await fetch(`${API_URL}/api/reportes`);
       const reportes = await respuesta.json();
-      window.datosGlobales = reportes;
+      window.datosGlobales = Array.isArray(reportes) ? reportes : [];
       
-      tbody.innerHTML = '';
-      marcadores.clearLayers();
-      mapaMarcadoresPorId = {};
       let contPendientes = 0, contProceso = 0, contResueltos = 0;
-      let reportesArchivados = [];
+      const reportesActivos = [];
+      const reportesArchivados = [];
 
-      reportes.forEach(rep => {
-        let estadoCompleto = rep.estado || 'Pendiente';
-        let estadoNormalizado = estadoCompleto.trim().toUpperCase();
-        
-        let estadoBase = "PENDIENTE";
-        if(estadoNormalizado.includes('EN PROCESO')) estadoBase = "EN PROCESO";
-        if(estadoNormalizado.includes('RESUELTO')) estadoBase = "RESUELTO";
-        if(estadoNormalizado.includes('LIBERADO') || estadoNormalizado.includes('ARCHIVADO')) {
-            reportesArchivados.push(rep);
-            return;
-        } 
-
-        if(estadoBase === 'PENDIENTE') contPendientes++;
-        else if(estadoBase === 'EN PROCESO') contProceso++;
-        else if(estadoBase === 'RESUELTO') contResueltos++;
-
-        let sigla = 'REP', bgIcono = '#f1f5f9', colorIcono = '#334155', prioridad = 'Baja', clasePrio = 'prio-baja';
-        let catText = (rep.categoria || '').toLowerCase();
-        if(catText.includes('basura')) { sigla = 'BAS'; bgIcono = '#fef08a'; colorIcono = '#854d0e'; prioridad = 'Media'; clasePrio = 'prio-media'; }
-        if(catText.includes('agua') || catText.includes('fuga') || catText.includes('drenaje')) { sigla = 'AGU'; bgIcono = '#bfdbfe'; colorIcono = '#1e40af'; prioridad = 'Alta'; clasePrio = 'prio-alta'; }
-        if(catText.includes('bache') || catText.includes('pavimento')) { sigla = 'BCH'; bgIcono = '#fecaca'; colorIcono = '#991b1b'; prioridad = 'Alta'; clasePrio = 'prio-alta'; }
-        if(catText.includes('luz') || catText.includes('luminaria') || catText.includes('alumbrado')) { sigla = 'LUM'; bgIcono = '#d9f99d'; colorIcono = '#3f6212'; prioridad = 'Media'; clasePrio = 'prio-media'; }
-        if(catText.includes('rama') || catText.includes('árbol') || catText.includes('arbol')) { sigla = 'ARB'; bgIcono = '#bbf7d0'; colorIcono = '#166534'; prioridad = 'Media'; clasePrio = 'prio-media'; }
-        if(catText.includes('inunda')) { sigla = 'INU'; bgIcono = '#93c5fd'; colorIcono = '#1e3a8a'; prioridad = 'Alta'; clasePrio = 'prio-alta'; }
-        if(catText.includes('quema') || catText.includes('fuego') || catText.includes('incendio')) { sigla = 'INC'; bgIcono = '#fca5a5'; colorIcono = '#7f1d1d'; prioridad = 'Alta'; clasePrio = 'prio-alta'; }
-
-        let selectClaseColor = "select-pendiente";
-        if(estadoBase === 'EN PROCESO') selectClaseColor = "select-proceso";
-        if(estadoBase === 'RESUELTO') selectClaseColor = "select-resuelto";
-
-        const selectIdUnico = `status-select-${rep.id_reportes}`;
-
-        let nombreBrigada = rep.brigada_asignada || (estadoCompleto.includes('-') ? estadoCompleto.split('-').slice(1).join('-').trim() : '');
-        let badgeBrigada = nombreBrigada
-          ? `<div style="margin-top:4px; font-size:10.5px; font-weight:600; color:#0369a1; background:#e0f2fe; padding:2px 8px; border-radius:6px; display:inline-block;">Cuadrilla: ${nombreBrigada}</div>`
-          : '';
-        let badgeEvidencia = (rep.foto_evidencia && rep.foto_evidencia.trim() !== '')
-          ? `<div style="margin-top:4px; margin-left:4px; font-size:10.5px; font-weight:600; color:#166534; background:#dcfce7; padding:2px 8px; border-radius:6px; display:inline-block;">Con evidencia de campo</div>`
-          : '';
-
-        let urlFotoFinal = rep.fotografia && rep.fotografia.trim() !== ""
-          ? (rep.fotografia.startsWith('http') ? rep.fotografia : `${API_URL}/uploads/${rep.fotografia}`)
-          : "";
-
-        let visualAvatar = urlFotoFinal
-          ? `<img src="${urlFotoFinal}" onclick="abrirModalReporte(${rep.id_reportes})" onerror="this.onerror=null; this.outerHTML='<div class=\\'icono-cat\\' style=\\'background:${bgIcono}; color:${colorIcono}; cursor:pointer;\\' onclick=\\'abrirModalReporte(${rep.id_reportes})\\'>${sigla}</div>';" style="width:40px; height:40px; border-radius:8px; object-fit:cover; border:1px solid #dce8e0; cursor:pointer; flex-shrink:0;">`
-          : `<div class="icono-cat" style="background:${bgIcono}; color:${colorIcono}; cursor:pointer;" onclick="abrirModalReporte(${rep.id_reportes})">${sigla}</div>`;
-
-        let fechaReal = "Pendiente de Sync";
-        if (rep.fecha) {
-            const dateObj = new Date(rep.fecha);
-            if (!isNaN(dateObj)) fechaReal = dateObj.toLocaleString('es-MX', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-        }
-
-        const descCorta = (rep.descripcion && rep.descripcion.trim() !== '')
-            ? rep.descripcion.substring(0, 55) + (rep.descripcion.length > 55 ? '...' : '')
-            : 'Sin descripción detallada';
-
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>
-            <div style="display: flex; align-items: center; gap: 10px;">
-              ${visualAvatar}
-              <div>
-                <div style="font-weight:600; color: var(--text-main); cursor:pointer;" onclick="abrirModalReporte(${rep.id_reportes})">${rep.categoria || 'Reporte General'} — <span style="color:var(--green-mid);">${rep.titulo}</span></div>
-                <div style="font-size:11px; color:#64748b; margin-top:2px;">#${rep.id_reportes} · ${descCorta}</div>
-                <div>${badgeBrigada}${badgeEvidencia}</div>
-              </div>
-            </div>
-          </td>
-          <td><span class="badge-prio ${clasePrio}">${prioridad}</span></td>
-          <td>
-            <select id="${selectIdUnico}" class="status-dropdown ${selectClaseColor}" onchange="actualizarColorSelect(this)">
-                <option value="Pendiente" ${estadoBase === 'PENDIENTE' ? 'selected' : ''}>Pendiente</option>
-                <option value="En Proceso" ${estadoBase === 'EN PROCESO' ? 'selected' : ''}>En Proceso</option>
-                <option value="Resuelto" ${estadoBase === 'RESUELTO' ? 'selected' : ''}>Resuelto</option>
-            </select>
-          </td>
-          <td><div style="font-size:11.5px; color:#888; font-weight: 500;">${fechaReal}</div></td>
-          <td>
-            <div style="display: flex; align-items: center; gap: 6px;">
-                <button class="btn-ver-detalle" onclick="abrirModalReporte(${rep.id_reportes})">Ver</button>
-                <button class="btn-save-confirm" onclick="confirmarYGuardarEstado(${rep.id_reportes}, '${selectIdUnico}', '${estadoCompleto.replace(/'/g, "\\'")}')">Guardar</button>
-                <button class="btn-action-trash" onclick="archivarReporte(${rep.id_reportes})">Archivar</button>
-            </div>
-          </td>
-        `;
-        tbody.appendChild(tr);
-
-        if (rep.latitud && rep.longitud) {
-          const imgPopup = urlFotoFinal ? `<img src="${urlFotoFinal}" style="width:100%; height:95px; object-fit:cover; border-radius:6px; margin-bottom:6px;">` : '';
-          const marcador = L.marker([rep.latitud, rep.longitud])
-            .bindPopup(`
-              <div style="min-width:190px; font-family:'DM Sans',sans-serif;">
-                ${imgPopup}
-                <div style="font-weight:700; color:#1a4731; font-size:13px;">#${rep.id_reportes} · ${rep.categoria || 'Reporte'}</div>
-                <div style="font-weight:600; font-size:12px; margin:2px 0;">${rep.titulo}</div>
-                <div style="font-size:11.5px; color:#475569; margin-bottom:6px;">${descCorta}</div>
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <span style="font-size:11px; font-weight:700;">${estadoBase}</span>
-                  <button onclick="abrirModalReporte(${rep.id_reportes})" style="background:#1a4731; color:#fff; border:none; border-radius:4px; padding:3px 8px; font-size:11px; cursor:pointer;">Ver ficha</button>
-                </div>
-              </div>
-            `)
-            .addTo(marcadores);
-          mapaMarcadoresPorId[rep.id_reportes] = marcador;
+      window.datosGlobales.forEach(rep => {
+        const estadoBase = obtenerEstadoBase(rep.estado);
+        if (estadoBase === 'ARCHIVADO') {
+          reportesArchivados.push(rep);
+        } else {
+          reportesActivos.push(rep);
+          if (estadoBase === 'PENDIENTE') contPendientes++;
+          else if (estadoBase === 'EN PROCESO') contProceso++;
+          else if (estadoBase === 'RESUELTO') contResueltos++;
         }
       });
 
-      renderizarHistorico(reportesArchivados);
-
       const totalActivos = contPendientes + contProceso + contResueltos;
       document.getElementById('badge-total').innerText = totalActivos;
-      document.getElementById('contador-lista-header').innerText = `(${totalActivos} activos)`;
       document.getElementById('stat-total').innerText = totalActivos;
       document.getElementById('stat-pendientes').innerText = contPendientes;
       document.getElementById('stat-proceso').innerText = contProceso;
       document.getElementById('stat-resueltos').innerText = contResueltos;
 
-      cargarBrigadas();
+      await cargarBrigadas();
+      poblarSelectorFiltroBrigadas(reportesActivos);
+      aplicarFiltrosReportes();
+      renderizarHistorico(reportesArchivados);
+      actualizarEstadisticasReales();
+
     } catch (error) {
       tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#e76f51; padding:18px;">Error conectando al servidor.</td></tr>`;
     }
   }
 
-  // =========================================================
-  // NUEVO MODAL DE ASIGNACIÓN DE BRIGADAS (DINÁMICO)
-  // =========================================================
-
+  // Modal de Asignación de Brigadas
   async function confirmarYGuardarEstado(idReporte, selectId, estadoAnteriorCompleto) {
     const selectHtml = document.getElementById(selectId);
     const nuevoEstado = selectHtml.value;
+    const estadoBaseAnterior = obtenerEstadoBase(estadoAnteriorCompleto);
 
-    let estadoBaseAnterior = "PENDIENTE";
-    if(estadoAnteriorCompleto.toUpperCase().includes("EN PROCESO")) estadoBaseAnterior = "EN PROCESO";
-    if(estadoAnteriorCompleto.toUpperCase().includes("RESUELTO")) estadoBaseAnterior = "RESUELTO";
-
-    if (nuevoEstado === estadoBaseAnterior && nuevoEstado !== "En Proceso") {
+    if (nuevoEstado.toUpperCase() === estadoBaseAnterior && nuevoEstado !== "En Proceso") {
         alert("El estado seleccionado ya está guardado.");
         return;
     }
@@ -963,10 +1389,7 @@
     await guardarEstadoEnServidor(id, "Liberado");
   }
 
-  // =========================================================
-  // PANEL DE EQUIPOS DE CAMPO (BRIGADAS REALES DESDE AIVEN)
-  // =========================================================
-
+  // Panel de Equipos de Campo
   async function cargarBrigadas() {
     const contenedor = document.getElementById('contenedor-equipos');
     const contadorBadge = document.getElementById('contador-brigadas-activas');
@@ -984,23 +1407,22 @@
           contenedor.innerHTML = `
             <div class="card" style="padding:28px; text-align:center; grid-column:1/-1;">
               <h3 style="color:var(--green-deep); margin-bottom:8px;">Aún no hay brigadas registradas</h3>
-              <p style="color:var(--text-soft); font-size:13px; margin-bottom:16px;">Da de alta cuadrillas como Brigada Arturo Vidal - CFE desde el portal de equipos de campo.</p>
+              <p style="color:var(--text-soft); font-size:13px; margin-bottom:16px;">Da de alta cuadrillas como Brigada Arturo Vidal Gomez desde el portal de equipos de campo.</p>
               <a href="Brigadas_Eco.html" target="_blank" class="export-btn" style="display:inline-flex;">Registrar Primera Brigada</a>
             </div>`;
           return;
         }
 
         const reportesActivos = (window.datosGlobales || []).filter(r => {
-          const est = (r.estado || '').toUpperCase();
-          return !est.includes('LIBERADO') && !est.includes('RESUELTO');
+          const est = obtenerEstadoBase(r.estado);
+          return est !== 'ARCHIVADO' && est !== 'RESUELTO';
         });
 
         contenedor.innerHTML = '';
         lista.forEach(b => {
             const tareasAsignadas = reportesActivos.filter(r => {
-              const est = (r.estado || '').toLowerCase();
-              const asig = (r.brigada_asignada || '').toLowerCase();
-              return est.includes(b.nombre.toLowerCase()) || asig === b.nombre.toLowerCase();
+              const nom = obtenerNombreBrigadaReporte(r).toLowerCase();
+              return nom === b.nombre.toLowerCase();
             });
 
             const enTerreno = tareasAsignadas.length > 0 || (b.estado || '').toLowerCase().includes('terreno');
@@ -1034,7 +1456,79 @@
     }
   }
 
-  // Utilidades
+  // =========================================================
+  // EXPORTACIÓN CSV MEJORADA (UTF-8 BOM + CAMPOS COMPLETOS)
+  // =========================================================
+
+  function exportarDatos() {
+    if (!window.datosGlobales || window.datosGlobales.length === 0) {
+        alert("Aún no hay datos cargados para exportar."); return;
+    }
+
+    const escaparCSV = (valor) => {
+      const txt = String(valor ?? '').replace(/\r?\n|\r/g, ' ').replace(/"/g, '""');
+      return `"${txt}"`;
+    };
+
+    const encabezados = [
+      'Folio_ID',
+      'Fecha_Creacion',
+      'Categoria',
+      'Prioridad',
+      'Titulo',
+      'Descripcion_Ciudadana',
+      'Estado_Operativo',
+      'Brigada_Asignada',
+      'Bitacora_Brigada',
+      'Fecha_Actualizacion',
+      'Latitud',
+      'Longitud',
+      'Enlace_Google_Maps',
+      'URL_Foto_Ciudadano',
+      'URL_Foto_Evidencia_Brigada'
+    ];
+
+    const filas = window.datosGlobales.map(rep => {
+      const meta = obtenerMetaCategoria(rep.categoria);
+      const estBase = obtenerEstadoBase(rep.estado);
+      const brigada = obtenerNombreBrigadaReporte(rep) || 'Sin asignar';
+      const fechaCreacion = rep.fecha ? new Date(rep.fecha).toLocaleString('es-MX') : '';
+      const mapsLink = (rep.latitud && rep.longitud) ? `https://www.google.com/maps?q=${rep.latitud},${rep.longitud}` : '';
+
+      return [
+        rep.id_reportes,
+        escaparCSV(fechaCreacion),
+        escaparCSV(rep.categoria || 'General'),
+        escaparCSV(meta.prioridad),
+        escaparCSV(rep.titulo),
+        escaparCSV(rep.descripcion),
+        escaparCSV(estBase),
+        escaparCSV(brigada),
+        escaparCSV(rep.comentario_brigada),
+        escaparCSV(rep.fecha_actualizacion),
+        rep.latitud || '',
+        rep.longitud || '',
+        escaparCSV(mapsLink),
+        escaparCSV(rep.fotografia),
+        escaparCSV(rep.foto_evidencia)
+      ].join(',');
+    });
+
+    // \uFEFF asegura que Excel abra acentos y eñes correctamente en UTF-8
+    const csvCompleto = '\uFEFF' + encabezados.join(',') + '\n' + filas.join('\n');
+    const blob = new Blob([csvCompleto], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const fechaArchivo = new Date().toISOString().slice(0, 10);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `EcoRadar_Reportes_${fechaArchivo}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }
+
   function cerrarSesion() {
       localStorage.removeItem('eco_token');
       localStorage.removeItem('eco_admin');
@@ -1043,28 +1537,6 @@
   
   const nombreReal = localStorage.getItem('eco_admin');
   if(nombreReal) document.getElementById('nombre-admin').innerText = nombreReal;
-
-  function exportarDatos() {
-    if (!window.datosGlobales || window.datosGlobales.length === 0) {
-        alert("Aún no hay datos cargados para exportar."); return;
-    }
-    let csvContent = "data:text/csv;charset=utf-8,ID,Titulo,Descripcion,Categoria,Latitud,Longitud,Estado,Brigada\n";
-    window.datosGlobales.forEach(rep => {
-        let tituloLimpio = (rep.titulo || '').replace(/,/g, ""); 
-        let descLimpia = (rep.descripcion || '').replace(/,/g, " ").replace(/\n/g, " ");
-        let categoriaLimpia = (rep.categoria || '').replace(/,/g, "");
-        let brigadaLimpia = (rep.brigada_asignada || '').replace(/,/g, "");
-        let fila = `${rep.id_reportes},"${tituloLimpio}","${descLimpia}","${categoriaLimpia}",${rep.latitud},${rep.longitud},"${rep.estado}","${brigadaLimpia}"`;
-        csvContent += fila + "\n";
-    });
-    const encodedUri = encodeURI(csvContent);
-    const link = document.createElement("a");
-    link.setAttribute("href", encodedUri);
-    link.setAttribute("download", "EcoRadar_Reportes.csv");
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  }
 
   async function cargarAlertas() {
     try {
