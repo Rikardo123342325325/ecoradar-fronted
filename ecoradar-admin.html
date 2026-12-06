@@ -69,25 +69,25 @@
     background: var(--surface2);
     border-bottom: 1px solid var(--border);
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1.2fr auto;
-    gap: 10px;
+    grid-template-columns: 1.7fr 1.1fr 1fr 0.95fr 1.1fr auto;
+    gap: 9px;
     align-items: center;
   }
   .filter-input, .filter-select {
     width: 100%;
-    padding: 7px 11px;
+    padding: 7px 10px;
     border: 1px solid var(--border);
     border-radius: 8px;
     background: var(--surface);
     font-family: inherit;
-    font-size: 12.5px;
+    font-size: 12px;
     color: var(--text-main);
     outline: none;
   }
   .filter-input:focus, .filter-select:focus { border-color: var(--green-mid); }
 
   .map-card { transition: all 0.25s ease; }
-  #map { height: 520px; width: 100%; z-index: 1; transition: height 0.25s ease; }
+  #map { height: 530px; width: 100%; z-index: 1; transition: height 0.25s ease; }
 
   .map-card.maximizado {
     position: fixed;
@@ -101,6 +101,44 @@
   .map-card.maximizado #map {
     height: calc(100vh - 52px) !important;
     flex: 1;
+  }
+
+  .sector-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 20px;
+    background: var(--surface2);
+    border-top: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--text-mid);
+    align-items: center;
+  }
+  .sector-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #fff;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.16s;
+  }
+  .sector-chip:hover { border-color: var(--green-mid); background: var(--green-pale); }
+  .sector-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  .etiqueta-sector-mapa {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: #1e293b;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
   }
 
   .reportes-wrapper {
@@ -254,13 +292,13 @@
     <div class="nav-label">PRINCIPAL</div>
     <div class="nav-item active" onclick="cambiarPantalla('pantalla-dashboard', this)"><span class="nav-dot"></span> Dashboard</div>
     <div class="nav-item" onclick="cambiarPantalla('pantalla-dashboard', this)"><span class="nav-dot"></span> Reportes <span class="badge" id="badge-total">0</span></div>
-    <div class="nav-item" onclick="cambiarPantalla('pantalla-dashboard', this); toggleMaximizarMapa(true);"><span class="nav-dot"></span> Mapa en Vivo</div>
+    <div class="nav-item" onclick="cambiarPantalla('pantalla-dashboard', this); toggleMaximizarMapa(true);"><span class="nav-dot"></span> Mapa Tabasco</div>
 
     <div class="nav-label">GESTIÓN</div>
     <div class="nav-item" onclick="cambiarPantalla('pantalla-equipos', this); cargarBrigadas();"><span class="nav-dot"></span> Equipos de Campo</div>
     <div class="nav-item" onclick="cambiarPantalla('pantalla-alertas', this); renderizarAlertasEnVivo();"><span class="nav-dot"></span> Alertas <span class="badge" id="badge-alertas" style="background: #e76f51;">0</span></div>
     <div class="nav-item" onclick="cambiarPantalla('pantalla-estadisticas', this); actualizarEstadisticasReales();"><span class="nav-dot"></span> Estadísticas</div>
-    <div class="nav-item" onclick="cambiarPantalla('pantalla-zonas', this)"><span class="nav-dot"></span> Zonas Urbanas</div>
+    <div class="nav-item" onclick="cambiarPantalla('pantalla-zonas', this); renderizarZonasUrbanasTabasco();"><span class="nav-dot"></span> Zonas Urbanas</div>
 
     <div class="nav-label">SISTEMA</div>
     <div class="nav-item" onclick="cambiarPantalla('pantalla-usuarios', this)"><span class="nav-dot"></span> Usuarios</div>
@@ -283,7 +321,7 @@
   
     <div id="pantalla-dashboard" class="pantalla-seccion activa">
       <header class="topbar">
-        <div class="page-title">Dashboard Operativo</div>
+        <div class="page-title">Dashboard Operativo · Villahermosa, Tabasco</div>
         <button class="export-btn" onclick="exportarDatos()">Exportar CSV Detallado</button>
       </header>
       <div class="content">
@@ -296,13 +334,14 @@
 
         <div class="card map-card" id="contenedor-mapa-card">
           <div class="card-header">
-            <div class="card-title">Mapa de Incidencias en Tiempo Real</div>
-            <div style="display:flex; align-items:center; gap:10px;">
-              <span style="font-size:11.5px; color:var(--text-soft);">Selecciona un marcador o pulsa Ver en la lista</span>
+            <div class="card-title">Mapa Sectorizado de Tabasco <span style="font-size:11.5px; color:var(--text-soft); font-weight:500;">(Cobertura geocercada en Villahermosa y conurbación)</span></div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button class="btn-panel-toggle" onclick="centrarVistaVillahermosa()">Ver Todo Villahermosa</button>
               <button class="btn-panel-toggle" id="btn-max-mapa" onclick="toggleMaximizarMapa()">Maximizar Mapa</button>
             </div>
           </div>
           <div id="map"></div>
+          <div class="sector-legend" id="leyenda-sectores-mapa"></div>
         </div>
 
         <div class="card reportes-card" id="contenedor-reportes-card">
@@ -312,7 +351,16 @@
           </div>
 
           <div class="filter-bar">
-            <input type="text" id="filtro-texto" class="filter-input" placeholder="Buscar por folio (#), título, descripción o categoría..." oninput="aplicarFiltrosReportes()">
+            <input type="text" id="filtro-texto" class="filter-input" placeholder="Buscar folio (#), colonia, título..." oninput="aplicarFiltrosReportes()">
+            <select id="filtro-sector" class="filter-select" onchange="aplicarFiltrosReportes()">
+              <option value="TODOS">Sector: Todos</option>
+              <option value="SECTOR_NORTE">Sector Norte (Pomoca / Valle Real)</option>
+              <option value="SECTOR_CENTRO">Sector Centro – Tabasco 2000</option>
+              <option value="SECTOR_ORIENTE">Sector Oriente (Gaviotas / La Manga)</option>
+              <option value="SECTOR_SUR">Sector Sur (Tamulté / Sabina)</option>
+              <option value="SECTOR_INDUSTRIAL">Sector Industrial (Cd. Industrial / Indeco)</option>
+              <option value="FUERA_SECTOR">Resto de Tabasco</option>
+            </select>
             <select id="filtro-estado" class="filter-select" onchange="aplicarFiltrosReportes()">
               <option value="TODOS">Estado: Todos</option>
               <option value="PENDIENTE">Pendiente</option>
@@ -336,7 +384,7 @@
             <table>
               <thead>
                 <tr>
-                  <th>REPORTE / DESCRIPCIÓN</th>
+                  <th>REPORTE / SECTOR</th>
                   <th>PRIORIDAD</th>
                   <th>ESTADO</th>
                   <th>FECHA</th>
@@ -375,7 +423,7 @@
       </div>
     </div>
 
-    <!-- CENTRO DE ALERTAS EN VIVO (REPORTES CIUDADANOS + SEGUIMIENTO DE CUADRILLAS) -->
+    <!-- CENTRO DE ALERTAS EN VIVO -->
     <div id="pantalla-alertas" class="pantalla-seccion">
       <header class="topbar">
         <div class="page-title">Centro de Alertas en Tiempo Real</div>
@@ -461,10 +509,22 @@
       </div>
     </div>
 
+    <!-- ZONAS URBANAS SECTORIZADAS (TABASCO / VILLAHERMOSA) -->
     <div id="pantalla-zonas" class="pantalla-seccion">
-      <header class="topbar"><div class="page-title">Mapeo de Zonas Urbanas</div></header>
+      <header class="topbar">
+        <div class="page-title">Sectores Territoriales · Villahermosa y Conurbación</div>
+        <button class="export-btn" onclick="irAlMapaDesdeZona('TODOS')">Ver Polígonos en el Mapa</button>
+      </header>
       <div class="content">
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;" id="lista-zonas"></div>
+        <div class="card" style="padding:16px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <div style="font-weight:700; color:var(--green-deep); font-size:15px;">División Operativa por Sectores Geográficos</div>
+            <div style="font-size:12.5px; color:var(--text-mid); margin-top:2px;">Cada reporte ciudadano se asigna automáticamente a su sector mediante geocercas poligonales (Point-in-Polygon) dentro de Tabasco.</div>
+          </div>
+          <span class="status-pill pill-done">5 Sectores Geocercados Activos</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px;" id="lista-zonas"></div>
       </div>
     </div>
 
@@ -490,7 +550,7 @@
             <h3 style="margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px;">Ajustes Generales</h3>
             <div style="margin-bottom: 15px;">
                 <label style="display:block; margin-bottom:5px; font-size:13px; font-weight:600;">Nombre de la Entidad/Ayuntamiento</label>
-                <input type="text" id="config-nombre" value="H. Ayuntamiento Centro" style="width:100%; padding:10px; border:1px solid #ccc; border-radius:6px;">
+                <input type="text" id="config-nombre" value="H. Ayuntamiento Centro · Villahermosa, Tabasco" style="width:100%; padding:10px; border:1px solid #ccc; border-radius:6px;">
             </div>
             <div style="margin-bottom: 15px;">
                 <label style="display:block; margin-bottom:5px; font-size:13px; font-weight:600;">Radio de Notificación (Km)</label>
@@ -567,12 +627,12 @@
           <div class="modal-val" id="modal-categoria">-</div>
         </div>
         <div>
-          <div class="modal-label">Estado Actual</div>
-          <div class="modal-val" id="modal-estado">-</div>
+          <div class="modal-label">Sector Territorial</div>
+          <div class="modal-val" id="modal-sector">-</div>
         </div>
         <div>
-          <div class="modal-label">Fecha de Reporte</div>
-          <div class="modal-val" id="modal-fecha">-</div>
+          <div class="modal-label">Estado Actual</div>
+          <div class="modal-val" id="modal-estado">-</div>
         </div>
         <div>
           <div class="modal-label">Coordenadas GPS</div>
@@ -593,11 +653,286 @@
 
 <script>
   const API_URL = 'https://ecoradar-api.onrender.com';
-  const mapaEcoRadar = L.map('map').setView([17.9895, -92.9471], 13);
+
+  // =========================================================
+  // DEFINICIÓN DE LÍMITES DE TABASCO Y SECTORES DE VILLAHERMOSA
+  // =========================================================
+  const LIMITES_TABASCO = L.latLngBounds(
+    [17.1500, -94.2500], // Suroeste de Tabasco
+    [18.7000, -90.9000]  // Noreste de Tabasco
+  );
+
+  const SECTORES_TABASCO = [
+    {
+      id: 'SECTOR_NORTE',
+      nombre: 'Sector Norte · Pomoca / Valle Real',
+      etiquetaCorta: 'Norte · Pomoca / Valle Real',
+      colonias: 'Pomoca, Valle Real, Bosques de Saloya, Samarkanda y Carrizal',
+      descripcion: 'Zona conurbada norte de alta densidad habitacional y crecimiento urbano.',
+      color: '#2563eb',
+      coords: [
+        [18.0680, -92.9780],
+        [18.0680, -92.9220],
+        [18.0160, -92.9220],
+        [18.0160, -92.9780]
+      ]
+    },
+    {
+      id: 'SECTOR_INDUSTRIAL',
+      nombre: 'Sector Industrial · Cd. Industrial / Indeco',
+      etiquetaCorta: 'Industrial · Indeco / Tierra Colorada',
+      colonias: 'Ciudad Industrial, Indeco, Tierra Colorada, Casa Blanca y Lagunas',
+      descripcion: 'Corredor industrial, bodegas logísticas y salida carretera hacia Frontera.',
+      color: '#7c3aed',
+      coords: [
+        [18.0680, -92.9220],
+        [18.0680, -92.8750],
+        [18.0060, -92.8750],
+        [18.0060, -92.9220]
+      ]
+    },
+    {
+      id: 'SECTOR_CENTRO',
+      nombre: 'Sector Centro · Tabasco 2000 / Zona Luz',
+      etiquetaCorta: 'Centro · Tabasco 2000',
+      colonias: 'Tabasco 2000, Zona Luz, Atasta, 1ro de Mayo, Espejo I y II, Malecón',
+      descripcion: 'Núcleo administrativo, financiero, comercial y de servicios públicos.',
+      color: '#16a34a',
+      coords: [
+        [18.0160, -92.9780],
+        [18.0160, -92.9160],
+        [17.9780, -92.9160],
+        [17.9780, -92.9780]
+      ]
+    },
+    {
+      id: 'SECTOR_ORIENTE',
+      nombre: 'Sector Oriente · Gaviotas / La Manga',
+      etiquetaCorta: 'Oriente · Gaviotas / La Manga',
+      colonias: 'Gaviotas Norte, Gaviotas Sur, La Manga I, II y III, Torno Largo',
+      descripcion: 'Margen derecha del río Grijalva; zona prioritaria de monitoreo pluvial y drenaje.',
+      color: '#ea580c',
+      coords: [
+        [18.0060, -92.9160],
+        [18.0060, -92.8750],
+        [17.9520, -92.8750],
+        [17.9520, -92.9160]
+      ]
+    },
+    {
+      id: 'SECTOR_SUR',
+      nombre: 'Sector Sur · Tamulté / Sabina',
+      etiquetaCorta: 'Sur · Tamulté / Sabina',
+      colonias: 'Tamulté de las Barrancas, Sabina, Miguel Hidalgo, Gil y Sáenz, Periférico Sur',
+      descripcion: 'Zona habitacional tradicional, mercados y conectividad hacia Teapa / Macuspana.',
+      color: '#dc2626',
+      coords: [
+        [17.9780, -92.9780],
+        [17.9780, -92.9160],
+        [17.9450, -92.9160],
+        [17.9450, -92.9780]
+      ]
+    }
+  ];
+
+  const mapaEcoRadar = L.map('map', {
+    center: [17.9980, -92.9280],
+    zoom: 12,
+    minZoom: 10,
+    maxZoom: 19,
+    maxBounds: LIMITES_TABASCO,
+    maxBoundsViscosity: 1.0
+  });
+
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19, attribution: '© OpenStreetMap'
+    maxZoom: 19,
+    attribution: '© OpenStreetMap · Cobertura Tabasco'
   }).addTo(mapaEcoRadar);
+
+  const capaSectores = L.layerGroup().addTo(mapaEcoRadar);
   const marcadores = L.layerGroup().addTo(mapaEcoRadar);
+  const poligonosPorSectorId = {};
+
+  L.control.layers(null, {
+    "Sectores Operativos Villahermosa": capaSectores,
+    "Marcadores de Reportes": marcadores
+  }, { collapsed: false }).addTo(mapaEcoRadar);
+
+  // Algoritmo Point-in-Polygon (Ray Casting) para clasificar reportes por coordenadas
+  function puntoEnPoligono(lat, lng, poligonoCoords) {
+    let dentro = false;
+    for (let i = 0, j = poligonoCoords.length - 1; i < poligonoCoords.length; j = i++) {
+      const xi = poligonoCoords[i][0], yi = poligonoCoords[i][1];
+      const xj = poligonoCoords[j][0], yj = poligonoCoords[j][1];
+      const intersecta = ((yi > lng) !== (yj > lng)) &&
+        (lat < (xj - xi) * (lng - yi) / ((yj - yi) || 1e-12) + xi);
+      if (intersecta) dentro = !dentro;
+    }
+    return dentro;
+  }
+
+  function clasificarReportePorSector(rep) {
+    const lat = parseFloat(rep.latitud);
+    const lng = parseFloat(rep.longitud);
+    if (!isNaN(lat) && !isNaN(lng)) {
+      for (const sec of SECTORES_TABASCO) {
+        if (puntoEnPoligono(lat, lng, sec.coords)) {
+          return sec;
+        }
+      }
+    }
+    return {
+      id: 'FUERA_SECTOR',
+      nombre: 'Resto del Estado de Tabasco',
+      etiquetaCorta: 'Tabasco · Zona Externa',
+      color: '#64748b'
+    };
+  }
+
+  function dibujarPoligonosSectores() {
+    capaSectores.clearLayers();
+    const leyendaCont = document.getElementById('leyenda-sectores-mapa');
+    if (leyendaCont) {
+      leyendaCont.innerHTML = `<strong style="color:var(--green-deep);">Sectores:</strong>`;
+    }
+
+    SECTORES_TABASCO.forEach(sec => {
+      const poligono = L.polygon(sec.coords, {
+        color: sec.color,
+        weight: 2.2,
+        opacity: 0.85,
+        fillColor: sec.color,
+        fillOpacity: 0.11,
+        dashArray: '6, 4'
+      }).addTo(capaSectores);
+
+      poligono.bindTooltip(sec.etiquetaCorta, {
+        permanent: true,
+        direction: 'center',
+        className: 'etiqueta-sector-mapa'
+      });
+
+      poligono.bindPopup(`
+        <div style="font-family:'DM Sans',sans-serif; min-width:200px;">
+          <div style="font-weight:700; color:${sec.color}; font-size:13.5px;">${sec.nombre}</div>
+          <div style="font-size:11.5px; color:#475569; margin:5px 0;"><strong>Colonias:</strong> ${sec.colonias}</div>
+          <button onclick="filtrarPorSectorDirecto('${sec.id}')" style="background:${sec.color}; color:#fff; border:none; border-radius:6px; padding:5px 10px; font-size:11.5px; font-weight:600; cursor:pointer; width:100%; margin-top:4px;">Ver reportes de este sector</button>
+        </div>
+      `);
+
+      poligonosPorSectorId[sec.id] = poligono;
+
+      if (leyendaCont) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'sector-chip';
+        chip.innerHTML = `<span class="sector-dot" style="background:${sec.color};"></span>${sec.etiquetaCorta}`;
+        chip.onclick = () => enfocarSectorEnMapa(sec.id);
+        leyendaCont.appendChild(chip);
+      }
+    });
+  }
+
+  function centrarVistaVillahermosa() {
+    mapaEcoRadar.setView([17.9980, -92.9280], 12);
+  }
+
+  function enfocarSectorEnMapa(sectorId) {
+    const poli = poligonosPorSectorId[sectorId];
+    if (poli) {
+      mapaEcoRadar.fitBounds(poli.getBounds(), { padding: [24, 24] });
+      poli.openPopup();
+    }
+  }
+
+  function filtrarPorSectorDirecto(sectorId) {
+    const sel = document.getElementById('filtro-sector');
+    if (sel) {
+      sel.value = sectorId;
+      aplicarFiltrosReportes();
+    }
+    enfocarSectorEnMapa(sectorId);
+  }
+
+  function irAlMapaDesdeZona(sectorId) {
+    const dashNav = document.querySelector('.sidebar-nav .nav-item');
+    cambiarPantalla('pantalla-dashboard', dashNav);
+    const sel = document.getElementById('filtro-sector');
+    if (sel) {
+      sel.value = sectorId;
+      aplicarFiltrosReportes();
+    }
+    document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => {
+      mapaEcoRadar.invalidateSize();
+      if (sectorId === 'TODOS') centrarVistaVillahermosa();
+      else enfocarSectorEnMapa(sectorId);
+    }, 280);
+  }
+
+  function renderizarZonasUrbanasTabasco() {
+    const contenedor = document.getElementById('lista-zonas');
+    if (!contenedor) return;
+
+    const todos = window.datosGlobales || [];
+    const activos = todos.filter(r => obtenerEstadoBase(r.estado) !== 'ARCHIVADO');
+
+    contenedor.innerHTML = SECTORES_TABASCO.map(sec => {
+      const reportesSector = activos.filter(r => clasificarReportePorSector(r).id === sec.id);
+      const pendientes = reportesSector.filter(r => obtenerEstadoBase(r.estado) === 'PENDIENTE').length;
+      const enProceso = reportesSector.filter(r => obtenerEstadoBase(r.estado) === 'EN PROCESO').length;
+      const resueltos = reportesSector.filter(r => obtenerEstadoBase(r.estado) === 'RESUELTO').length;
+
+      let estadoSemaforo = 'Operación Normal';
+      let pillClass = 'pill-done';
+      let stylePill = '';
+      if (pendientes >= 3) {
+        estadoSemaforo = 'Prioridad Alta';
+        pillClass = '';
+        stylePill = 'background:#fee2e2; color:#dc2626;';
+      } else if (pendientes > 0 || enProceso > 0) {
+        estadoSemaforo = 'En Atención Activa';
+        pillClass = 'pill-pending';
+      }
+
+      return `
+        <div class="card" style="padding: 20px; border-top: 5px solid ${sec.color}; display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px;">
+              <h3 style="font-size:15.5px; color:var(--text-main);">${sec.nombre}</h3>
+              <span class="status-pill ${pillClass}" style="${stylePill}">${estadoSemaforo}</span>
+            </div>
+            <p style="color:var(--text-mid); font-size:12.5px; line-height:1.45; margin-bottom:8px;">${sec.descripcion}</p>
+            <div style="font-size:11.5px; color:var(--text-soft); background:var(--surface2); padding:8px 10px; border-radius:8px; border:1px solid var(--border);">
+              <strong>Cobertura:</strong> ${sec.colonias}
+            </div>
+          </div>
+
+          <div>
+            <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; text-align:center; margin-bottom:12px;">
+              <div style="background:#fff7ed; padding:8px; border-radius:8px;">
+                <div style="font-weight:700; font-size:16px; color:#c2410c;">${pendientes}</div>
+                <div style="font-size:10.5px; color:#9a3412;">Pendientes</div>
+              </div>
+              <div style="background:#eff6ff; padding:8px; border-radius:8px;">
+                <div style="font-weight:700; font-size:16px; color:#1d4ed8;">${enProceso}</div>
+                <div style="font-size:10.5px; color:#1e40af;">En Proceso</div>
+              </div>
+              <div style="background:#f0fdf4; padding:8px; border-radius:8px;">
+                <div style="font-weight:700; font-size:16px; color:#15803d;">${resueltos}</div>
+                <div style="font-size:10.5px; color:#166534;">Resueltos</div>
+              </div>
+            </div>
+
+            <button type="button" class="btn-ver-detalle" style="width:100%; text-align:center; padding:8px;" onclick="irAlMapaDesdeZona('${sec.id}')">
+              Ver en Mapa y Filtrar Reportes (${reportesSector.length})
+            </button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
   let mapaMarcadoresPorId = {};
   let brigadasActivasGlobal = [];
   let asignacionPendienteCtx = null;
@@ -634,7 +969,7 @@
   }
 
   // =========================================================
-  // CENTRO DE ALERTAS EN VIVO (SIN DATOS FANTASMA)
+  // CENTRO DE ALERTAS EN VIVO
   // =========================================================
 
   function obtenerAlertasLiberadasSet() {
@@ -660,6 +995,7 @@
       if (estBase === 'ARCHIVADO') return;
 
       const meta = obtenerMetaCategoria(rep.categoria);
+      const sector = clasificarReportePorSector(rep);
       const brigada = obtenerNombreBrigadaReporte(rep);
       const tieneSeguimientoBrigada = (rep.comentario_brigada && rep.comentario_brigada.trim() !== '') || (rep.foto_evidencia && rep.foto_evidencia.trim() !== '') || estBase === 'RESUELTO' || estBase === 'EN PROCESO';
 
@@ -672,6 +1008,7 @@
             origen: 'BRIGADA',
             esUrgente: estBase === 'RESUELTO',
             etiqueta: estBase === 'RESUELTO' ? 'Reporte Finalizado por Cuadrilla' : 'Seguimiento de Cuadrilla en Campo',
+            sectorNombre: sector.etiquetaCorta,
             titulo: `#${rep.id_reportes} · ${rep.categoria || 'Incidencia'} — ${rep.titulo}`,
             detalle: `${brigada ? `Cuadrilla: ${brigada}. ` : ''}${rep.comentario_brigada || 'Estado actualizado en campo.'}`,
             fecha: rep.fecha_actualizacion || rep.fecha || '',
@@ -687,6 +1024,7 @@
             origen: 'CIUDADANO',
             esUrgente: meta.prioridad === 'Alta',
             etiqueta: meta.prioridad === 'Alta' ? 'Reporte Ciudadano Urgente' : 'Nuevo Reporte Ciudadano',
+            sectorNombre: sector.etiquetaCorta,
             titulo: `#${rep.id_reportes} · ${rep.categoria || 'General'} — ${rep.titulo}`,
             detalle: rep.descripcion || 'Incidencia reportada desde la aplicación ciudadana pendiente de asignación.',
             fecha: rep.fecha || '',
@@ -756,7 +1094,7 @@
       contenedor.innerHTML = `
         <div class="card" style="padding:32px; text-align:center;">
           <h3 style="color:var(--green-deep); margin-bottom:6px;">Bandeja de alertas despejada</h3>
-          <p style="font-size:13px; color:var(--text-soft);">No hay notificaciones pendientes en esta categoría. Cuando un ciudadano envíe un reporte o una brigada suba seguimiento aparecerá aquí.</p>
+          <p style="font-size:13px; color:var(--text-soft);">No hay notificaciones pendientes en esta categoría.</p>
         </div>`;
       return;
     }
@@ -771,6 +1109,7 @@
           <div style="flex:1; min-width:0;">
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
               <span class="status-pill ${pillClass}">${a.etiqueta}</span>
+              <span class="badge-prio" style="background:#f1f5f9; color:#334155;">${a.sectorNombre}</span>
               ${a.conFoto ? `<span class="badge-prio prio-baja">Con evidencia fotográfica</span>` : ''}
               <span style="font-size:11.5px; color:var(--text-soft);">${fechaFmt}</span>
             </div>
@@ -786,7 +1125,6 @@
     }).join('');
   }
 
-  // Maximizar / Restaurar Mapa
   function toggleMaximizarMapa(forzarMaximizar = null) {
     const cardMapa = document.getElementById('contenedor-mapa-card');
     const btnMapa = document.getElementById('btn-max-mapa');
@@ -818,7 +1156,7 @@
   });
 
   // =========================================================
-  // FILTRO RÁPIDO (TABLA + MAPA SINCRONIZADOS)
+  // FILTRO RÁPIDO (INCLUYE FILTRO POR SECTOR TERRITORIAL)
   // =========================================================
 
   function poblarSelectorFiltroBrigadas(reportesActivos) {
@@ -848,15 +1186,18 @@
 
   function limpiarFiltrosReportes() {
     document.getElementById('filtro-texto').value = '';
+    document.getElementById('filtro-sector').value = 'TODOS';
     document.getElementById('filtro-estado').value = 'TODOS';
     document.getElementById('filtro-prioridad').value = 'TODAS';
     document.getElementById('filtro-brigada').value = 'TODAS';
     aplicarFiltrosReportes();
+    centrarVistaVillahermosa();
   }
 
   function aplicarFiltrosReportes() {
     const todos = window.datosGlobales || [];
     const texto = (document.getElementById('filtro-texto').value || '').trim().toLowerCase();
+    const sectorFiltro = document.getElementById('filtro-sector').value;
     const estadoFiltro = document.getElementById('filtro-estado').value;
     const prioridadFiltro = document.getElementById('filtro-prioridad').value;
     const brigadaFiltro = document.getElementById('filtro-brigada').value;
@@ -866,8 +1207,10 @@
     const filtrados = activos.filter(rep => {
       const estBase = obtenerEstadoBase(rep.estado);
       const meta = obtenerMetaCategoria(rep.categoria);
+      const sector = clasificarReportePorSector(rep);
       const nomBrig = obtenerNombreBrigadaReporte(rep);
 
+      if (sectorFiltro !== 'TODOS' && sector.id !== sectorFiltro) return false;
       if (estadoFiltro !== 'TODOS' && estBase !== estadoFiltro) return false;
       if (prioridadFiltro !== 'TODAS' && meta.prioridad !== prioridadFiltro) return false;
 
@@ -875,7 +1218,7 @@
       if (brigadaFiltro !== 'TODAS' && brigadaFiltro !== 'SIN_ASIGNAR' && nomBrig.toLowerCase() !== brigadaFiltro.toLowerCase()) return false;
 
       if (texto !== '') {
-        const bolsa = `#${rep.id_reportes} ${rep.titulo || ''} ${rep.descripcion || ''} ${rep.categoria || ''} ${nomBrig}`.toLowerCase();
+        const bolsa = `#${rep.id_reportes} ${rep.titulo || ''} ${rep.descripcion || ''} ${rep.categoria || ''} ${sector.nombre} ${nomBrig}`.toLowerCase();
         if (!bolsa.includes(texto)) return false;
       }
 
@@ -907,6 +1250,7 @@
       const estadoCompleto = rep.estado || 'Pendiente';
       const estadoBase = obtenerEstadoBase(estadoCompleto);
       const { sigla, bgIcono, colorIcono, prioridad, clasePrio } = obtenerMetaCategoria(rep.categoria);
+      const sector = clasificarReportePorSector(rep);
 
       let selectClaseColor = "select-pendiente";
       if(estadoBase === 'EN PROCESO') selectClaseColor = "select-proceso";
@@ -915,11 +1259,12 @@
       const selectIdUnico = `status-select-${rep.id_reportes}`;
       const nombreBrigada = obtenerNombreBrigadaReporte(rep);
 
+      const badgeSector = `<span style="margin-top:4px; margin-right:4px; font-size:10.5px; font-weight:600; color:${sector.color}; background:#f8fafc; border:1px solid #e2e8f0; padding:2px 7px; border-radius:6px; display:inline-block;">${sector.etiquetaCorta}</span>`;
       const badgeBrigada = nombreBrigada
-        ? `<div style="margin-top:4px; font-size:10.5px; font-weight:600; color:#0369a1; background:#e0f2fe; padding:2px 8px; border-radius:6px; display:inline-block;">Cuadrilla: ${nombreBrigada}</div>`
+        ? `<span style="margin-top:4px; font-size:10.5px; font-weight:600; color:#0369a1; background:#e0f2fe; padding:2px 8px; border-radius:6px; display:inline-block;">Cuadrilla: ${nombreBrigada}</span>`
         : '';
       const badgeEvidencia = (rep.foto_evidencia && rep.foto_evidencia.trim() !== '')
-        ? `<div style="margin-top:4px; margin-left:4px; font-size:10.5px; font-weight:600; color:#166534; background:#dcfce7; padding:2px 8px; border-radius:6px; display:inline-block;">Con evidencia de campo</div>`
+        ? `<span style="margin-top:4px; margin-left:4px; font-size:10.5px; font-weight:600; color:#166534; background:#dcfce7; padding:2px 8px; border-radius:6px; display:inline-block;">Con evidencia</span>`
         : '';
 
       const urlFotoFinal = rep.fotografia && rep.fotografia.trim() !== ""
@@ -937,7 +1282,7 @@
       }
 
       const descCorta = (rep.descripcion && rep.descripcion.trim() !== '')
-          ? rep.descripcion.substring(0, 55) + (rep.descripcion.length > 55 ? '...' : '')
+          ? rep.descripcion.substring(0, 52) + (rep.descripcion.length > 52 ? '...' : '')
           : 'Sin descripción detallada';
 
       const tr = document.createElement('tr');
@@ -948,7 +1293,7 @@
             <div>
               <div style="font-weight:600; color: var(--text-main); cursor:pointer;" onclick="abrirModalReporte(${rep.id_reportes})">${rep.categoria || 'Reporte General'} — <span style="color:var(--green-mid);">${rep.titulo}</span></div>
               <div style="font-size:11px; color:#64748b; margin-top:2px;">#${rep.id_reportes} · ${descCorta}</div>
-              <div>${badgeBrigada}${badgeEvidencia}</div>
+              <div>${badgeSector}${badgeBrigada}${badgeEvidencia}</div>
             </div>
           </div>
         </td>
@@ -975,8 +1320,9 @@
         const imgPopup = urlFotoFinal ? `<img src="${urlFotoFinal}" style="width:100%; height:95px; object-fit:cover; border-radius:6px; margin-bottom:6px;">` : '';
         const marcador = L.marker([rep.latitud, rep.longitud])
           .bindPopup(`
-            <div style="min-width:190px; font-family:'DM Sans',sans-serif;">
+            <div style="min-width:195px; font-family:'DM Sans',sans-serif;">
               ${imgPopup}
+              <div style="font-size:10.5px; font-weight:700; color:${sector.color}; text-transform:uppercase;">${sector.etiquetaCorta}</div>
               <div style="font-weight:700; color:#1a4731; font-size:13px;">#${rep.id_reportes} · ${rep.categoria || 'Reporte'}</div>
               <div style="font-weight:600; font-size:12px; margin:2px 0;">${rep.titulo}</div>
               <div style="font-size:11.5px; color:#475569; margin-bottom:6px;">${descCorta}</div>
@@ -1084,6 +1430,7 @@
     const fechaEmision = new Date().toLocaleString('es-MX', { dateStyle: 'long', timeStyle: 'short' });
     const fechaRep = rep.fecha ? new Date(rep.fecha).toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' }) : 'No registrada';
     const meta = obtenerMetaCategoria(rep.categoria);
+    const sector = clasificarReportePorSector(rep);
     const brigada = obtenerNombreBrigadaReporte(rep) || 'Sin brigada asignada';
     const urlC = rep.fotografia ? (rep.fotografia.startsWith('http') ? rep.fotografia : `${API_URL}/uploads/${rep.fotografia}`) : '';
     const urlB = rep.foto_evidencia ? (rep.foto_evidencia.startsWith('http') ? rep.foto_evidencia : `${API_URL}/uploads/${rep.foto_evidencia}`) : '';
@@ -1132,19 +1479,19 @@
         <table class="meta">
           <tr>
             <td class="lbl">Título / Asunto</td><td>${rep.titulo || 'Sin título'}</td>
-            <td class="lbl">Categoría</td><td>${rep.categoria || 'General'}</td>
+            <td class="lbl">Sector Territorial</td><td><strong>${sector.nombre}</strong></td>
           </tr>
           <tr>
-            <td class="lbl">Estado Actual</td><td><strong>${rep.estado || 'Pendiente'}</strong></td>
+            <td class="lbl">Categoría</td><td>${rep.categoria || 'General'}</td>
             <td class="lbl">Prioridad</td><td>${meta.prioridad}</td>
           </tr>
           <tr>
-            <td class="lbl">Fecha de Captura</td><td>${fechaRep}</td>
+            <td class="lbl">Estado Actual</td><td><strong>${rep.estado || 'Pendiente'}</strong></td>
             <td class="lbl">Coordenadas GPS</td><td>${rep.latitud}, ${rep.longitud}</td>
           </tr>
           <tr>
             <td class="lbl">Brigada Asignada</td><td>${brigada}</td>
-            <td class="lbl">Última Actualización</td><td>${rep.fecha_actualizacion || 'Sin actualizaciones'}</td>
+            <td class="lbl">Fecha de Captura</td><td>${fechaRep}</td>
           </tr>
         </table>
 
@@ -1186,9 +1533,11 @@
     const filasHtml = reportesArchivadosGlobal.map(r => {
       const f = r.fecha ? new Date(r.fecha).toLocaleDateString('es-MX') : 'N/A';
       const brig = obtenerNombreBrigadaReporte(r) || 'No registrada';
+      const sec = clasificarReportePorSector(r);
       return `
         <tr>
           <td><strong>#${r.id_reportes}</strong></td>
+          <td>${sec.etiquetaCorta}</td>
           <td>${r.titulo || ''}</td>
           <td>${r.categoria || 'General'}</td>
           <td>${brig}</td>
@@ -1227,6 +1576,7 @@
           <thead>
             <tr>
               <th>Folio</th>
+              <th>Sector</th>
               <th>Título / Ubicación</th>
               <th>Categoría</th>
               <th>Brigada Responsable</th>
@@ -1250,16 +1600,16 @@
     const rep = (window.datosGlobales || []).find(r => r.id_reportes === idReporte);
     if (!rep) return;
 
+    const sector = clasificarReportePorSector(rep);
+
     document.getElementById('modal-folio').innerText = `REPORTE #${rep.id_reportes}`;
     document.getElementById('modal-titulo').innerText = rep.titulo || 'Sin título';
     document.getElementById('modal-descripcion').innerText = (rep.descripcion && rep.descripcion.trim() !== '')
       ? rep.descripcion
       : 'El ciudadano no agregó una descripción detallada.';
     document.getElementById('modal-categoria').innerText = rep.categoria || 'General';
+    document.getElementById('modal-sector').innerText = sector.nombre;
     document.getElementById('modal-estado').innerText = rep.estado || 'Pendiente';
-    document.getElementById('modal-fecha').innerText = rep.fecha
-      ? new Date(rep.fecha).toLocaleString('es-MX', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
-      : 'Sin fecha registrada';
     document.getElementById('modal-coords').innerText = (rep.latitud && rep.longitud)
       ? `${Number(rep.latitud).toFixed(5)}, ${Number(rep.longitud).toFixed(5)}`
       : 'Sin ubicación GPS';
@@ -1327,7 +1677,7 @@
     document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' });
     setTimeout(() => {
       mapaEcoRadar.invalidateSize();
-      mapaEcoRadar.setView([lat, lng], 17);
+      mapaEcoRadar.setView([lat, lng], 16);
       if (mapaMarcadoresPorId[idReporte]) mapaMarcadoresPorId[idReporte].openPopup();
     }, 300);
   }
@@ -1450,6 +1800,7 @@
       renderizarHistorico(reportesArchivados);
       actualizarEstadisticasReales();
       renderizarAlertasEnVivo();
+      renderizarZonasUrbanasTabasco();
 
     } catch (error) {
       tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#e76f51; padding:18px;">Error conectando al servidor.</td></tr>`;
@@ -1656,7 +2007,7 @@
     };
 
     const encabezados = [
-      'Folio_ID', 'Fecha_Creacion', 'Categoria', 'Prioridad', 'Titulo',
+      'Folio_ID', 'Sector_Territorial', 'Fecha_Creacion', 'Categoria', 'Prioridad', 'Titulo',
       'Descripcion_Ciudadana', 'Estado_Operativo', 'Brigada_Asignada',
       'Bitacora_Brigada', 'Fecha_Actualizacion', 'Latitud', 'Longitud',
       'Enlace_Google_Maps', 'URL_Foto_Ciudadano', 'URL_Foto_Evidencia_Brigada'
@@ -1664,6 +2015,7 @@
 
     const filas = window.datosGlobales.map(rep => {
       const meta = obtenerMetaCategoria(rep.categoria);
+      const sector = clasificarReportePorSector(rep);
       const estBase = obtenerEstadoBase(rep.estado);
       const brigada = obtenerNombreBrigadaReporte(rep) || 'Sin asignar';
       const fechaCreacion = rep.fecha ? new Date(rep.fecha).toLocaleString('es-MX') : '';
@@ -1671,6 +2023,7 @@
 
       return [
         rep.id_reportes,
+        escaparCSV(sector.nombre),
         escaparCSV(fechaCreacion),
         escaparCSV(rep.categoria || 'General'),
         escaparCSV(meta.prioridad),
@@ -1695,7 +2048,7 @@
 
     const link = document.createElement("a");
     link.href = url;
-    link.download = `EcoRadar_Reportes_${fechaArchivo}.csv`;
+    link.download = `EcoRadar_Tabasco_Reportes_${fechaArchivo}.csv`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -1710,25 +2063,6 @@
   
   const nombreReal = localStorage.getItem('eco_admin');
   if(nombreReal) document.getElementById('nombre-admin').innerText = nombreReal;
-
-  async function cargarZonas() {
-    try {
-        const res = await fetch(`${API_URL}/api/zonas`);
-        const data = await res.json();
-        const contenedor = document.getElementById('lista-zonas');
-        contenedor.innerHTML = '';
-        data.forEach(z => {
-            let pillClass = z.color === '#22c55e' ? 'pill-done' : 'pill-pending';
-            let stylePill = z.color === '#ef4444' ? 'background:#fee2e2; color:#ef4444;' : '';
-            contenedor.innerHTML += `
-            <div class="card" style="padding: 20px; border-top: 4px solid ${z.color};">
-                <h3>${z.nombre}</h3>
-                <p style="color: #666; font-size: 13px; margin: 10px 0;">${z.descripcion}</p>
-                <span class="status-pill ${stylePill ? '' : pillClass}" style="${stylePill}">Estado: ${z.estado_actual}</span>
-            </div>`;
-        });
-    } catch(e) {}
-  }
 
   async function cargarUsuarios() {
     try {
@@ -1775,8 +2109,8 @@
       }
   }
 
+  dibujarPoligonosSectores();
   cargarReportes();
-  cargarZonas();
   cargarUsuarios();
   setInterval(cargarReportes, 30000);
 </script>
