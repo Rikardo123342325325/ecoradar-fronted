@@ -3,49 +3,76 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EcoRadar — Portal de Equipos de Campo</title>
+<title>EcoRadar — Portal de Brigadas y Equipos de Campo</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600&display=swap" rel="stylesheet">
 <style>
   :root {
     --green-deep: #1a4731; --green-mid: #2d6a4f; --green-light: #52b788;
     --green-pale: #d8f3dc; --bg: #f0f4f1; --surface: #ffffff;
-    --border: #dce8e0; --text-main: #1a2e22; --text-soft: #64748b;
+    --surface2: #f7faf8; --border: #dce8e0; --text-main: #1a2e22;
+    --text-mid: #4a6358; --text-soft: #8aab98; --red: #dc2626;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text-main); min-height: 100vh; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text-main); min-height: 100vh; font-size: 14px; }
 
-  .topbar { background: var(--green-deep); color: #fff; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
-  .brand { font-family: 'Fraunces', serif; font-size: 20px; }
+  .topbar {
+    background: var(--green-deep); color: #fff; padding: 0 28px; height: 60px;
+    display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50;
+  }
+  .brand { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; }
   .brand span { color: var(--green-light); }
+  .container { max-width: 960px; margin: 28px auto; padding: 0 20px; }
 
-  .container { max-width: 980px; margin: 28px auto; padding: 0 20px; }
-  .auth-box { max-width: 500px; margin: 36px auto; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
-  
-  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 22px; background: var(--bg); padding: 5px; border-radius: 10px; }
-  .tab-btn { border: none; background: transparent; padding: 10px; border-radius: 8px; font-weight: 600; cursor: pointer; color: var(--text-soft); }
-  .tab-btn.active { background: var(--surface); color: var(--green-deep); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 4px 14px rgba(0,0,0,0.03); }
+  .tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+  .tab-btn {
+    padding: 9px 18px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--surface2); font-weight: 600; cursor: pointer; color: var(--text-mid);
+  }
+  .tab-btn.active { background: var(--green-deep); color: #fff; border-color: var(--green-deep); }
 
-  .form-group { margin-bottom: 14px; }
-  label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: var(--text-main); }
-  input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 13.5px; }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--green-mid); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+  label { font-size: 12px; font-weight: 600; color: var(--text-mid); }
+  input, select, textarea {
+    padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px;
+    font-family: inherit; font-size: 13.5px; outline: none; background: #fff;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--green-mid); }
 
-  .avatar-upload-box { display: flex; align-items: center; gap: 14px; background: #f8fafc; padding: 12px; border-radius: 10px; border: 1px dashed #cbd5e1; }
-  .avatar-preview { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: var(--green-pale); color: var(--green-deep); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; border: 2px solid var(--green-light); }
-
-  .btn-primary { width: 100%; background: var(--green-deep); color: #fff; border: none; padding: 12px; border-radius: 9px; font-weight: 600; cursor: pointer; font-size: 14px; }
+  .btn-primary {
+    background: var(--green-deep); color: #fff; border: none; border-radius: 10px;
+    padding: 11px 18px; font-weight: 600; cursor: pointer; font-size: 13.5px; transition: background 0.2s;
+  }
   .btn-primary:hover { background: var(--green-mid); }
-  .btn-outline { background: transparent; border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: 12.5px; }
-  .btn-danger { background: #fee2e2; color: #dc2626; border: 1px solid #fecaca; padding: 7px 13px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .btn-secondary {
+    background: var(--green-pale); color: var(--green-deep); border: 1px solid #b7e4c7;
+    border-radius: 8px; padding: 7px 13px; font-weight: 600; cursor: pointer; font-size: 12px;
+  }
+  .btn-secondary:hover { background: #b7e4c7; }
+
+  .btn-danger {
+    background: #fee2e2; color: var(--red); border: 1px solid #fecaca;
+    border-radius: 8px; padding: 7px 13px; font-weight: 600; cursor: pointer; font-size: 12px;
+  }
   .btn-danger:hover { background: #fecaca; }
 
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
-  .reporte-item { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; background: #fafdfb; }
-  .brigada-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; background: #fafdfb; }
-  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; background: #fff3e0; color: #e65100; }
-  .badge.done { background: #e8f5e9; color: #2e7d32; }
-  .badge.baja { background: #fee2e2; color: #dc2626; }
-  .preview-img { max-width: 100%; max-height: 200px; border-radius: 8px; margin-top: 10px; border: 1px solid var(--border); display: none; }
+  .avatar-lg { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--green-mid); background: var(--green-pale); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--green-deep); font-size: 18px; flex-shrink: 0; }
+  .pill { padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 600; display: inline-block; }
+  .pill-ok { background: #dcfce7; color: #166534; }
+  .pill-warn { background: #ffedd5; color: #9a3412; }
+  .pill-done { background: #e0f2fe; color: #075985; }
+
+  .reporte-item { border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 14px; background: var(--surface2); }
+  .resumen-bloqueado {
+    margin-top: 12px; background: #ffffff; border: 1px solid #bbf7d0; border-left: 4px solid var(--green-mid);
+    border-radius: 10px; padding: 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap;
+  }
+  .form-edicion-reporte {
+    margin-top: 12px; background: #fff; padding: 14px; border-radius: 10px; border: 1px solid var(--border);
+  }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -53,415 +80,460 @@
 
 <header class="topbar">
   <div class="brand">Eco<span>Radar</span> · Equipos de Campo</div>
-  <div id="header-actions" class="hidden" style="display:flex; align-items:center; gap:12px;">
-    <img id="header-brigada-foto" src="" alt="" style="width:32px; height:32px; border-radius:50%; object-fit:cover; display:none; border:1px solid rgba(255,255,255,0.4);">
-    <span id="header-brigada-nombre" style="font-size:13px; font-weight:600;"></span>
-    <button class="btn-outline" onclick="cerrarSesionBrigada()">Cerrar Sesión</button>
+  <div id="topbar-session" class="hidden" style="display:flex; align-items:center; gap:12px;">
+    <img id="nav-foto" src="" style="width:34px; height:34px; border-radius:50%; object-fit:cover; border:1px solid #fff; display:none;">
+    <span id="nav-nombre" style="font-weight:600; font-size:13px;">Brigada</span>
+    <button onclick="cerrarSesionBrigada()" style="background:rgba(255,255,255,0.15); border:none; color:#fff; padding:6px 12px; border-radius:7px; cursor:pointer; font-size:12px;">Cerrar Sesión</button>
   </div>
 </header>
 
 <div class="container">
 
-  <!-- VISTA DE ACCESO Y ALTA -->
-  <div id="vista-auth" class="auth-box">
+  <!-- VISTA 1: ACCESO Y ALTA DE BRIGADAS -->
+  <div id="vista-auth" class="card">
     <div class="tabs">
-      <button class="tab-btn active" id="tab-login" onclick="cambiarTab('login')">Iniciar Sesión</button>
-      <button class="tab-btn" id="tab-registro" onclick="cambiarTab('registro')">Dar de Alta Brigada</button>
+      <button class="tab-btn active" id="tab-login" onclick="mostrarTabAuth('login')">Iniciar Sesión</button>
+      <button class="tab-btn" id="tab-registro" onclick="mostrarTabAuth('registro')">Dar de Alta Brigada</button>
     </div>
 
-    <!-- FORMULARIO LOGIN -->
     <form id="form-login" onsubmit="iniciarSesionBrigada(event)">
-      <div class="form-group">
-        <label>Correo Institucional de la Brigada</label>
-        <input type="email" id="login-correo" placeholder="arturo.cfe@ecoradar.gob.mx" required>
-      </div>
-      <div class="form-group">
-        <label>Contraseña</label>
-        <input type="password" id="login-pass" placeholder="Ingresa tu contraseña" required>
-      </div>
-      <button type="submit" class="btn-primary">Entrar a Mi Panel de Campo</button>
-    </form>
-
-    <!-- FORMULARIO ALTA DE BRIGADA CON FOTO -->
-    <form id="form-registro" class="hidden" onsubmit="registrarBrigada(event)">
-      <div class="form-group">
-        <label>Fotografía del Brigadista / Responsable</label>
-        <div class="avatar-upload-box">
-          <div id="avatar-placeholder" class="avatar-preview">FOTO</div>
-          <img id="avatar-preview-img" class="avatar-preview hidden" alt="Vista previa">
-          <div style="flex:1;">
-            <input type="file" id="reg-foto" accept="image/*" onchange="previsualizarAvatar(this)" style="border:none; padding:0; font-size:12.5px;">
-            <span style="display:block; font-size:11px; color:var(--text-soft); margin-top:4px;">Formatos JPG o PNG para identificación oficial en campo.</span>
-          </div>
+      <h2 style="font-size:18px; color:var(--green-deep); margin-bottom:6px;">Acceso Operativo de Cuadrilla</h2>
+      <p style="color:var(--text-soft); font-size:13px; margin-bottom:16px;">Ingresa con las credenciales registradas de tu brigada para consultar reportes y subir evidencias.</p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Correo Electrónico de la Brigada</label>
+          <input type="email" id="login-correo" required placeholder="brigada.cfe@ecoradar.mx">
+        </div>
+        <div class="form-group">
+          <label>Contraseña</label>
+          <input type="password" id="login-password" required placeholder="••••••••">
         </div>
       </div>
+      <button type="submit" class="btn-primary" id="btn-login">Ingresar al Panel de Campo</button>
+    </form>
 
-      <div class="form-group">
-        <label>Nombre de la Brigada / Cuadrilla</label>
-        <input type="text" id="reg-nombre" placeholder="Ej. Brigada Arturo Vidal - CFE" required>
+    <form id="form-registro" class="hidden" onsubmit="registrarNuevaBrigada(event)">
+      <h2 style="font-size:18px; color:var(--green-deep); margin-bottom:6px;">Registro de Nueva Brigada</h2>
+      <p style="color:var(--text-soft); font-size:13px; margin-bottom:16px;">Completa los datos de la cuadrilla y adjunta la fotografía oficial del responsable.</p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nombre de la Brigada / Cuadrilla</label>
+          <input type="text" id="reg-nombre" required placeholder="Ej. Brigada Arturo Vidal - CFE">
+        </div>
+        <div class="form-group">
+          <label>Dependencia / Institución</label>
+          <select id="reg-dependencia" required>
+            <option value="CFE">CFE (Comisión Federal de Electricidad)</option>
+            <option value="SAS">SAS (Sistema de Agua y Saneamiento)</option>
+            <option value="Obras Públicas">Obras Públicas y Bacheo</option>
+            <option value="Servicios Municipales">Servicios Municipales / Limpia</option>
+            <option value="Protección Civil">Protección Civil</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Especialidad Operativa</label>
+          <input type="text" id="reg-especialidad" required placeholder="Ej. Alumbrado, cableado y transformadores">
+        </div>
+        <div class="form-group">
+          <label>Nombre del Responsable</label>
+          <input type="text" id="reg-responsable" required placeholder="Ej. Ing. Arturo Vidal">
+        </div>
+        <div class="form-group">
+          <label>Teléfono de Contacto</label>
+          <input type="tel" id="reg-telefono" required placeholder="993 123 4567">
+        </div>
+        <div class="form-group">
+          <label>Zona o Base de Operación</label>
+          <input type="text" id="reg-ubicacion" required placeholder="Ej. Zona Centro / Tabasco 2000">
+        </div>
+        <div class="form-group">
+          <label>Correo de Acceso</label>
+          <input type="email" id="reg-correo" required placeholder="arturo.cfe@ecoradar.mx">
+        </div>
+        <div class="form-group">
+          <label>Contraseña de Acceso</label>
+          <input type="password" id="reg-password" required placeholder="Crea una contraseña">
+        </div>
       </div>
       <div class="form-group">
-        <label>Dependencia o Área</label>
-        <select id="reg-dependencia" required>
-          <option value="CFE">CFE (Alumbrado y Energía)</option>
-          <option value="Obras Públicas">Obras Públicas (Baches y Vialidad)</option>
-          <option value="SAS">SAS (Agua y Drenaje)</option>
-          <option value="Servicios Municipales">Servicios Municipales (Limpieza)</option>
-          <option value="Protección Civil">Protección Civil</option>
-        </select>
+        <label>Fotografía del Brigadista / Responsable</label>
+        <input type="file" id="reg-foto" accept="image/*" required>
       </div>
-      <div class="form-group">
-        <label>Especialidad Técnica</label>
-        <input type="text" id="reg-especialidad" placeholder="Ej. Reparación de luminarias y cableado" required>
-      </div>
-      <div class="form-group">
-        <label>Responsable / Jefe de Cuadrilla</label>
-        <input type="text" id="reg-responsable" placeholder="Ej. Ing. Arturo Vidal" required>
-      </div>
-      <div class="form-group">
-        <label>Teléfono de Contacto</label>
-        <input type="tel" id="reg-telefono" placeholder="9930000000" required>
-      </div>
-      <div class="form-group">
-        <label>Zona Base</label>
-        <input type="text" id="reg-ubicacion" value="Centro, Villahermosa" required>
-      </div>
-      <div class="form-group">
-        <label>Correo de Acceso</label>
-        <input type="email" id="reg-correo" placeholder="arturo.cfe@ecoradar.gob.mx" required>
-      </div>
-      <div class="form-group">
-        <label>Crear Contraseña</label>
-        <input type="password" id="reg-pass" required>
-      </div>
-      <button type="submit" class="btn-primary">Registrar Brigada en Sistema</button>
+      <button type="submit" class="btn-primary" id="btn-registro">Registrar Brigada en Sistema</button>
     </form>
   </div>
 
-  <!-- PANEL OPERATIVO DE LA BRIGADA -->
+  <!-- VISTA 2: PANEL OPERATIVO DE LA BRIGADA -->
   <div id="vista-panel" class="hidden">
-    <!-- FICHA DEL BRIGADISTA LOGUEADO -->
-    <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
       <div style="display:flex; align-items:center; gap:16px;">
-        <img id="panel-foto" src="" alt="Foto brigadista" style="width:68px; height:68px; border-radius:50%; object-fit:cover; border:2px solid var(--green-light); display:none;">
-        <div id="panel-iniciales" class="avatar-preview" style="width:68px; height:68px; font-size:18px;">BR</div>
+        <img id="perfil-foto" src="" class="avatar-lg hidden" alt="Foto brigadista">
+        <div id="perfil-iniciales" class="avatar-lg">BR</div>
         <div>
-          <h2 id="panel-titulo" style="font-size:18px; color:var(--green-deep); margin-bottom:4px;">Brigada</h2>
-          <p id="panel-subtitulo" style="font-size:13px; color:var(--text-soft);"></p>
+          <h2 id="perfil-nombre" style="font-size:19px; color:var(--green-deep);">Nombre Brigada</h2>
+          <div id="perfil-meta" style="color:var(--text-mid); font-size:13px; margin-top:2px;">Dependencia · Responsable</div>
         </div>
       </div>
-      <button class="btn-danger" onclick="darDeBajaMiBrigada()">Dar de Baja Esta Brigada</button>
+      <button class="btn-danger" onclick="darDeBajaBrigadaActual()">Dar de Baja Esta Brigada</button>
     </div>
 
-    <!-- REPORTES ASIGNADOS -->
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-        <h3 style="font-size:16px;">Reportes Asignados a Esta Cuadrilla</h3>
-        <button onclick="cargarReportesBrigada()" style="background:var(--green-pale); color:var(--green-deep); border:none; padding:7px 12px; border-radius:8px; font-weight:600; cursor:pointer;">Actualizar Lista</button>
-      </div>
-      <div id="lista-reportes-brigada">Cargando asignaciones...</div>
-    </div>
-
-    <!-- APARTADO DE CONTROL Y BAJA DE BRIGADISTAS -->
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
         <div>
-          <h3 style="font-size:16px;">Directorio y Baja de Brigadas</h3>
-          <p style="font-size:12.5px; color:var(--text-soft);">Gestiona el estado operativo o da de baja cuadrillas inactivas del sistema.</p>
+          <h3 style="font-size:16px; color:var(--green-deep);">Reportes Asignados a Esta Cuadrilla</h3>
+          <p style="font-size:12px; color:var(--text-soft);">Al guardar un seguimiento el reporte queda cerrado y protegido contra cambios accidentales.</p>
         </div>
-        <button onclick="cargarDirectorioBrigadas()" style="background:var(--bg); color:var(--text-main); border:1px solid var(--border); padding:7px 12px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer;">Recargar Directorio</button>
+        <button class="btn-secondary" onclick="cargarTareasBrigada()">Actualizar Lista</button>
       </div>
-      <div id="directorio-brigadas">Cargando directorio...</div>
+      <div id="lista-tareas-brigada">
+        <p style="color:var(--text-soft);">Cargando asignaciones...</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <div>
+          <h3 style="font-size:16px; color:var(--green-deep);">Directorio y Baja de Brigadas</h3>
+          <p style="font-size:12px; color:var(--text-soft);">Gestiona el estado operativo o da de baja cuadrillas inactivas del sistema.</p>
+        </div>
+        <button class="btn-secondary" onclick="cargarDirectorioBrigadas()">Recargar Directorio</button>
+      </div>
+      <div id="directorio-brigadas"></div>
     </div>
   </div>
 
 </div>
 
 <script>
-  const API_URL = "https://ecoradar-api.onrender.com";
+  const API_URL = 'https://ecoradar-api.onrender.com';
+  let brigadaActual = null;
+  let reportesAbiertosEnEdicion = new Set();
 
-  function cambiarTab(tab) {
+  function mostrarTabAuth(tab) {
     document.getElementById('tab-login').classList.toggle('active', tab === 'login');
     document.getElementById('tab-registro').classList.toggle('active', tab === 'registro');
     document.getElementById('form-login').classList.toggle('hidden', tab !== 'login');
     document.getElementById('form-registro').classList.toggle('hidden', tab !== 'registro');
   }
 
-  function previsualizarAvatar(input) {
-    const placeholder = document.getElementById('avatar-placeholder');
-    const img = document.getElementById('avatar-preview-img');
-    if (input.files && input.files[0]) {
-      img.src = URL.createObjectURL(input.files[0]);
-      img.classList.remove('hidden');
-      placeholder.classList.add('hidden');
-    }
-  }
-
-  async function registrarBrigada(e) {
+  async function registrarNuevaBrigada(e) {
     e.preventDefault();
-    const formData = new FormData();
-    formData.append('nombre', document.getElementById('reg-nombre').value.trim());
-    formData.append('dependencia', document.getElementById('reg-dependencia').value);
-    formData.append('especialidad', document.getElementById('reg-especialidad').value.trim());
-    formData.append('responsable', document.getElementById('reg-responsable').value.trim());
-    formData.append('telefono', document.getElementById('reg-telefono').value.trim());
-    formData.append('ubicacion', document.getElementById('reg-ubicacion').value.trim());
-    formData.append('correo', document.getElementById('reg-correo').value.trim());
-    formData.append('password', document.getElementById('reg-pass').value);
-
-    const archivoFoto = document.getElementById('reg-foto').files[0];
-    if (archivoFoto) {
-      formData.append('foto_brigadista', archivoFoto);
-    }
+    const btn = document.getElementById('btn-registro');
+    btn.disabled = true;
+    btn.innerText = 'Registrando brigada...';
 
     try {
-      const res = await fetch(`${API_URL}/api/brigadas/registro`, {
-        method: 'POST',
-        body: formData
-      });
+      const formData = new FormData();
+      formData.append('nombre', document.getElementById('reg-nombre').value.trim());
+      formData.append('dependencia', document.getElementById('reg-dependencia').value);
+      formData.append('especialidad', document.getElementById('reg-especialidad').value.trim());
+      formData.append('responsable', document.getElementById('reg-responsable').value.trim());
+      formData.append('telefono', document.getElementById('reg-telefono').value.trim());
+      formData.append('ubicacion', document.getElementById('reg-ubicacion').value.trim());
+      formData.append('correo', document.getElementById('reg-correo').value.trim());
+      formData.append('password', document.getElementById('reg-password').value);
+
+      const archivoFoto = document.getElementById('reg-foto').files[0];
+      if (archivoFoto) formData.append('foto_brigadista', archivoFoto);
+
+      const res = await fetch(`${API_URL}/api/brigadas/registro`, { method: 'POST', body: formData });
       const data = await res.json();
-      if (!res.ok) return alert(data.detail || "Error al registrar la brigada.");
-      alert("Brigada dada de alta correctamente. Ya puedes iniciar sesión.");
-      cambiarTab('login');
+
+      if (!res.ok) {
+        alert(data.detail || 'Error al registrar brigada.');
+        return;
+      }
+
+      alert('Brigada registrada correctamente. Ahora puedes iniciar sesión.');
       document.getElementById('login-correo').value = document.getElementById('reg-correo').value.trim();
+      document.getElementById('form-registro').reset();
+      mostrarTabAuth('login');
     } catch (err) {
-      alert("No se pudo conectar con el servidor.");
+      alert('Error de conexión con el servidor.');
+    } finally {
+      btn.disabled = false;
+      btn.innerText = 'Registrar Brigada en Sistema';
     }
   }
 
   async function iniciarSesionBrigada(e) {
     e.preventDefault();
-    const correo = document.getElementById('login-correo').value.trim();
-    const password = document.getElementById('login-pass').value;
+    const btn = document.getElementById('btn-login');
+    btn.disabled = true;
+    btn.innerText = 'Verificando...';
 
     try {
       const res = await fetch(`${API_URL}/api/brigadas/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ correo, password })
+        body: JSON.stringify({
+          correo: document.getElementById('login-correo').value.trim(),
+          password: document.getElementById('login-password').value
+        })
       });
       const data = await res.json();
-      if (!res.ok) return alert(data.detail || "Credenciales incorrectas.");
 
-      localStorage.setItem('eco_brigada', JSON.stringify(data.brigada));
-      mostrarPanelBrigada();
+      if (!res.ok) {
+        alert(data.detail || 'Credenciales incorrectas.');
+        return;
+      }
+
+      localStorage.setItem('eco_brigada_token', data.token);
+      localStorage.setItem('eco_brigada_data', JSON.stringify(data.brigada));
+      activarPanelBrigada(data.brigada);
     } catch (err) {
-      alert("Error de conexión con el servidor.");
+      alert('No se pudo conectar con el servidor.');
+    } finally {
+      btn.disabled = false;
+      btn.innerText = 'Ingresar al Panel de Campo';
     }
   }
 
-  function mostrarPanelBrigada() {
-    const raw = localStorage.getItem('eco_brigada');
-    if (!raw) return;
-    const brigada = JSON.parse(raw);
-
+  function activarPanelBrigada(brigada) {
+    brigadaActual = brigada;
     document.getElementById('vista-auth').classList.add('hidden');
     document.getElementById('vista-panel').classList.remove('hidden');
-    document.getElementById('header-actions').classList.remove('hidden');
-    document.getElementById('header-brigada-nombre').innerText = brigada.nombre;
-    document.getElementById('panel-titulo').innerText = brigada.nombre;
-    document.getElementById('panel-subtitulo').innerText = `Dependencia: ${brigada.dependencia} · Responsable: ${brigada.responsable} · Base: ${brigada.ubicacion}`;
+    document.getElementById('topbar-session').classList.remove('hidden');
+
+    document.getElementById('nav-nombre').innerText = brigada.nombre;
+    document.getElementById('perfil-nombre').innerText = brigada.nombre;
+    document.getElementById('perfil-meta').innerText = `Dependencia: ${brigada.dependencia} · Responsable: ${brigada.responsable} · Base: ${brigada.ubicacion}`;
 
     if (brigada.foto_brigadista) {
-      const urlFoto = brigada.foto_brigadista.startsWith('http')
-        ? brigada.foto_brigadista
-        : `${API_URL}/uploads/${brigada.foto_brigadista}`;
-      const panelFoto = document.getElementById('panel-foto');
-      const headerFoto = document.getElementById('header-brigada-foto');
-      panelFoto.src = urlFoto;
-      panelFoto.style.display = 'block';
-      headerFoto.src = urlFoto;
-      headerFoto.style.display = 'block';
-      document.getElementById('panel-iniciales').style.display = 'none';
-    } else {
-      document.getElementById('panel-iniciales').innerText = (brigada.nombre || 'BR').substring(0, 2).toUpperCase();
+      const imgPerfil = document.getElementById('perfil-foto');
+      const imgNav = document.getElementById('nav-foto');
+      imgPerfil.src = brigada.foto_brigadista;
+      imgPerfil.classList.remove('hidden');
+      document.getElementById('perfil-iniciales').classList.add('hidden');
+      imgNav.src = brigada.foto_brigadista;
+      imgNav.style.display = 'block';
     }
 
-    cargarReportesBrigada();
+    cargarTareasBrigada();
     cargarDirectorioBrigadas();
   }
 
   function cerrarSesionBrigada() {
-    localStorage.removeItem('eco_brigada');
-    location.reload();
+    localStorage.removeItem('eco_brigada_token');
+    localStorage.removeItem('eco_brigada_data');
+    brigadaActual = null;
+    reportesAbiertosEnEdicion.clear();
+    document.getElementById('vista-panel').classList.add('hidden');
+    document.getElementById('topbar-session').classList.add('hidden');
+    document.getElementById('vista-auth').classList.remove('hidden');
   }
 
-  function previsualizarFoto(input, idReporte) {
-    const img = document.getElementById(`preview-${idReporte}`);
-    if (input.files && input.files[0]) {
-      img.src = URL.createObjectURL(input.files[0]);
-      img.style.display = 'block';
-    }
+  function abrirEdicionReporte(idReporte) {
+    reportesAbiertosEnEdicion.add(idReporte);
+    const vistaGuardada = document.getElementById(`vista-guardada-${idReporte}`);
+    const formEdicion = document.getElementById(`form-edicion-${idReporte}`);
+    if (vistaGuardada) vistaGuardada.classList.add('hidden');
+    if (formEdicion) formEdicion.classList.remove('hidden');
   }
 
-  async function cargarReportesBrigada() {
-    const brigada = JSON.parse(localStorage.getItem('eco_brigada'));
-    const contenedor = document.getElementById('lista-reportes-brigada');
+  function cerrarEdicionReporte(idReporte) {
+    reportesAbiertosEnEdicion.delete(idReporte);
+    const vistaGuardada = document.getElementById(`vista-guardada-${idReporte}`);
+    const formEdicion = document.getElementById(`form-edicion-${idReporte}`);
+    if (formEdicion) formEdicion.classList.add('hidden');
+    if (vistaGuardada) vistaGuardada.classList.remove('hidden');
+  }
 
+  async function cargarTareasBrigada() {
+    if (!brigadaActual) return;
+    const contenedor = document.getElementById('lista-tareas-brigada');
     try {
       const res = await fetch(`${API_URL}/api/reportes`);
       const reportes = await res.json();
 
       const asignados = reportes.filter(r => {
-        const estado = (r.estado || '').toLowerCase();
-        const asignada = (r.brigada_asignada || '').toLowerCase();
-        const nombreBrig = brigada.nombre.toLowerCase();
-        return (estado.includes(nombreBrig) || asignada === nombreBrig) && !estado.includes('liberado');
+        const est = (r.estado || '').toLowerCase();
+        const asig = (r.brigada_asignada || '').toLowerCase();
+        const nom = brigadaActual.nombre.toLowerCase();
+        return !est.includes('liberado') && (est.includes(nom) || asig === nom);
       });
 
       if (asignados.length === 0) {
-        contenedor.innerHTML = `<p style="color:var(--text-soft); font-size:13px;">No tienes reportes asignados en este momento.</p>`;
+        contenedor.innerHTML = `<p style="color:var(--text-soft); padding:10px 0;">No tienes reportes asignados en este momento.</p>`;
         return;
       }
 
-      contenedor.innerHTML = asignados.map(rep => {
-        const esResuelto = (rep.estado || '').toUpperCase().includes('RESUELTO');
-        return `
-          <div class="reporte-item">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <strong>Reporte #${rep.id_reportes} · ${rep.categoria} — ${rep.titulo}</strong>
-              <span class="badge ${esResuelto ? 'done' : ''}">${rep.estado}</span>
-            </div>
-            <p style="font-size:13px; color:#475569; margin-bottom:10px;">${rep.descripcion || 'Sin descripción adicional.'}</p>
-            <div style="font-size:12px; color:#64748b; margin-bottom:12px;">
-              Coordenadas: ${rep.latitud}, ${rep.longitud} · 
-              <a href="https://www.google.com/maps?q=${rep.latitud},${rep.longitud}" target="_blank" style="color:var(--green-mid); font-weight:600;">Abrir ruta en Google Maps</a>
-            </div>
+      contenedor.innerHTML = asignados.map(r => {
+        const esResuelto = (r.estado || '').toUpperCase().includes('RESUELTO');
+        const tieneSeguimientoPrevio = esResuelto || (r.comentario_brigada && r.comentario_brigada.trim() !== '') || (r.foto_evidencia && r.foto_evidencia.trim() !== '');
+        const enModoEdicion = reportesAbiertosEnEdicion.has(r.id_reportes) || !tieneSeguimientoPrevio;
 
-            <form onsubmit="enviarSeguimiento(event, ${rep.id_reportes})" style="background:#fff; padding:14px; border-radius:10px; border:1px solid var(--border);">
-              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:10px;">
-                <div>
-                  <label>Actualizar Estado</label>
-                  <select id="estado-${rep.id_reportes}">
-                    <option value="En Proceso" ${!esResuelto ? 'selected' : ''}>En Proceso (Trabajando en sitio)</option>
-                    <option value="Resuelto" ${esResuelto ? 'selected' : ''}>Resuelto (Trabajo finalizado)</option>
-                  </select>
-                </div>
-                <div>
-                  <label>Fotografía de Evidencia en Campo</label>
-                  <input type="file" id="foto-${rep.id_reportes}" accept="image/*" capture="environment" onchange="previsualizarFoto(this, ${rep.id_reportes})" required>
-                </div>
+        const urlEvidencia = r.foto_evidencia
+          ? (r.foto_evidencia.startsWith('http') ? r.foto_evidencia : `${API_URL}/uploads/${r.foto_evidencia}`)
+          : '';
+
+        const bloqueGuardadoHtml = tieneSeguimientoPrevio ? `
+          <div id="vista-guardada-${r.id_reportes}" class="resumen-bloqueado ${enModoEdicion ? 'hidden' : ''}">
+            <div style="flex:1; min-width:220px;">
+              <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--green-mid); letter-spacing:0.4px;">Seguimiento Guardado y Cerrado</div>
+              <p style="font-size:13px; color:var(--text-main); margin-top:5px; line-height:1.5;">
+                <strong>Bitácora:</strong> ${r.comentario_brigada || 'Reporte actualizado en campo.'}
+              </p>
+              ${r.fecha_actualizacion ? `<div style="font-size:11px; color:var(--text-soft); margin-top:4px;">Registrado: ${r.fecha_actualizacion}</div>` : ''}
+              <div style="margin-top:10px;">
+                <button type="button" class="btn-secondary" onclick="abrirEdicionReporte(${r.id_reportes})">Modificar reporte</button>
+              </div>
+            </div>
+            ${urlEvidencia ? `<img src="${urlEvidencia}" alt="Evidencia subida" style="width:110px; height:82px; object-fit:cover; border-radius:8px; border:1px solid var(--border);">` : ''}
+          </div>
+        ` : '';
+
+        return `
+        <div class="reporte-item">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:8px;">
+            <div>
+              <strong style="font-size:15px;">Reporte #${r.id_reportes} · ${r.categoria || 'General'} — ${r.titulo}</strong>
+              <p style="font-size:12.5px; color:var(--text-mid); margin-top:4px;">${r.descripcion || 'Sin descripción adicional'}</p>
+              <div style="font-size:11.5px; color:var(--text-soft); margin-top:4px;">
+                Coordenadas: ${r.latitud}, ${r.longitud} · <a href="https://www.google.com/maps?q=${r.latitud},${r.longitud}" target="_blank" style="color:var(--green-mid); font-weight:600;">Abrir ruta en Google Maps</a>
+              </div>
+            </div>
+            <span class="pill ${esResuelto ? 'pill-done' : 'pill-warn'}">${r.estado}</span>
+          </div>
+
+          ${bloqueGuardadoHtml}
+
+          <form id="form-edicion-${r.id_reportes}" onsubmit="enviarSeguimiento(event, ${r.id_reportes})" class="form-edicion-reporte ${enModoEdicion ? '' : 'hidden'}">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <span style="font-size:12px; font-weight:700; color:var(--green-deep);">Registro de Atención en Campo</span>
+              ${tieneSeguimientoPrevio ? `<button type="button" class="btn-secondary" style="padding:4px 10px; font-size:11px;" onclick="cerrarEdicionReporte(${r.id_reportes})">Cancelar edición</button>` : ''}
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Actualizar Estado</label>
+                <select id="estado-${r.id_reportes}">
+                  <option value="En Proceso" ${!esResuelto ? 'selected' : ''}>En Proceso (Trabajando en sitio)</option>
+                  <option value="Resuelto" ${esResuelto ? 'selected' : ''}>Resuelto (Trabajo finalizado)</option>
+                </select>
               </div>
               <div class="form-group">
-                <label>Bitácora / Observación Técnica del Brigadista</label>
-                <textarea id="comentario-${rep.id_reportes}" rows="2" placeholder="Describe los trabajos realizados en sitio..." required>${rep.comentario_brigada || ''}</textarea>
+                <label>Fotografía de Evidencia en Campo</label>
+                <input type="file" id="evidencia-${r.id_reportes}" accept="image/*">
               </div>
-              <img id="preview-${rep.id_reportes}" class="preview-img" alt="Vista previa de evidencia">
-              <button type="submit" class="btn-primary" style="margin-top:10px;">Guardar Seguimiento y Subir Evidencia</button>
-            </form>
-          </div>
-        `;
+            </div>
+            <div class="form-group">
+              <label>Bitácora / Observación Técnica del Brigadista</label>
+              <textarea id="comentario-${r.id_reportes}" rows="2" placeholder="Describe las acciones realizadas en el sitio...">${r.comentario_brigada || ''}</textarea>
+            </div>
+            <button type="submit" class="btn-primary" id="btn-seg-${r.id_reportes}" style="width:100%;">Guardar Seguimiento y Cerrar Edición</button>
+          </form>
+        </div>`;
       }).join('');
     } catch (err) {
-      contenedor.innerHTML = `<p style="color:#dc2626;">Error al cargar los reportes asignados.</p>`;
+      contenedor.innerHTML = `<p style="color:var(--red);">Error cargando reportes asignados.</p>`;
     }
   }
 
   async function enviarSeguimiento(e, idReporte) {
     e.preventDefault();
-    const brigada = JSON.parse(localStorage.getItem('eco_brigada'));
-    const formData = new FormData();
-    formData.append('nuevo_estado', document.getElementById(`estado-${idReporte}`).value);
-    formData.append('comentario_brigada', document.getElementById(`comentario-${idReporte}`).value.trim());
-    formData.append('brigada_nombre', brigada.nombre);
-
-    const archivoFoto = document.getElementById(`foto-${idReporte}`).files[0];
-    if (archivoFoto) {
-      formData.append('evidencia', archivoFoto);
-    }
+    const btn = document.getElementById(`btn-seg-${idReporte}`);
+    btn.disabled = true;
+    btn.innerText = 'Guardando seguimiento...';
 
     try {
+      const formData = new FormData();
+      formData.append('brigada_nombre', brigadaActual.nombre);
+      formData.append('nuevo_estado', document.getElementById(`estado-${idReporte}`).value);
+      formData.append('comentario', document.getElementById(`comentario-${idReporte}`).value.trim());
+
+      const fotoInput = document.getElementById(`evidencia-${idReporte}`);
+      if (fotoInput && fotoInput.files[0]) {
+        formData.append('foto_evidencia', fotoInput.files[0]);
+      }
+
       const res = await fetch(`${API_URL}/api/reportes/${idReporte}/seguimiento`, {
         method: 'POST',
         body: formData
       });
-      if (res.ok) {
-        alert("Evidencia fotográfica y seguimiento guardados correctamente.");
-        cargarReportesBrigada();
-      } else {
-        alert("Error al guardar el seguimiento en el servidor.");
-      }
-    } catch (err) {
-      alert("Error de conexión al subir la evidencia.");
-    }
-  }
+      const data = await res.json();
 
-  // --- DIRECTORIO Y BAJA DE BRIGADAS ---
-  async function cargarDirectorioBrigadas() {
-    const contenedor = document.getElementById('directorio-brigadas');
-    try {
-      const res = await fetch(`${API_URL}/api/brigadas?incluir_bajas=true`);
-      const lista = await res.json();
-
-      if (!lista || lista.length === 0) {
-        contenedor.innerHTML = `<p style="font-size:13px; color:var(--text-soft);">No hay brigadas registradas.</p>`;
+      if (!res.ok) {
+        alert(data.detail || 'No se pudo guardar el seguimiento.');
+        btn.disabled = false;
+        btn.innerText = 'Guardar Seguimiento y Cerrar Edición';
         return;
       }
 
-      contenedor.innerHTML = lista.map(b => {
-        const dadaDeBaja = b.activo === 0 || (b.estado || '').toLowerCase().includes('baja');
-        const avatarHtml = b.foto_brigadista
-          ? `<img src="${b.foto_brigadista.startsWith('http') ? b.foto_brigadista : `${API_URL}/uploads/${b.foto_brigadista}`}" style="width:44px; height:44px; border-radius:50%; object-fit:cover; border:1px solid var(--border); flex-shrink:0;">`
-          : `<div class="avatar-preview" style="width:44px; height:44px; font-size:12px;">${(b.nombre || 'BR').substring(0, 2).toUpperCase()}</div>`;
-
-        return `
-          <div class="brigada-row" style="${dadaDeBaja ? 'opacity:0.65;' : ''}">
-            <div style="display:flex; align-items:center; gap:12px;">
-              ${avatarHtml}
-              <div>
-                <div style="font-weight:600; font-size:14px;">${b.nombre}</div>
-                <div style="font-size:12px; color:var(--text-soft);">Responsable: ${b.responsable || 'No especificado'} · ${b.dependencia || 'General'} · Tel: ${b.telefono || 'N/A'}</div>
-                ${dadaDeBaja && b.motivo_baja ? `<div style="font-size:11px; color:#dc2626; margin-top:2px;">Motivo de baja: ${b.motivo_baja}</div>` : ''}
-              </div>
-            </div>
-            <div style="display:flex; align-items:center; gap:10px;">
-              <span class="badge ${dadaDeBaja ? 'baja' : 'done'}">${dadaDeBaja ? 'Dado de Baja' : (b.estado || 'Disponible')}</span>
-              ${!dadaDeBaja ? `<button class="btn-danger" onclick="ejecutarBajaBrigada(${b.id}, '${b.nombre.replace(/'/g, "\\'")}')">Dar de Baja</button>` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
+      // Cerrar la ventana de edición y bloquear el reporte
+      reportesAbiertosEnEdicion.delete(idReporte);
+      await cargarTareasBrigada();
     } catch (err) {
-      contenedor.innerHTML = `<p style="color:#dc2626; font-size:13px;">No se pudo cargar el directorio de brigadas.</p>`;
+      alert('Error de conexión al subir la evidencia.');
+      btn.disabled = false;
+      btn.innerText = 'Guardar Seguimiento y Cerrar Edición';
     }
   }
 
-  async function ejecutarBajaBrigada(idBrigada, nombreBrigada) {
-    const motivo = prompt(`¿Confirmas dar de baja a "${nombreBrigada}"?\n\nEscribe el motivo de la baja (ej. Fin de turno, Reasignación, Baja definitiva):`);
-    if (!motivo) return;
+  async function cargarDirectorioBrigadas() {
+    const contenedor = document.getElementById('directorio-brigadas');
+    try {
+      const res = await fetch(`${API_URL}/api/brigadas`);
+      const lista = await res.json();
+
+      if (!lista || lista.length === 0) {
+        contenedor.innerHTML = `<p style="color:var(--text-soft);">No hay brigadas activas registradas.</p>`;
+        return;
+      }
+
+      contenedor.innerHTML = lista.map(b => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:12px; border:1px solid var(--border); border-radius:10px; margin-bottom:8px; background:var(--surface2);">
+          <div style="display:flex; align-items:center; gap:12px;">
+            ${b.foto_brigadista ? `<img src="${b.foto_brigadista}" style="width:40px; height:40px; border-radius:50%; object-fit:cover;">` : ''}
+            <div>
+              <div style="font-weight:600;">${b.nombre}</div>
+              <div style="font-size:12px; color:var(--text-soft);">Responsable: ${b.responsable || 'N/A'} · ${b.dependencia || ''} · Tel: ${b.telefono || 'N/A'}</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="pill pill-ok">${b.estado || 'Disponible'}</span>
+            <button class="btn-danger" onclick="darDeBajaBrigada(${b.id}, '${b.nombre.replace(/'/g, "\\'")}')">Dar de Baja</button>
+          </div>
+        </div>
+      `).join('');
+    } catch (err) {
+      contenedor.innerHTML = `<p style="color:var(--red);">Error cargando directorio de brigadas.</p>`;
+    }
+  }
+
+  async function darDeBajaBrigada(id, nombre) {
+    const motivo = prompt(`Escribe el motivo de baja para "${nombre}":`, 'Fin de turno / Baja operativa');
+    if (motivo === null) return;
 
     try {
-      const res = await fetch(`${API_URL}/api/brigadas/${idBrigada}/baja`, {
+      const res = await fetch(`${API_URL}/api/brigadas/${id}/baja`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ motivo })
+        body: JSON.stringify({ motivo_baja: motivo })
       });
       if (res.ok) {
-        alert(`La brigada "${nombreBrigada}" ha sido dada de baja.`);
-        const actual = JSON.parse(localStorage.getItem('eco_brigada') || '{}');
-        if (actual.id === idBrigada) {
+        alert(`La brigada "${nombre}" ha sido dada de baja.`);
+        if (brigadaActual && brigadaActual.id === id) {
           cerrarSesionBrigada();
         } else {
           cargarDirectorioBrigadas();
         }
-      } else {
-        alert("No se pudo procesar la baja en el servidor.");
       }
     } catch (err) {
-      alert("Error de conexión con el servidor.");
+      alert('Error al procesar la baja.');
     }
   }
 
-  function darDeBajaMiBrigada() {
-    const brigada = JSON.parse(localStorage.getItem('eco_brigada') || '{}');
-    if (brigada.id) {
-      ejecutarBajaBrigada(brigada.id, brigada.nombre);
-    }
+  function darDeBajaBrigadaActual() {
+    if (brigadaActual) darDeBajaBrigada(brigadaActual.id, brigadaActual.nombre);
   }
 
-  if (localStorage.getItem('eco_brigada')) {
-    mostrarPanelBrigada();
-  }
+  window.addEventListener('DOMContentLoaded', () => {
+    const saved = localStorage.getItem('eco_brigada_data');
+    if (saved) {
+      try { activarPanelBrigada(JSON.parse(saved)); } catch (e) {}
+    }
+  });
 </script>
+
 </body>
 </html>

@@ -64,7 +64,6 @@
   .card-header { padding: 13px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap; }
   .card-title { font-size: 13.5px; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
 
-  /* BARRA DE FILTRO RÁPIDO */
   .filter-bar {
     padding: 11px 20px;
     background: var(--surface2);
@@ -87,7 +86,6 @@
   }
   .filter-input:focus, .filter-select:focus { border-color: var(--green-mid); }
 
-  /* MAPA AMPLIO Y MAXIMIZABLE */
   .map-card { transition: all 0.25s ease; }
   #map { height: 520px; width: 100%; z-index: 1; transition: height 0.25s ease; }
 
@@ -105,7 +103,6 @@
     flex: 1;
   }
 
-  /* LISTA DE REPORTES COMPACTA Y PLEGABLE */
   .reportes-wrapper {
     max-height: 290px;
     overflow-y: auto;
@@ -134,6 +131,7 @@
     white-space: nowrap;
   }
   .btn-panel-toggle:hover { background: var(--green-pale); border-color: #b7e4c7; }
+  .btn-panel-toggle.activo-filtro { background: var(--green-deep); color: #fff; border-color: var(--green-deep); }
 
   table { width: 100%; border-collapse: collapse; }
   thead th { padding: 9px 18px; text-align: left; font-size: 10.5px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-soft); background: var(--surface2); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 2; }
@@ -177,6 +175,28 @@
   .pill-process { background: #e3f2fd; color: #1565c0; }
   .pill-done { background: #e8f5e9; color: #2e7d32; }
 
+  /* CENTRO DE ALERTAS EN VIVO */
+  .alerta-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--green-mid);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+    cursor: pointer;
+  }
+  .alerta-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(26, 71, 49, 0.08);
+  }
+  .alerta-card.tipo-ciudadano { border-left-color: #f4a261; }
+  .alerta-card.tipo-urgente { border-left-color: #e76f51; }
+  .alerta-card.tipo-brigada { border-left-color: #2d6a4f; }
+
   /* MODALES */
   .modal-overlay {
     display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
@@ -217,7 +237,6 @@
   .brigada-option.seleccionada { border-color: var(--green-deep); background: var(--green-pale); }
   .brigada-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; background: var(--green-deep); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; }
 
-  /* KPIs EN ESTADÍSTICAS */
   .kpi-mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
   .kpi-mini { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
   .kpi-mini-num { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 600; color: var(--green-deep); margin-top: 4px; }
@@ -239,7 +258,7 @@
 
     <div class="nav-label">GESTIÓN</div>
     <div class="nav-item" onclick="cambiarPantalla('pantalla-equipos', this); cargarBrigadas();"><span class="nav-dot"></span> Equipos de Campo</div>
-    <div class="nav-item" onclick="cambiarPantalla('pantalla-alertas', this)"><span class="nav-dot"></span> Alertas <span class="badge" style="background: #f4a261;">3</span></div>
+    <div class="nav-item" onclick="cambiarPantalla('pantalla-alertas', this); renderizarAlertasEnVivo();"><span class="nav-dot"></span> Alertas <span class="badge" id="badge-alertas" style="background: #e76f51;">0</span></div>
     <div class="nav-item" onclick="cambiarPantalla('pantalla-estadisticas', this); actualizarEstadisticasReales();"><span class="nav-dot"></span> Estadísticas</div>
     <div class="nav-item" onclick="cambiarPantalla('pantalla-zonas', this)"><span class="nav-dot"></span> Zonas Urbanas</div>
 
@@ -292,7 +311,6 @@
             <button class="btn-panel-toggle" id="btn-toggle-reportes" onclick="togglePanelReportes()">Reducir Lista</button>
           </div>
 
-          <!-- BARRA DE FILTRO RÁPIDO -->
           <div class="filter-bar">
             <input type="text" id="filtro-texto" class="filter-input" placeholder="Buscar por folio (#), título, descripción o categoría..." oninput="aplicarFiltrosReportes()">
             <select id="filtro-estado" class="filter-select" onchange="aplicarFiltrosReportes()">
@@ -357,14 +375,30 @@
       </div>
     </div>
 
+    <!-- CENTRO DE ALERTAS EN VIVO (REPORTES CIUDADANOS + SEGUIMIENTO DE CUADRILLAS) -->
     <div id="pantalla-alertas" class="pantalla-seccion">
-      <header class="topbar"><div class="page-title">Centro de Alertas</div></header>
+      <header class="topbar">
+        <div class="page-title">Centro de Alertas en Tiempo Real</div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn-panel-toggle" onclick="restaurarAlertasLiberadas()">Restaurar Liberadas</button>
+          <button class="export-btn" onclick="liberarTodasLasAlertas()">Liberar Todas las Alertas</button>
+        </div>
+      </header>
       <div class="content">
-        <div class="card" style="padding: 20px;" id="lista-alertas"></div>
+        <div class="card" style="padding:14px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-panel-toggle activo-filtro" id="tab-alerta-todas" onclick="cambiarFiltroAlertas('TODAS')">Todas (<span id="count-alerta-todas">0</span>)</button>
+            <button class="btn-panel-toggle" id="tab-alerta-ciudadanos" onclick="cambiarFiltroAlertas('CIUDADANO')">Reportes Ciudadanos (<span id="count-alerta-ciudadanos">0</span>)</button>
+            <button class="btn-panel-toggle" id="tab-alerta-brigadas" onclick="cambiarFiltroAlertas('BRIGADA')">Actividad de Cuadrillas (<span id="count-alerta-brigadas">0</span>)</button>
+          </div>
+          <span style="font-size:12px; color:var(--text-soft);">Haz clic sobre cualquier alerta para abrir la ventana del reporte o libérala para despejar tu bandeja.</span>
+        </div>
+
+        <div id="lista-alertas" style="display:flex; flex-direction:column; gap:12px;"></div>
       </div>
     </div>
 
-    <!-- ANÁLISIS Y ESTADÍSTICAS CON CÁLCULO REAL + EXPORTACIÓN PDF DEL HISTÓRICO -->
+    <!-- ANÁLISIS Y ESTADÍSTICAS -->
     <div id="pantalla-estadisticas" class="pantalla-seccion">
       <header class="topbar">
         <div class="page-title">Análisis y Estadísticas</div>
@@ -502,7 +536,7 @@
   </div>
 </div>
 
-<!-- MODAL 2: FICHA COMPLETA DEL REPORTE CON EXPORTACIÓN PDF -->
+<!-- MODAL 2: FICHA COMPLETA DEL REPORTE -->
 <div id="modal-reporte" class="modal-overlay" onclick="if(event.target === this) cerrarModalReporte()">
   <div class="modal-card">
     <div class="modal-header">
@@ -569,6 +603,7 @@
   let asignacionPendienteCtx = null;
   let brigadaSeleccionadaModal = "";
   let reportesArchivadosGlobal = [];
+  let filtroAlertaActual = "TODAS";
 
   function obtenerMetaCategoria(categoriaStr) {
     let sigla = 'REP', bgIcono = '#f1f5f9', colorIcono = '#334155', prioridad = 'Baja', clasePrio = 'prio-baja';
@@ -596,6 +631,159 @@
     const est = rep.estado || '';
     if (est.includes('-')) return est.split('-').slice(1).join('-').trim();
     return '';
+  }
+
+  // =========================================================
+  // CENTRO DE ALERTAS EN VIVO (SIN DATOS FANTASMA)
+  // =========================================================
+
+  function obtenerAlertasLiberadasSet() {
+    try {
+      const raw = localStorage.getItem('ecoradar_alertas_liberadas');
+      return new Set(raw ? JSON.parse(raw) : []);
+    } catch (e) {
+      return new Set();
+    }
+  }
+
+  function guardarAlertasLiberadasSet(setIds) {
+    localStorage.setItem('ecoradar_alertas_liberadas', JSON.stringify(Array.from(setIds)));
+  }
+
+  function generarListaAlertasVivas() {
+    const todos = window.datosGlobales || [];
+    const liberadas = obtenerAlertasLiberadasSet();
+    const alertas = [];
+
+    todos.forEach(rep => {
+      const estBase = obtenerEstadoBase(rep.estado);
+      if (estBase === 'ARCHIVADO') return;
+
+      const meta = obtenerMetaCategoria(rep.categoria);
+      const brigada = obtenerNombreBrigadaReporte(rep);
+      const tieneSeguimientoBrigada = (rep.comentario_brigada && rep.comentario_brigada.trim() !== '') || (rep.foto_evidencia && rep.foto_evidencia.trim() !== '') || estBase === 'RESUELTO' || estBase === 'EN PROCESO';
+
+      if (tieneSeguimientoBrigada) {
+        const claveUnica = `BRIG-${rep.id_reportes}-${estBase}-${rep.fecha_actualizacion || ''}`;
+        if (!liberadas.has(claveUnica)) {
+          alertas.push({
+            clave: claveUnica,
+            id_reporte: rep.id_reportes,
+            origen: 'BRIGADA',
+            esUrgente: estBase === 'RESUELTO',
+            etiqueta: estBase === 'RESUELTO' ? 'Reporte Finalizado por Cuadrilla' : 'Seguimiento de Cuadrilla en Campo',
+            titulo: `#${rep.id_reportes} · ${rep.categoria || 'Incidencia'} — ${rep.titulo}`,
+            detalle: `${brigada ? `Cuadrilla: ${brigada}. ` : ''}${rep.comentario_brigada || 'Estado actualizado en campo.'}`,
+            fecha: rep.fecha_actualizacion || rep.fecha || '',
+            conFoto: Boolean(rep.foto_evidencia && rep.foto_evidencia.trim() !== '')
+          });
+        }
+      } else {
+        const claveUnica = `CIUD-${rep.id_reportes}`;
+        if (!liberadas.has(claveUnica)) {
+          alertas.push({
+            clave: claveUnica,
+            id_reporte: rep.id_reportes,
+            origen: 'CIUDADANO',
+            esUrgente: meta.prioridad === 'Alta',
+            etiqueta: meta.prioridad === 'Alta' ? 'Reporte Ciudadano Urgente' : 'Nuevo Reporte Ciudadano',
+            titulo: `#${rep.id_reportes} · ${rep.categoria || 'General'} — ${rep.titulo}`,
+            detalle: rep.descripcion || 'Incidencia reportada desde la aplicación ciudadana pendiente de asignación.',
+            fecha: rep.fecha || '',
+            conFoto: Boolean(rep.fotografia && rep.fotografia.trim() !== '')
+          });
+        }
+      }
+    });
+
+    return alertas.sort((a, b) => b.id_reporte - a.id_reporte);
+  }
+
+  function cambiarFiltroAlertas(nuevoFiltro) {
+    filtroAlertaActual = nuevoFiltro;
+    document.getElementById('tab-alerta-todas').classList.toggle('activo-filtro', nuevoFiltro === 'TODAS');
+    document.getElementById('tab-alerta-ciudadanos').classList.toggle('activo-filtro', nuevoFiltro === 'CIUDADANO');
+    document.getElementById('tab-alerta-brigadas').classList.toggle('activo-filtro', nuevoFiltro === 'BRIGADA');
+    renderizarAlertasEnVivo();
+  }
+
+  function liberarAlertaIndividual(clave, event) {
+    if (event) event.stopPropagation();
+    const setIds = obtenerAlertasLiberadasSet();
+    setIds.add(clave);
+    guardarAlertasLiberadasSet(setIds);
+    renderizarAlertasEnVivo();
+  }
+
+  function liberarTodasLasAlertas() {
+    const actuales = generarListaAlertasVivas();
+    if (actuales.length === 0) return;
+    if (!confirm(`¿Liberar las ${actuales.length} alertas actuales de tu bandeja? (Los reportes siguen intactos en el Dashboard).`)) return;
+    const setIds = obtenerAlertasLiberadasSet();
+    actuales.forEach(a => setIds.add(a.clave));
+    guardarAlertasLiberadasSet(setIds);
+    renderizarAlertasEnVivo();
+  }
+
+  function restaurarAlertasLiberadas() {
+    localStorage.removeItem('ecoradar_alertas_liberadas');
+    renderizarAlertasEnVivo();
+  }
+
+  function renderizarAlertasEnVivo() {
+    const todas = generarListaAlertasVivas();
+    const ciudadanos = todas.filter(a => a.origen === 'CIUDADANO');
+    const brigadas = todas.filter(a => a.origen === 'BRIGADA');
+
+    const badgeMenu = document.getElementById('badge-alertas');
+    if (badgeMenu) badgeMenu.innerText = todas.length;
+
+    const cTodas = document.getElementById('count-alerta-todas');
+    const cCiud = document.getElementById('count-alerta-ciudadanos');
+    const cBrig = document.getElementById('count-alerta-brigadas');
+    if (cTodas) cTodas.innerText = todas.length;
+    if (cCiud) cCiud.innerText = ciudadanos.length;
+    if (cBrig) cBrig.innerText = brigadas.length;
+
+    const contenedor = document.getElementById('lista-alertas');
+    if (!contenedor) return;
+
+    let visibles = todas;
+    if (filtroAlertaActual === 'CIUDADANO') visibles = ciudadanos;
+    if (filtroAlertaActual === 'BRIGADA') visibles = brigadas;
+
+    if (visibles.length === 0) {
+      contenedor.innerHTML = `
+        <div class="card" style="padding:32px; text-align:center;">
+          <h3 style="color:var(--green-deep); margin-bottom:6px;">Bandeja de alertas despejada</h3>
+          <p style="font-size:13px; color:var(--text-soft);">No hay notificaciones pendientes en esta categoría. Cuando un ciudadano envíe un reporte o una brigada suba seguimiento aparecerá aquí.</p>
+        </div>`;
+      return;
+    }
+
+    contenedor.innerHTML = visibles.map(a => {
+      const claseTipo = a.origen === 'BRIGADA' ? 'tipo-brigada' : (a.esUrgente ? 'tipo-urgente' : 'tipo-ciudadano');
+      const pillClass = a.origen === 'BRIGADA' ? 'pill-done' : 'pill-pending';
+      const fechaFmt = a.fecha ? new Date(a.fecha.replace(' ', 'T')).toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' }) : 'Reciente';
+
+      return `
+        <div class="alerta-card ${claseTipo}" onclick="abrirModalReporte(${a.id_reporte})">
+          <div style="flex:1; min-width:0;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+              <span class="status-pill ${pillClass}">${a.etiqueta}</span>
+              ${a.conFoto ? `<span class="badge-prio prio-baja">Con evidencia fotográfica</span>` : ''}
+              <span style="font-size:11.5px; color:var(--text-soft);">${fechaFmt}</span>
+            </div>
+            <div style="font-weight:700; font-size:14.5px; color:var(--text-main); margin-bottom:4px;">${a.titulo}</div>
+            <div style="font-size:13px; color:var(--text-mid); line-height:1.45;">${a.detalle}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+            <button type="button" class="btn-ver-detalle" onclick="event.stopPropagation(); abrirModalReporte(${a.id_reporte});">Abrir Ventana</button>
+            <button type="button" class="btn-panel-toggle" onclick="liberarAlertaIndividual('${a.clave.replace(/'/g, "\\'")}', event)">Liberar</button>
+          </div>
+        </div>
+      `;
+    }).join('');
   }
 
   // Maximizar / Restaurar Mapa
@@ -819,13 +1007,11 @@
 
     const conEvidencia = todos.filter(r => r.foto_evidencia && r.foto_evidencia.trim() !== '').length;
 
-    // 1. Tasa de resolución global
     const tasa = total > 0 ? Math.round((resueltosOArchivados.length / total) * 100) : 0;
     document.getElementById('kpi-tasa-resolucion').innerText = `${tasa}%`;
     document.getElementById('kpi-tasa-detalle').innerText = `${resueltosOArchivados.length} de ${total} reportes atendidos`;
     document.getElementById('kpi-con-evidencia').innerText = conEvidencia;
 
-    // 2. Distribución real por categoría
     const conteoCategorias = {};
     todos.forEach(r => {
       const cat = (r.categoria && r.categoria.trim() !== '') ? r.categoria.trim() : 'General';
@@ -860,7 +1046,6 @@
       }).join('');
     }
 
-    // 3. Tiempo promedio real entre fecha_creacion y fecha_actualizacion
     let sumaHoras = 0;
     let muestrasValidas = 0;
     todos.forEach(r => {
@@ -1137,6 +1322,8 @@
 
   function enfocarEnMapa(idReporte, lat, lng) {
     cerrarModalReporte();
+    const dashNav = document.querySelector('.sidebar-nav .nav-item');
+    cambiarPantalla('pantalla-dashboard', dashNav);
     document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' });
     setTimeout(() => {
       mapaEcoRadar.invalidateSize();
@@ -1151,7 +1338,7 @@
     document.querySelectorAll('.pantalla-seccion').forEach(sec => sec.classList.remove('activa'));
     document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
     pantallaDestino.classList.add('activa');
-    elementoMenu.classList.add('active');
+    if (elementoMenu) elementoMenu.classList.add('active');
     if (pantallaId === 'pantalla-dashboard') setTimeout(() => mapaEcoRadar.invalidateSize(), 150);
   }
 
@@ -1262,6 +1449,7 @@
       aplicarFiltrosReportes();
       renderizarHistorico(reportesArchivados);
       actualizarEstadisticasReales();
+      renderizarAlertasEnVivo();
 
     } catch (error) {
       tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#e76f51; padding:18px;">Error conectando al servidor.</td></tr>`;
@@ -1456,10 +1644,7 @@
     }
   }
 
-  // =========================================================
-  // EXPORTACIÓN CSV MEJORADA (UTF-8 BOM + CAMPOS COMPLETOS)
-  // =========================================================
-
+  // Exportación CSV detallada
   function exportarDatos() {
     if (!window.datosGlobales || window.datosGlobales.length === 0) {
         alert("Aún no hay datos cargados para exportar."); return;
@@ -1471,21 +1656,10 @@
     };
 
     const encabezados = [
-      'Folio_ID',
-      'Fecha_Creacion',
-      'Categoria',
-      'Prioridad',
-      'Titulo',
-      'Descripcion_Ciudadana',
-      'Estado_Operativo',
-      'Brigada_Asignada',
-      'Bitacora_Brigada',
-      'Fecha_Actualizacion',
-      'Latitud',
-      'Longitud',
-      'Enlace_Google_Maps',
-      'URL_Foto_Ciudadano',
-      'URL_Foto_Evidencia_Brigada'
+      'Folio_ID', 'Fecha_Creacion', 'Categoria', 'Prioridad', 'Titulo',
+      'Descripcion_Ciudadana', 'Estado_Operativo', 'Brigada_Asignada',
+      'Bitacora_Brigada', 'Fecha_Actualizacion', 'Latitud', 'Longitud',
+      'Enlace_Google_Maps', 'URL_Foto_Ciudadano', 'URL_Foto_Evidencia_Brigada'
     ];
 
     const filas = window.datosGlobales.map(rep => {
@@ -1514,7 +1688,6 @@
       ].join(',');
     });
 
-    // \uFEFF asegura que Excel abra acentos y eñes correctamente en UTF-8
     const csvCompleto = '\uFEFF' + encabezados.join(',') + '\n' + filas.join('\n');
     const blob = new Blob([csvCompleto], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
@@ -1537,25 +1710,6 @@
   
   const nombreReal = localStorage.getItem('eco_admin');
   if(nombreReal) document.getElementById('nombre-admin').innerText = nombreReal;
-
-  async function cargarAlertas() {
-    try {
-        const res = await fetch(`${API_URL}/api/alertas`);
-        const data = await res.json();
-        const contenedor = document.getElementById('lista-alertas');
-        contenedor.innerHTML = '';
-        data.forEach(a => {
-            let bg = '#fee2e2', border = '#ef4444', text = '#991b1b';
-            if(a.tipo === 'Advertencia') { bg = '#fff7ed'; border = '#f97316'; text = '#9a3412'; }
-            if(a.tipo === 'Exito') { bg = '#f0fdf4'; border = '#22c55e'; text = '#166534'; }
-            contenedor.innerHTML += `
-            <div style="padding: 15px; background: ${bg}; border-left: 4px solid ${border}; border-radius: 8px; margin-bottom: 15px;">
-                <h4 style="color: ${text}; margin-bottom: 5px;">${a.titulo}</h4>
-                <p style="color: ${text}; opacity: 0.85; font-size: 13px;">${a.descripcion}</p>
-            </div>`;
-        });
-    } catch(e) {}
-  }
 
   async function cargarZonas() {
     try {
@@ -1622,7 +1776,6 @@
   }
 
   cargarReportes();
-  cargarAlertas();
   cargarZonas();
   cargarUsuarios();
   setInterval(cargarReportes, 30000);
